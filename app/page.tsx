@@ -25,11 +25,12 @@ import ReviewCard, { WordFace } from "../src/components/ReviewCard";
 import SettingsPanel, { type Setting, type SettingsTab } from "../src/components/SettingsPanel";
 import Slider from "../src/components/Slider";
 import StatsPanel from "../src/components/StatsPanel";
+import { WordColours } from "../src/components/TypedText";
 import VersionInfo from "../src/components/VersionInfo";
 import VoicePanel from "../src/components/VoicePanel";
 import WordForm, { emptyWord } from "../src/components/WordForm";
 import WordList from "../src/components/WordList";
-import { LANGUAGE_OPTIONS, LESSON_SIZE, LETTER, NEW_PER_DAY_OPTIONS, STAGES, stageOf, type MenuAction, type Option, type Sample, type StageId } from "../src/data/ui";
+import { LANGUAGE_OPTIONS, LESSON_SIZE, LETTER, NEW_PER_DAY_OPTIONS, STAGES, stageOf, type MenuAction, type Option, type Sample, type StageId, WORD_COLOURS } from "../src/data/ui";
 import { DEFAULT_STYLE, STYLES } from "../src/styles";
 import { answer, NEW_PER_DAY, newLeft, nextDue, todaysQueue } from "../src/utils/review";
 import { DEFAULT_VOICE, speak, type VoiceSettings } from "../src/utils/speech";
@@ -87,6 +88,7 @@ export default function Page() {
     /** New words a stage gives per day. */
     const [newPerDay, setNewPerDay] = useState(NEW_PER_DAY);
     const [voice, setVoice] = useState<VoiceSettings>(DEFAULT_VOICE);
+    const [wordColours, setWordColours] = useState(false);
     /** The settings window while it is open; "setUp" is a language that needs a voice. */
     const [settingsAt, setSettingsAt] = useState<{ tab: SettingsTab; setUp?: string } | null>(null);
     const [hinted, setHinted] = useState<Hinted | null>(null);
@@ -106,6 +108,7 @@ export default function Page() {
         setStage(firstStage(saved.words.filter((word) => word.language === trained)));
         if (saved.newPerDay) setNewPerDay(saved.newPerDay);
         setVoice(saved.voice);
+        setWordColours(saved.wordColours);
         setSaving(saved.state === "on");
         setTheme(saved.theme);
         if (STYLES.some(({ id }) => id === saved.style)) setStyle(saved.style);
@@ -116,9 +119,9 @@ export default function Page() {
     // The only place that writes to the browser.
     useEffect(() => {
         if (!ready || !saving) return;
-        if (saveAll(words, stats, { theme, style, language, newPerDay, voice })) setUnsaved(false);
+        if (saveAll(words, stats, { theme, style, language, newPerDay, voice, wordColours })) setUnsaved(false);
         else setMessage("This browser can't save your data. Export it to keep it.");
-    }, [ready, saving, words, stats, theme, style, language, newPerDay, voice]);
+    }, [ready, saving, words, stats, theme, style, language, newPerDay, voice, wordColours]);
 
     useEffect(() => {
         if (!unsaved) return;
@@ -280,8 +283,8 @@ export default function Page() {
 
     const listen = (word: Word) => {
         const label = languageLabel(word.language);
-        // A single letter would be read as its name; the example word holds its sound.
-        speak((word.type === LETTER && word.example) || word.word, word.language, voice, (problem) => setConfirmation({
+        // A letter is written as "Б б"; the small one alone is read once, by its name.
+        speak(word.type === LETTER ? word.word.split(" ").at(-1) : word.word, word.language, voice, (problem) => setConfirmation({
             title: problem === "missing" ? `No ${label} voice` : "The voice didn't play",
             text: problem === "missing"
                 ? `There is no voice for ${label} on this device yet. You can add one, or allow online voices if your browser has them.`
@@ -363,6 +366,7 @@ export default function Page() {
         { name: "settings-theme", label: "Theme", options: [{ value: "light", label: "Light" }, { value: "dark", label: "Dark" }], value: theme, onChange: (value) => setTheme(value as Theme) },
         { name: "settings-language", label: "Language to train", options: languages, value: language ?? "", onChange: train },
         { name: "settings-new", label: "New words per day, for each stage", options: NEW_PER_DAY_OPTIONS, value: String(newPerDay), onChange: (value) => setNewPerDay(Number(value)) },
+        { ...WORD_COLOURS, name: "settings-colours", value: wordColours ? "on" : "off", onChange: (value) => setWordColours(value === "on") },
     ];
 
     const HINTS: Record<Hinted, string> = {
@@ -498,7 +502,9 @@ export default function Page() {
                         </button>
                     </header>
                     <Menu active={mode === "stats" ? "data" : mode} hasWords={own.length > 0} onSelect={handleMenu} />
-                    <main className="stage">{renderStage()}</main>
+                    <main className="stage">
+                        <WordColours.Provider value={wordColours}>{renderStage()}</WordColours.Provider>
+                    </main>
                     {own.length > 0 && (
                         <WordList words={own} index={shown} onSelect={(i) => { setIndex(i); setMode("browse"); }} />
                     )}

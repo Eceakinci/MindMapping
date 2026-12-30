@@ -47,7 +47,13 @@ Only words you have learned come up. Try to remember the meaning, press **Show**
 
 ## Colours and keys
 
-- a coloured square marks the word type: noun, verb, adjective, adverb, or small word (article, pronoun, preposition, number, other)
+- a coloured square marks the word type: noun, article, verb, adjective, adverb, pronoun, preposition, number or other
+- **Settings > Colour words by type** puts the same colours behind the words, also in examples, phrases and sentences
+    - off until you switch it on; for lessons, tests, reviews and Browse
+    - a legend on the card names the colours on it
+    - words like my, this and every count as pronouns; "other" is e.g. and, not, please
+    - a word the app doesn't know stays plain. Your own sentences work too, but a word with two types gets its usual one, which can be wrong
+    - the word lists are not yet checked by speakers of the languages
 - coloured text always means gender or article
 - keys
     - Space goes on or shows the answer
@@ -71,6 +77,10 @@ Only words you have learned come up. Try to remember the meaning, press **Show**
 - **Mixed order in the test and the review**
     - problem: words of one lesson come back on the same day; in a fixed order you could remember which word follows, not what it means
     - the teaching cards keep the order of the list, so common words come first
+- **Colours behind the words, not coloured text**
+    - coloured text already means gender or article; one word can show both
+    - a strong line under each word keeps nine colours apart, because the pale ones look alike
+    - off by default: a sentence full of colours distracts from its meaning if you didn't ask for it
 - **You grade yourself in the review**
     - simpler than checking typed text, where "house" and "the house" are both right
     - cost: it only works if you are honest
@@ -79,5 +89,6 @@ The rules are in `src/utils/review.ts`, the test questions in `src/utils/lesson.
 
 ## Changes
 
+- 2026-12-30 — words can be coloured by type; article, pronoun, preposition and number got their own colour
 - 2026-12-30 — words due on the same day are reviewed in mixed order
 - 2026-12-30 — created; taken over from the project README and extended with lessons, tests and reasons

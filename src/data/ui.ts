@@ -12,7 +12,10 @@
 import { BookOpen, Database, Layers, Pencil, Plus, Trash2, type LucideIcon } from "lucide-react";
 import sampleGerman from "../../data/sample-de.json";
 import sampleEnglish from "../../data/sample-en.json";
+import sampleFinnish from "../../data/sample-fi.json";
 import sampleFrench from "../../data/sample-fr.json";
+import icelandicAlphabet from "../../data/sample-is-alphabet.json";
+import icelandicWords from "../../data/sample-is.json";
 import russianAlphabet from "../../data/sample-ru-alphabet.json";
 import russianPhrases from "../../data/sample-ru-phrases.json";
 import russianWords from "../../data/sample-ru.json";
@@ -40,12 +43,13 @@ export const MENU: MenuEntry[] = [
 export type Option = { value: string; label: string };
 
 export const NOUN = "noun";
+export const ARTICLE = "article";
 export const LETTER = "letter";
 export const PHRASE = "phrase";
 export const SENTENCE = "sentence";
 
-/** Types that share a colour; the styles set it as --type-<group>. */
-export type TypeGroup = "noun" | "verb" | "adjective" | "adverb" | "small";
+/** The colour of a type; the styles set it as --type-<group>. Types can share one. */
+export type TypeGroup = "noun" | "article" | "verb" | "adjective" | "adverb" | "pronoun" | "preposition" | "number" | "other";
 
 export type TypeExample = {
     /** The word itself stands between asterisks and is highlighted. */
@@ -77,10 +81,12 @@ export const WORD_TYPES: WordType[] = [
             fr: { text: "C'est ma *maison*.", meaning: "This is my house." },
             ru: { text: "Э́то мой *дом*.", meaning: "This is my house." },
             de: { text: "Das ist mein *Haus*.", meaning: "This is my house." },
+            fi: { text: "Tämä on *talo*.", meaning: "This is a house." },
+            is: { text: "Þetta er *húsið* mitt.", meaning: "This is my house.", basic: "hús" },
         },
     },
     {
-        value: "article", label: "article", group: "small", tip: "The small word that comes with a noun: a, the. Russian has none.",
+        value: ARTICLE, label: "article", group: "article", tip: "The small word that comes with a noun: a, the. Not every language has one.",
         examples: {
             en: { text: "*The* house is big." },
             fr: { text: "*La* maison est grande.", meaning: "The house is big." },
@@ -94,6 +100,8 @@ export const WORD_TYPES: WordType[] = [
             fr: { text: "J'*habite* à Paris.", meaning: "I live in Paris.", basic: "habiter" },
             ru: { text: "Я *живу́* в Москве́.", meaning: "I live in Moscow.", basic: "жить" },
             de: { text: "Ich *lebe* in Berlin.", meaning: "I live in Berlin.", basic: "leben" },
+            fi: { text: "*Asun* Helsingissä.", meaning: "I live in Helsinki.", basic: "asua" },
+            is: { text: "Ég *bý* í Reykjavík.", meaning: "I live in Reykjavík.", basic: "búa" },
         },
     },
     {
@@ -103,6 +111,8 @@ export const WORD_TYPES: WordType[] = [
             fr: { text: "C'est un *grand* jardin.", meaning: "It is a big garden." },
             ru: { text: "Э́то *большо́й* го́род.", meaning: "It is a big city." },
             de: { text: "Das ist ein *großer* Garten.", meaning: "It is a big garden.", basic: "groß" },
+            fi: { text: "Se on *suuri* puutarha.", meaning: "It is a big garden." },
+            is: { text: "Þetta er *stór* garður.", meaning: "It is a big garden." },
         },
     },
     {
@@ -112,33 +122,41 @@ export const WORD_TYPES: WordType[] = [
             fr: { text: "Je travaille *aujourd'hui*.", meaning: "I am working today." },
             ru: { text: "Я рабо́таю *сего́дня*.", meaning: "I am working today." },
             de: { text: "Ich arbeite *heute*.", meaning: "I am working today." },
+            fi: { text: "Työskentelen *tänään*.", meaning: "I am working today." },
+            is: { text: "Ég er að vinna *núna*.", meaning: "I am working now." },
         },
     },
     {
-        value: "pronoun", label: "pronoun", group: "small", tip: "Stands in for a noun: I, you, this.",
+        value: "pronoun", label: "pronoun", group: "pronoun", tip: "Stands in for a noun: I, you, this.",
         examples: {
             en: { text: "*She* is reading a book." },
             fr: { text: "*Elle* lit un livre.", meaning: "She is reading a book." },
             ru: { text: "*Она́* чита́ет кни́гу.", meaning: "She is reading a book." },
             de: { text: "*Sie* liest ein Buch.", meaning: "She is reading a book." },
+            fi: { text: "*Hän* lukee kirjaa.", meaning: "He or she is reading a book." },
+            is: { text: "*Hún* les bók.", meaning: "She is reading a book." },
         },
     },
     {
-        value: "preposition", label: "preposition", group: "small", tip: "A small word before a noun: in, on, with.",
+        value: "preposition", label: "preposition", group: "preposition", tip: "A small word before a noun: in, on, with.",
         examples: {
             en: { text: "The book is *on* the table." },
             fr: { text: "Le livre est *sur* la table.", meaning: "The book is on the table." },
             ru: { text: "Кни́га *на* столе́.", meaning: "The book is on the table." },
             de: { text: "Das Buch liegt *auf* dem Tisch.", meaning: "The book is on the table." },
+            fi: { text: "Kirja on pöydän *alla*.", meaning: "The book is under the table." },
+            is: { text: "Bókin er *á* borðinu.", meaning: "The book is on the table." },
         },
     },
     {
-        value: "number", label: "number", group: "small", tip: "Counts or orders: five, first.",
+        value: "number", label: "number", group: "number", tip: "Counts or orders: five, first.",
         examples: {
             en: { text: "I have *two* brothers." },
             fr: { text: "J'ai *deux* frères.", meaning: "I have two brothers." },
             ru: { text: "У меня́ *два* бра́та.", meaning: "I have two brothers." },
             de: { text: "Ich habe *zwei* Brüder.", meaning: "I have two brothers." },
+            fi: { text: "Minulla on *kaksi* veljeä.", meaning: "I have two brothers." },
+            is: { text: "Ég á *tvo* bræður.", meaning: "I have two brothers.", basic: "tveir" },
         },
     },
     {
@@ -148,6 +166,8 @@ export const WORD_TYPES: WordType[] = [
             fr: { text: "*Bonne nuit*, Anna !", meaning: "Good night, Anna!" },
             ru: { text: "*До́брое у́тро*, А́нна!", meaning: "Good morning, Anna!" },
             de: { text: "*Guten Morgen*, Anna!", meaning: "Good morning, Anna!" },
+            fi: { text: "*Hyvää huomenta*, Anna!", meaning: "Good morning, Anna!" },
+            is: { text: "*Góða nótt*, Anna!", meaning: "Good night, Anna!" },
         },
     },
     {
@@ -157,16 +177,20 @@ export const WORD_TYPES: WordType[] = [
             fr: { text: "*Comment ça va ?*", meaning: "How are you?" },
             ru: { text: "*Как дела́?*", meaning: "How are you?" },
             de: { text: "*Wie geht es dir?*", meaning: "How are you?" },
+            fi: { text: "*Mitä kuuluu?*", meaning: "How are you?" },
+            is: { text: "*Hvernig hefur þú það?*", meaning: "How are you?" },
         },
     },
     { value: LETTER, label: "letter", tip: "One letter of the alphabet; its translation is its sound.", examples: {}, keepsCase: true, provided: true },
     {
-        value: "other", label: "other", group: "small", tip: "Anything else: and, not, oh.",
+        value: "other", label: "other", group: "other", tip: "Anything else: and, not, oh.",
         examples: {
             en: { text: "tea *and* coffee" },
             fr: { text: "thé *et* café", meaning: "tea and coffee" },
             ru: { text: "чай *и* ко́фе", meaning: "tea and coffee" },
             de: { text: "Tee *und* Kaffee", meaning: "tea and coffee" },
+            fi: { text: "tee *ja* kahvi", meaning: "tea and coffee" },
+            is: { text: "te *og* kaffi", meaning: "tea and coffee" },
         },
     },
 ];
@@ -261,6 +285,20 @@ export const LANGUAGES: Record<string, Language> = {
             tip: "Last letter: a consonant or -й is usually masculine, -а or -я feminine, -о or -е neuter. Look up words ending in -ь.",
         },
     },
+    fi: {
+        label: "Finnish",
+        greeting: "Hei, mitä kuuluu?",
+    },
+    is: {
+        label: "Icelandic",
+        greeting: "Halló, hvernig hefur þú það?",
+        noun: {
+            field: "gender",
+            label: "Gender",
+            options: [MASCULINE, FEMININE, NEUTER],
+            tip: "Words in -ur, -ll or -i are often masculine, in -a or -ing feminine. Look up the others.",
+        },
+    },
 };
 
 export const LANGUAGE_OPTIONS: Option[] = Object.entries(LANGUAGES).map(([value, { label }]) => ({ value, label }));
@@ -278,6 +316,12 @@ export const LESSON_SIZE = 5;
 
 /** Choices for how many new words a stage gives per day; the default is NEW_PER_DAY in review.ts. */
 export const NEW_PER_DAY_OPTIONS: Option[] = ["5", "10", "15", "20"].map((count) => ({ value: count, label: count }));
+
+/** Switch for the highlights behind words; off until the user decides. */
+export const WORD_COLOURS = {
+    label: "Colour words by type",
+    options: [{ value: "off", label: "Off" }, { value: "on", label: "On" }] as Option[],
+};
 
 /** Switch for voices that don't run on the device; off until the user decides. */
 export const ONLINE_VOICES = {
@@ -375,4 +419,6 @@ export const SAMPLES: Sample[] = [
     { language: "fr", label: "French sample", contents: [sampleFrench] },
     { language: "ru", label: "Russian sample", contents: [russianAlphabet, russianWords, russianPhrases] },
     { language: "de", label: "German sample", contents: [sampleGerman] },
+    { language: "fi", label: "Finnish sample", contents: [sampleFinnish] },
+    { language: "is", label: "Icelandic sample", contents: [icelandicAlphabet, icelandicWords] },
 ];

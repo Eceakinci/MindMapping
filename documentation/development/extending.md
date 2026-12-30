@@ -25,9 +25,10 @@ What to change to add a language, a sample, a word type or a style.
     - `meaningLabel`: replaces "English" where a translation into English makes no sense
 2. **Add an example to each entry of `WORD_TYPES`**, in the same file. The word stands between asterisks. Leave out types the language doesn't have.
 3. **Add a sample**, see below.
+4. **Add word forms** for "Colour words by type", see below.
 
 - the voice needs nothing: the app finds voices by the language code
-- a language without an entry still works for imported words, but without gender, tips and sample
+- a language without an entry still works for imported words, but without gender, tips, sample and word colours
 
 ## A sample
 
@@ -50,10 +51,40 @@ What to change to add a language, a sample, a word type or a style.
 - use only words everyone can use; personal notes belong in `data/personal-*`, which git ignores
 - have a speaker of the language check it
 
+## Word forms
+
+They tell the app which word is a noun, a verb and so on in examples, phrases and sentences.
+
+1. **Create `data/grammar-<code>.json`.**
+
+    ```json
+    {
+      "meta": { "version": "1.0", "language": "es", "note": "Who wrote it and who checked it." },
+      "forms": {
+        "noun": ["agua", "casa"],
+        "verb": ["beber", "bebo"],
+        "article": ["el", "la"]
+      },
+      "exceptions": {
+        "La veo.": { "la": "pronoun" }
+      }
+    }
+    ```
+
+    - `forms`: every form that appears in the sample, under a `value` of `WORD_TYPES`. Capitals and Russian stress marks don't matter
+    - a form with two types stands once, under the usual one
+    - `exceptions`: texts in which a word has another type, exactly as in the sample
+    - "l'eau" is looked up as a whole first, then as "l" and "eau"; the same with hyphens
+2. **Import it in `src/utils/grammar.ts` and add it to `GRAMMARS`.**
+
+- a sentence added to a sample needs its new words here, or they stay plain
+- why lists and no grammar software: it would have to be downloaded for each language, and lists can be corrected by anyone
+
 ## A word type
 
 1. **Add it to `WORD_TYPES` in `src/data/ui.ts`** with a tip and one example per language.
-    - `group`: the colour it shares with others; leave it out for no colour
+    - `group`: its colour; types can share one. Leave it out for no colour
+    - a new group also needs an entry in `TypeGroup`, a `[data-group="..."]` rule in `app/globals.css` and `--type-...` in every style
     - `keepsCase: true`: capitals and punctuation stay as typed, as in sentences
 2. **Only if it gets a stage of its own**: add the stage to `StageId` and `STAGES`, and the type to `STAGE_BY_TYPE`. Otherwise it is in Words.
 
@@ -68,5 +99,6 @@ The palette button in the header switches between the listed styles; the setting
 
 ## Changes
 
+- 2026-12-30 — word forms per language, for colouring words by type
 - 2026-12-30 — the order in a sample only sets the order of the lessons
 - 2026-12-30 — created; the part about styles taken over from the project README

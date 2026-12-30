@@ -11,7 +11,7 @@ The parts of the app and how they work together. What one file does is described
 
 ```text
 app/                page.tsx (state and all actions), globals.css (layouts), layout.tsx
-data/               samples and older formats, as JSON
+data/               samples, word forms by type (grammar-*.json) and older formats, as JSON
 documentation/      these pages
 public/             files served as they are
 src/
@@ -36,6 +36,7 @@ app/page.tsx  ---- holds words, statistics, settings
         |  speech.ts   voices
         v
 src/components/  ---- show it and report what the user does
+        |  grammar.ts  the type of each word in a text, for TypedText.tsx
         |
         v
 app/page.tsx changes the words; storage.ts saves them, if saving is on
@@ -62,6 +63,11 @@ app/page.tsx changes the words; storage.ts saves them, if saving is on
     - words stay with the user, and nobody has to run or protect a server
     - cost: no sync between devices; the export file moves words by hand
     - a database is on the roadmap
+- **Word types looked up in lists (`grammar.ts`, `TypedText.tsx`)**
+    - problem: a sentence is plain text; nothing says which word is a verb
+    - alternative: grammar software. A large download per language, and mistakes nobody can correct in a file
+    - cost: words missing in `data/grammar-*.json` stay plain, and a word with two types gets the usual one
+    - `TypedText.tsx` gets the setting through a React context, so the components between don't pass it on
 - **Raw counts in the statistics**
     - days and stages can be added up; shares such as `correct / (correct + missed)` can't
     - one row per day: weeks follow from days, but not the other way round
@@ -85,5 +91,6 @@ npx tsc --noEmit --incremental false
 
 ## Changes
 
+- 2026-12-30 — word forms by type, `grammar.ts` and `TypedText.tsx`
 - 2026-12-30 — statistics are counted per day instead of per week
 - 2026-12-30 — created

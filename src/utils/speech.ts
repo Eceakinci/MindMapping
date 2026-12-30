@@ -18,6 +18,9 @@ const VOICES_TIMEOUT = 1000;
 /** The browser reports these when a newer text replaces the one being read. */
 const REPLACED = ["canceled", "interrupted"];
 
+/** Alone, these are also Russian words without stress, and then "о" sounds like "а". */
+const LONE_VOWEL = /^[ао]$/i;
+
 export type VoiceSettings = {
     /** Whether online voices may be used. */
     online: boolean;
@@ -76,7 +79,8 @@ export async function speak(text: string, language: string, { online, chosen }: 
         return;
     }
     // Voices know the stress themselves, and some stumble over the mark.
-    const utterance = new SpeechSynthesisUtterance(text.normalize("NFC").replace(STRESS_MARK, ""));
+    const plain = text.normalize("NFC").replace(STRESS_MARK, "");
+    const utterance = new SpeechSynthesisUtterance(LONE_VOWEL.test(plain) ? `${plain}\u0301` : plain);
     utterance.voice = voice;
     utterance.lang = voice.lang;
     utterance.rate = RATE;

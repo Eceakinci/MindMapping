@@ -22,9 +22,13 @@ The page warns you before closing with changes that are neither saved nor export
 | `data/sample-fr.json` | 80 French entries: 50 words with gender, 15 phrases, 15 sentences |
 | `data/sample-en.json` | 80 English entries with simple meanings: 50 words, 15 phrases, 15 sentences |
 | `data/sample-de.json` | 80 German entries: 50 words with article, 15 phrases, 15 sentences |
+| `data/sample-fi.json` | 80 Finnish entries: 50 words, 15 phrases, 15 sentences. Nouns have no gender and no article |
+| `data/sample-is.json` | 80 Icelandic entries: 50 words with gender, 15 phrases, 15 sentences |
+| `data/sample-is-alphabet.json` | The 10 Icelandic letters English lacks, with their sound and an example word |
+| `data/grammar-ru.json`, `-fr`, `-en`, `-de`, `-fi`, `-is` | No samples: word forms by type, for **Colour words by type**. How to add some is in [extending.md](../development/extending.md#word-forms) |
 | `data/data-1.0.json`, `data/data-1.1.json` | Older formats with 10 German words; not loaded by the app, but can be imported |
 
-All samples were written by an AI model and are not yet checked by a speaker of the language. The Russian sample loads all three of its files. Loading a sample only adds words you don't have; your own words, notes and levels stay.
+All samples and word forms were written by an AI model and are not yet checked by a speaker of the language. The Russian and Icelandic samples load all of their files. Loading a sample only adds words you don't have; your own words, notes and levels stay.
 
 ## File format
 
@@ -39,9 +43,9 @@ A file is a list of words:
 | Field | Meaning |
 |---|---|
 | `word` | The word itself; the only field every entry needs |
-| `language` | `en`, `fr`, `de` or `ru`; without it the app guesses Russian from Cyrillic letters, and German otherwise |
+| `language` | `en`, `fr`, `de`, `ru`, `fi` or `is`; without it the app guesses Russian from Cyrillic letters, and German otherwise |
 | `type` | noun, verb, letter, phrase and so on; decides the stage |
-| `article`, `gender` | For nouns: `der`, `die`, `das` in German; `m`, `f`, `n` in the others |
+| `article`, `gender` | For nouns: `der`, `die`, `das` in German; `m`, `f`, `n` in French, Russian and Icelandic |
 | `translations` | The English meaning as `en` |
 | `note` | Your own language, or anything that helps you remember; **In your words** in the app |
 | `example` | A sentence with the word |
@@ -85,5 +89,7 @@ The share of right answers is `correct / (correct + missed)`. Files from before 
 
 ## Changes
 
+- 2026-12-30 — Finnish and Icelandic samples
+- 2026-12-30 — files with word forms by type added to the table
 - 2026-12-30 — statistics per day and rounds per word (format 1.5), statistics view
 - 2026-12-30 — taken over from the project README; fields of a word added

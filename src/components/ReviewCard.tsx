@@ -17,9 +17,10 @@
 "use client";
 import { Volume2 } from "lucide-react";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { groupOf, LANGUAGES, LETTER, NOUN, TRANSLATIONS, type Stage, type StageId } from "../data/ui";
+import { ARTICLE, groupOf, LANGUAGES, LETTER, NOUN, TRANSLATIONS, type Stage, type StageId } from "../data/ui";
 import type { Word } from "../utils/storage";
 import { toProperCase } from "../utils/string";
+import { Typed, TypedText, TypeLegend } from "./TypedText";
 
 /** Longer texts (phrases, sentences) get a smaller font. */
 const LONG_TEXT = 14;
@@ -36,6 +37,7 @@ export function WordFace({ word, open, onListen }: FaceProps) {
     const grammar = word.type === NOUN ? language?.noun : undefined;
     const noun = grammar?.options.find((option) => option.value === word[grammar.field]);
     const meanings = TRANSLATIONS.filter(({ id }) => word.translations[id]);
+    const text = word.type === NOUN && language?.capitalNouns ? toProperCase(word.word) : word.word;
     return (
         <>
             <p className="card-type">
@@ -43,8 +45,9 @@ export function WordFace({ word, open, onListen }: FaceProps) {
                 {open && word.gender && noun && <span className="tone" data-tone={noun.tone}> {noun.label}</span>}
             </p>
             <p className="card-word" data-long={word.word.length > LONG_TEXT ? "" : undefined} lang={word.language}>
-                {open && word.article && <span className="tone" data-tone={noun?.tone}>{word.article} </span>}
-                {word.type === NOUN && language?.capitalNouns ? toProperCase(word.word) : word.word}
+                {open && word.article && <span className="tone" data-tone={noun?.tone}><Typed type={ARTICLE}>{word.article}</Typed> </span>}
+                {/* Phrases and sentences have no type of their own, but their words do; letters have none at all. */}
+                {groupOf(word.type) || word.type === LETTER ? <Typed type={word.type}>{text}</Typed> : <TypedText text={text} word={word} />}
                 {/* The sound of a letter is its answer. */}
                 {(open || word.type !== LETTER) && (
                     <button type="button" className="bar listen" aria-label="Listen" onClick={() => onListen(word)}>
@@ -60,8 +63,9 @@ export function WordFace({ word, open, onListen }: FaceProps) {
                     </p>
                 )}
                 {word.note && <p className="card-note">{word.note}</p>}
-                {word.example && <p className="card-example" lang={word.language}>{word.example}</p>}
+                {word.example && <p className="card-example" lang={word.language}><TypedText text={word.example} word={word} /></p>}
             </div>
+            <TypeLegend word={word} open={open} />
         </>
     );
 }

@@ -17,6 +17,16 @@ Close the browser completely and open it again afterwards. If the voice is still
 - a voice is a download of the system; the app can't install it for you
 - the Windows and Mac steps follow the help pages of Microsoft and Apple; the others are less certain, so a menu name may differ
 
+### Finnish and Icelandic
+
+| | Finnish | Icelandic |
+|---|---|---|
+| Windows | Heidi, installed as above | none in [Microsoft's list](https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-a-supported-languages-and-voices) |
+| Edge, online voices | Harri, Noora | Guðrún, Gunnar |
+| Other systems | not checked | not checked |
+
+For Icelandic on Windows, use Edge and switch online voices on.
+
 ## Online voices
 
 Online voices are off at first. They need no setup, but the browser sends every text it reads to a server. Not every browser has them.
@@ -37,4 +47,5 @@ The steps shown in the app are in `src/data/ui.ts`, the speaking in `src/utils/s
 
 ## Changes
 
+- 2026-12-30 — voices for Finnish and Icelandic
 - 2026-12-30 — taken over from the project README; causes of silence added

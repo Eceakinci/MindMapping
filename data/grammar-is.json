@@ -1,0 +1,17 @@
+{
+  "meta": { "version": "1.0", "language": "is", "note": "Word forms by type, for 'Colour words by type'. Written by Claude Opus 5.6 (claude-opus-5-6), not yet checked by a speaker. A word with two types stands under the usual one; exceptions name the texts where it is another." },
+  "forms": {
+    "noun": ["vatn", "vatnið", "hús", "húsið", "brauð", "brauðið", "móðir", "vinur", "bók", "bókin", "mamma", "pabbi", "borg", "borgin", "borginni", "Reykjavík", "Akureyri", "gata", "gatan", "bíll", "bíllinn", "taska", "töskunni", "borð", "borðið", "borðinu", "viður", "viði", "gluggi", "glugginn", "hurð", "hurðin", "sjór", "sjórinn", "fjall", "fjallið", "mjólk", "mjólkin", "ísskápur", "ísskápnum", "vinna", "vinnu", "vinnuna", "tími", "tíma", "dagur", "dag", "daginn", "degi", "hundur", "hund", "hundurinn", "köttur", "kötturinn", "epli", "eplið", "hótel", "hótelið", "te", "kaffi", "íslenska", "íslensku", "enska", "ensku", "klukkan", "garður", "kvöld", "nótt", "vika", "viku", "morgun", "Anna", "gaman", "klósett", "klósettið", "spurning", "spurningu", "maður", "ís", "sól", "bræður"],
+    "verb": ["vera", "er", "ert", "erum", "eruð", "eru", "drekka", "drekk", "drekkur", "kaupa", "kaupi", "lesa", "les", "veit", "vita", "hef", "hefur", "hafa", "fer", "fara", "sefur", "sofa", "vinnur", "búa", "bý", "býr", "tala", "talar", "skilja", "skil", "vilja", "vil", "borða", "borðum", "borðar", "gjörðu", "sjáumst", "heita", "heiti", "heitir", "kynnast", "geturðu", "get", "getur", "endurtekið", "læra", "kostar", "kosta", "ætla", "fá", "hjálpað", "hjálpa"],
+    "adjective": ["stór", "stórt", "lítill", "lítil", "lítinn", "lítið", "nýr", "ný", "nýtt", "góður", "góð", "gott", "góðan", "góða", "gamall", "gömul", "gamalt", "fallegur", "falleg", "fallegt", "kaldur", "köld", "kalt", "langur", "löng", "opinn", "lokuð", "hár", "hátt", "rauður", "rautt", "mikil", "mikla", "næstu"],
+    "adverb": ["heima", "heim", "hvar", "hvernig", "hvenær", "núna", "alltaf", "hér", "þar", "mjög", "smá", "auðvitað", "svo", "vel"],
+    "pronoun": ["ég", "þú", "hann", "hún", "það", "við", "þið", "þeir", "þær", "þau", "mig", "þig", "mér", "þér", "minn", "mín", "mitt", "þinn", "þín", "þitt", "þetta", "þessi", "hvað", "hver", "hverjum"],
+    "preposition": ["í", "á", "með", "úr", "frá", "til", "fyrir", "hjá", "um", "undir", "af"],
+    "number": ["einn", "ein", "eitt", "tveir", "tvær", "tvö", "tvo", "þrír", "þrjár", "þrjú", "fjórir", "fimm", "sex", "sjö", "átta", "níu", "tíu", "tólf"],
+    "other": ["og", "en", "eða", "að", "ekki", "já", "nei", "takk", "bless"]
+  },
+  "exceptions": {
+    "Ég er að vinna núna.": { "vinna": "verb" },
+    "Ég á lítinn hund.": { "á": "verb" }
+  }
+}

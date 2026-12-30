@@ -1,0 +1,19 @@
+{
+  "meta": { "version": "1.0", "language": "en", "note": "Word forms by type, for 'Colour words by type'. Written by Claude Opus 5.6 (claude-opus-5-6), not yet checked by a speaker. A word with two types stands under the usual one; exceptions name the texts where it is another." },
+  "forms": {
+    "noun": ["water", "day", "house", "houses", "floor", "floors", "bread", "home", "mother", "father", "friend", "friends", "book", "books", "mum", "dad", "city", "street", "car", "bag", "table", "window", "sea", "milk", "fridge", "work", "bus", "time", "course", "dog", "brothers", "apple", "town", "language", "languages", "evening", "station", "school", "tea", "noon", "garden", "coffee", "phone", "morning", "night", "lot", "cup", "week", "left", "moment", "name", "Anna", "English", "toilet", "question", "London"],
+    "article": ["the", "a", "an"],
+    "verb": ["be", "am", "is", "are", "was", "were", "re", "have", "has", "had", "do", "does", "don't", "doesn't", "did", "drink", "drinks", "buy", "buys", "read", "reads", "reading", "know", "knows", "open", "go", "goes", "eat", "eats", "sleeping", "live", "lives", "working", "speak", "speaks", "understand", "understands", "want", "wants", "need", "needs", "thank", "excuse", "see", "meet", "can", "could", "would", "will", "say", "learning", "learn", "like", "help"],
+    "adjective": ["fresh", "best", "big", "quiet", "new", "warm", "cold", "long", "small", "old", "nice", "good", "welcome", "next"],
+    "adverb": ["today", "tomorrow", "here", "there", "now", "always", "very", "together", "again", "slowly", "more", "just", "where", "how", "when"],
+    "pronoun": ["i", "you", "he", "she", "it", "we", "they", "me", "him", "her", "us", "them", "my", "your", "his", "its", "our", "their", "this", "that", "these", "those", "what", "who", "every"],
+    "preposition": ["in", "on", "at", "to", "by", "with", "of", "from", "for", "under"],
+    "number": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    "other": ["and", "or", "but", "not", "yes", "no", "please"]
+  },
+  "exceptions": {
+    "Nice to meet you.": { "to": "other" },
+    "How much is this?": { "much": "pronoun" },
+    "thank you very much": { "much": "adverb" }
+  }
+}

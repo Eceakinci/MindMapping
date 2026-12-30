@@ -11,6 +11,12 @@
     <img alt="Last Update" src="https://img.shields.io/github/last-commit/eceakinci/MindMapping" />
 </p>
 
+<p align="center">
+    <img alt="Four screens of the app: a lesson test asking for the meaning of a Russian word with four answers, the statistics with a calendar of active days and the vocabulary, the voice settings per language, and a lesson card on a phone in the dark theme" src="_display/0.16.0-lessons_statistics_voice.png" />
+    <br>
+    <sub><i>v0.16.0: lessons with a test, statistics, voice settings and the phone layout (statistics and voices are example data)</i></sub>
+</p>
+
 ------------------------------------------------------------------------------------------
 
 ## Features
@@ -22,8 +28,9 @@
 - [x] Lessons that teach new words one by one and end with a short test
 - [x] Daily review with spaced repetition, in four stages: alphabet, words, phrases, sentences
 - [x] Words read aloud by a voice of the device, with setup steps in the app; online voices only if you switch them on
+- [x] Words coloured by type (noun, verb, article ...) in every text, if you switch it on
 - [x] Tips for choosing the word type and the gender or article
-- [x] English, French, German and Russian, each with a sample; translations are in English, the English sample explains words in simple English
+- [x] English, Finnish, French, German, Icelandic and Russian, each with a sample; translations are in English, the English sample explains words in simple English
 - [x] Statistics: active days, a calendar of how much you studied, learned and effective vocabulary; also in the exported file
 - [x] A free note per word: your own language, or anything that helps you remember
 - [x] Train one language at a time and switch without losing the other

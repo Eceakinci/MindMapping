@@ -1,0 +1,20 @@
+{
+  "meta": { "version": "1.0", "language": "fr", "note": "Word forms by type, for 'Colour words by type'. Written by Claude Opus 5.6 (claude-opus-5-6), not yet checked by a speaker. A word with two types stands under the usual one; exceptions name the texts where it is another." },
+  "forms": {
+    "noun": ["eau", "maison", "pain", "maman", "papa", "ami", "amie", "livre", "ville", "rue", "voiture", "sac", "table", "fenêtre", "mer", "lait", "travail", "temps", "jour", "jours", "chien", "pomme", "Paris", "Lyon", "français", "anglais", "métro", "café", "thé", "midi", "jardin", "journée", "nuit", "mère", "père", "Anna", "revoir", "toilettes", "question", "frères"],
+    "article": ["le", "la", "les", "l", "un", "une", "des", "du"],
+    "verb": ["être", "suis", "es", "est", "sommes", "êtes", "sont", "avoir", "ai", "as", "a", "avons", "avez", "ont", "aller", "vais", "vas", "va", "allons", "allez", "vont", "boire", "bois", "boit", "achète", "acheter", "lire", "lis", "lit", "sais", "sait", "savoir", "fait", "faire", "habiter", "habite", "travailler", "travaille", "dort", "dormir", "manger", "mange", "mangeons", "parler", "parle", "parlez", "comprendre", "comprends", "comprend", "vouloir", "veux", "veut", "voudrais", "appelez", "appelle", "pouvez", "peux", "peut", "répéter", "apprends", "apprendre", "coûte", "aider", "plaît"],
+    "adjective": ["grand", "grande", "long", "longue", "nouveau", "nouvelle", "ouvert", "ouverte", "calme", "froid", "froide", "petit", "petite", "bon", "bonne", "vieux", "vieille", "beau", "belle", "noir", "noire", "sûr", "enchanté", "enchantée"],
+    "adverb": ["aujourd'hui", "ici", "là", "maintenant", "toujours", "très", "bien", "beaucoup", "peu", "demain", "où", "comment", "combien", "quand"],
+    "pronoun": ["je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "me", "m", "te", "t", "se", "s", "ce", "c", "ça", "cela", "moi", "toi", "lui", "eux", "mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs", "cet", "cette", "ces", "quoi", "qui", "quel", "quelle", "tous", "tout", "toute", "toutes"],
+    "preposition": ["à", "au", "aux", "de", "d", "dans", "en", "sur", "sous", "avec", "sans", "pour", "chez"],
+    "number": ["deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix"],
+    "other": ["et", "ou", "mais", "ne", "n", "pas", "oui", "non", "merci"]
+  },
+  "exceptions": {
+    "Je bois de l'eau.": { "de": "article" },
+    "de l'eau froide": { "de": "article" },
+    "Oui, bien sûr.": { "sûr": "adverb" },
+    "s'il vous plaît": { "s": "other" }
+  }
+}

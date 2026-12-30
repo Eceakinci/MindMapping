@@ -1,0 +1,24 @@
+{
+  "meta": { "version": "1.0", "language": "de", "note": "Word forms by type, for 'Colour words by type'. Written by Claude Opus 5.6 (claude-opus-5-6), not yet checked by a speaker. A word with two types stands under the usual one; exceptions name the texts where it is another." },
+  "forms": {
+    "noun": ["Wasser", "Haus", "Hause", "Brot", "Freund", "Mutter", "Vater", "Buch", "Mama", "Papa", "Stadt", "Berlin", "Auto", "Tisch", "Holz", "Tasche", "Fenster", "Tür", "Arbeit", "Zeit", "Hund", "Garten", "Katze", "Milch", "Apfel", "Blume", "Lampe", "Schreibtisch", "Deutsch", "Englisch", "Bahnhof", "Tee", "Uhr", "Dank", "Tag", "Nacht", "Anna", "Wiedersehen", "Toilette", "Kaffee", "Frage", "Brüder"],
+    "article": ["der", "die", "das", "den", "dem", "des", "ein", "eine", "einen", "einem", "einer", "eines"],
+    "verb": ["sein", "bin", "bist", "ist", "sind", "seid", "haben", "habe", "hast", "hat", "habt", "trinken", "trinke", "trinkt", "kaufen", "kaufe", "kauft", "liegt", "liegen", "weiß", "wissen", "fährt", "fahren", "wohnen", "wohne", "wohnt", "schläft", "schlafen", "riecht", "steht", "stehen", "lesen", "lese", "liest", "arbeiten", "arbeite", "arbeitet", "sprechen", "spreche", "spricht", "verstehen", "verstehe", "versteht", "wollen", "will", "gehen", "gehe", "geht", "essen", "esse", "isst", "heißen", "heiße", "heißt", "freut", "können", "kann", "wiederholen", "lernen", "lerne", "lernt", "kostet", "kosten", "möchte", "möchten", "helfen"],
+    "adjective": ["groß", "große", "großer", "großes", "großen", "offen", "geschlossen", "kalt", "kaltes", "kalte", "rot", "alt", "alte", "schön", "schöne", "klein", "kleine", "kleinen", "kleiner", "kleines", "neu", "neue", "neues", "neuer", "gut", "gute", "guten", "guter", "gutes"],
+    "adverb": ["heute", "morgen", "hier", "dort", "jetzt", "immer", "sehr", "schnell", "natürlich", "wo", "wie", "wann"],
+    "pronoun": ["ich", "du", "er", "sie", "es", "wir", "ihr", "mich", "dich", "ihn", "uns", "euch", "mir", "dir", "ihm", "ihnen", "mein", "meine", "meinen", "meiner", "dein", "deine", "unser", "unsere", "kein", "keine", "keinen", "was", "wer", "viel", "viele", "vielen", "bisschen", "jeder", "jede", "jeden", "jedes"],
+    "preposition": ["in", "im", "auf", "aus", "mit", "zu", "zum", "zur", "nach", "um", "bis", "von", "vom", "bei", "beim", "für", "an", "am", "ohne", "unter"],
+    "number": ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
+    "other": ["und", "oder", "aber", "nicht", "ja", "nein", "danke", "bitte"]
+  },
+  "exceptions": {
+    "guten Morgen": { "morgen": "noun" },
+    "Das ist ein großer Garten.": { "das": "pronoun" },
+    "Was ist das?": { "das": "pronoun" },
+    "Ich verstehe das nicht.": { "das": "pronoun" },
+    "Können Sie das bitte wiederholen?": { "das": "pronoun" },
+    "Wie viel kostet das?": { "das": "pronoun" },
+    "Die Blume riecht gut.": { "gut": "adverb" },
+    "bitte schön": { "schön": "adverb" }
+  }
+}

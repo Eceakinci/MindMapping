@@ -1,0 +1,15 @@
+{
+  "meta": {"version": "1.3", "language": "is", "note": "The letters English lacks. Written by an AI model; have an Icelandic speaker check it. Sounds are approximate; the example shows the letter in a word."},
+  "data": [
+    {"word": "Á á", "type": "letter", "translations": {"en": "ow as in cow"}, "example": "já"},
+    {"word": "Ð ð", "type": "letter", "translations": {"en": "th as in this, never starts a word"}, "example": "maður"},
+    {"word": "É é", "type": "letter", "translations": {"en": "ye as in yes"}, "example": "ég"},
+    {"word": "Í í", "type": "letter", "translations": {"en": "ee as in see"}, "example": "ís"},
+    {"word": "Ó ó", "type": "letter", "translations": {"en": "o as in go"}, "example": "sól"},
+    {"word": "Ú ú", "type": "letter", "translations": {"en": "oo as in moon"}, "example": "hús"},
+    {"word": "Ý ý", "type": "letter", "translations": {"en": "the same sound as í"}, "example": "nýr"},
+    {"word": "Þ þ", "type": "letter", "translations": {"en": "th as in thing"}, "example": "þú"},
+    {"word": "Æ æ", "type": "letter", "translations": {"en": "i as in nice"}, "example": "læra"},
+    {"word": "Ö ö", "type": "letter", "translations": {"en": "like u in fur, lips rounded"}, "example": "köttur"}
+  ]
+}

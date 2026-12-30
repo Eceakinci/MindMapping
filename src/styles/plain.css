@@ -26,7 +26,11 @@
     --type-verb: #7c3aed;
     --type-adjective: #0f766e;
     --type-adverb: #db2777;
-    --type-small: #6b7280; /* article, pronoun, preposition, number, other */
+    --type-article: #0038b3;
+    --type-pronoun: #6e2200;
+    --type-preposition: #309e0b;
+    --type-number: #670275;
+    --type-other: #6b7280;
 
     /* shape */
     --radius: 10px;
@@ -58,6 +62,10 @@
     --type-verb: #c4a5fd;
     --type-adjective: #5eead4;
     --type-adverb: #f9a8d4;
-    --type-small: #9ca3af;
+    --type-article: #3e80fe;
+    --type-pronoun: #f35e0d;
+    --type-preposition: #2fa314;
+    --type-number: #ca51b1;
+    --type-other: #9ca3af;
     --shadow: 0 1px 4px #00000080;
 }

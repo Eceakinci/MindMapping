@@ -1,0 +1,14 @@
+{
+  "meta": { "version": "1.0", "language": "fi", "note": "Word forms by type, for 'Colour words by type'. Written by Claude Opus 5.6 (claude-opus-5-6), not yet checked by a speaker. A word with two types stands under the usual one; exceptions name the texts where it is another." },
+  "forms": {
+    "noun": ["vesi", "vettä", "talo", "talossa", "leipä", "leipää", "äiti", "äitini", "isä", "ystävä", "ystäväni", "ystävän", "kirja", "kirjaa", "kaupunki", "kaupungissa", "Helsinki", "Helsingissä", "katu", "auto", "pöytä", "pöydällä", "pöydän", "ikkuna", "ovi", "meri", "järvi", "maito", "maitoa", "jääkaappi", "jääkaapissa", "työ", "työtä", "aika", "aikaa", "päivä", "päivää", "koira", "kissa", "omena", "asema", "koti", "kotona", "kotiin", "suomi", "suomea", "englanti", "englantia", "kahvi", "kahvia", "kahvin", "tee", "teetä", "kello", "puutarha", "puhelin", "huomenta", "ilta", "iltaa", "yö", "yötä", "viikko", "viikolla", "nimi", "nimeni", "nimesi", "Anna", "vessa", "kysymys", "kiitoksia", "veljeä"],
+    "verb": ["olla", "olen", "olet", "on", "olemme", "olette", "ovat", "ole", "juoda", "juon", "juot", "juo", "juomme", "ostaa", "ostan", "nukkuu", "nukkua", "lukea", "luen", "luet", "lukee", "asua", "asun", "asut", "asuu", "puhua", "puhun", "puhut", "puhuu", "puhutko", "ymmärtää", "ymmärrän", "ymmärrä", "haluta", "haluan", "haluat", "haluaa", "haluaisin", "mennä", "menen", "menet", "menee", "syödä", "syön", "syöt", "syö", "syömme", "työskentelen", "työskentelee", "tulla", "tulen", "tulee", "nähdään", "tutustua", "kuuluu", "voitko", "voin", "voi", "toistaa", "opiskelen", "opiskella", "maksaa", "auttaa"],
+    "adjective": ["suuri", "pieni", "pienessä", "uusi", "vanha", "hyvä", "hyvää", "kylmä", "kylmää", "kaunis", "pitkä", "punainen", "hauska", "ensi"],
+    "adverb": ["missä", "nyt", "tänään", "huomenna", "täällä", "tuolla", "erittäin", "hyvin", "aina", "paljon", "paljonko", "vähän", "auki", "kiinni", "tietysti", "milloin", "miten"],
+    "pronoun": ["minä", "sinä", "hän", "se", "me", "te", "he", "minun", "sinun", "hänen", "meidän", "teidän", "heidän", "minua", "sinua", "minulla", "sinulla", "hänellä", "tämä", "tuo", "mikä", "mitä", "kuka", "joka"],
+    "preposition": ["kanssa", "alla", "ilman", "ennen"],
+    "number": ["yksi", "kaksi", "kolme", "neljä", "viisi", "kuusi", "seitsemän", "kahdeksan", "yhdeksän", "kymmenen", "kaksitoista"],
+    "other": ["ja", "mutta", "tai", "ei", "en", "et", "emme", "ette", "eivät", "kyllä", "kiitos", "näkemiin"]
+  },
+  "exceptions": {}
+}

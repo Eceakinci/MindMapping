@@ -42,7 +42,7 @@ export type ParsedWords = {
 
 export type Theme = "light" | "dark";
 /** What is saved besides the words; "language" is the one being trained. */
-export type Settings = { theme: Theme; style: string; language: string | null; newPerDay: number; voice: VoiceSettings };
+export type Settings = { theme: Theme; style: string; language: string | null; newPerDay: number; voice: VoiceSettings; wordColours: boolean };
 
 export type SavedData = {
     /** "off": nothing saved. "broken": something is saved but can't be read. */
@@ -54,9 +54,11 @@ export type SavedData = {
     language: string | null;
     newPerDay: number | null;
     voice: VoiceSettings;
+    /** Highlights behind words, by word type. */
+    wordColours: boolean;
 };
 
-const KEYS = { words: "mindmapping.words", stats: "mindmapping.stats", theme: "mindmapping.theme", style: "mindmapping.style", language: "mindmapping.language", newPerDay: "mindmapping.newPerDay", voice: "mindmapping.voice" };
+const KEYS = { words: "mindmapping.words", stats: "mindmapping.stats", theme: "mindmapping.theme", style: "mindmapping.style", language: "mindmapping.language", newPerDay: "mindmapping.newPerDay", voice: "mindmapping.voice", wordColours: "mindmapping.wordColours" };
 
 const CYRILLIC = /[\u0400-\u04FF]/;
 const STRESS_MARK = /\u0301/g;
@@ -125,7 +127,7 @@ function parseVoice(saved: string | null): VoiceSettings {
 
 /** Reads what this browser holds. Saved words mean that the user has saving switched on. */
 export function loadSaved(): SavedData {
-    const saved: SavedData = { state: "off", words: [], stats: [], theme: "light", style: null, language: null, newPerDay: null, voice: DEFAULT_VOICE };
+    const saved: SavedData = { state: "off", words: [], stats: [], theme: "light", style: null, language: null, newPerDay: null, voice: DEFAULT_VOICE, wordColours: false };
     try {
         if (localStorage.getItem(KEYS.theme) === "dark") saved.theme = "dark";
         saved.style = localStorage.getItem(KEYS.style);
@@ -133,6 +135,7 @@ export function loadSaved(): SavedData {
         const newPerDay = Number(localStorage.getItem(KEYS.newPerDay));
         if (Number.isInteger(newPerDay) && newPerDay > 0) saved.newPerDay = newPerDay;
         saved.voice = parseVoice(localStorage.getItem(KEYS.voice));
+        saved.wordColours = localStorage.getItem(KEYS.wordColours) === "on";
         const words = localStorage.getItem(KEYS.words);
         if (words === null) return saved;
         saved.state = "broken";
@@ -156,6 +159,7 @@ export function saveAll(words: Word[], stats: StatRow[], settings: Settings): bo
         localStorage.setItem(KEYS.style, settings.style);
         localStorage.setItem(KEYS.newPerDay, String(settings.newPerDay));
         localStorage.setItem(KEYS.voice, JSON.stringify(settings.voice));
+        localStorage.setItem(KEYS.wordColours, settings.wordColours ? "on" : "off");
         if (settings.language) localStorage.setItem(KEYS.language, settings.language);
         return true;
     } catch {
