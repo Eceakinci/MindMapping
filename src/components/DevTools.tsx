@@ -1,213 +1,68 @@
+// ----------------------------------------------------------------------------------------
+//   author          : Kutay Coskuner
+//   ai-contributors : Claude Opus 5.6 (claude-opus-5-6)
+//   last update     : 2026-12-30
+//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
+//                     Check outputs before relying on them.
+// ----------------------------------------------------------------------------------------
+// DevTools.tsx -- shows the app in a phone- or tablet-sized frame while developing.
+//
+// Rendered by app/page.tsx in development only. The layouts react to the frame's size
+// (container queries in globals.css), so the preview uses the real mobile and tablet layouts.
+
 "use client";
-import { useState, useEffect } from "react";
-import { Smartphone, Tablet, Monitor, Sun, Moon, Brush } from "lucide-react";
+import { Monitor, Smartphone, Tablet, type LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
+import IconScreenLandscape from "../icons/icon-screen-landscape";
+import IconScreenPortrait from "../icons/icon-screen-portrait";
+
+export type Device = "mobile" | "tablet" | "desktop";
+export type Orientation = "portrait" | "landscape";
 
 type Props = {
-    visible: boolean;
-    device: string;
-    orientation: string;
-    setDevice: (d: string) => void;
-    setOrientation: (o: string) => void;
+    device: Device;
+    orientation: Orientation;
+    setDevice: (device: Device) => void;
+    setOrientation: (orientation: Orientation) => void;
 };
 
-const PortraitIcon = () => (
-    <svg
-        width="16"
-        height="20"
-        viewBox="0 0 16 20"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <rect
-            width="12"
-            height="18"
-            x="2"
-            y="1"
-            stroke="currentColor"
-            strokeWidth="2"
-            rx="2"
-        />
-    </svg>
-);
+const DEVICES: { id: Device; label: string; icon: LucideIcon }[] = [
+    { id: "mobile", label: "Mobile", icon: Smartphone },
+    { id: "tablet", label: "Tablet", icon: Tablet },
+    { id: "desktop", label: "Full window", icon: Monitor },
+];
 
-const LandscapeIcon = () => (
-    <svg
-        width="20"
-        height="16"
-        viewBox="0 0 20 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <rect
-            width="18"
-            height="12"
-            x="1"
-            y="2"
-            stroke="currentColor"
-            strokeWidth="2"
-            rx="2"
-        />
-    </svg>
-);
+const ORIENTATIONS: { id: Orientation; label: string; icon: ComponentType }[] = [
+    { id: "portrait", label: "Portrait", icon: IconScreenPortrait },
+    { id: "landscape", label: "Landscape", icon: IconScreenLandscape },
+];
 
-export default function DevTools({
-    visible,
-    device,
-    orientation,
-    setDevice,
-    setOrientation,
-}: Props) {
-    if (!visible) return null;
+/** Portrait width and height in pixels; desktop fills the window. */
+const FRAME_SIZES: Record<Exclude<Device, "desktop">, [number, number]> = {
+    mobile: [390, 844],
+    tablet: [820, 1180],
+};
 
-    const [mode, setMode] = useState("light");
-
-    useEffect(() => {
-        const style = document.createElement("style");
-        style.innerHTML = `
-      .dev-tools-container {
-        position: fixed;
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        border: 1px dashed;
-        padding: 10px;
-        border-radius: 2px;
-        text-align: center;
-        z-index: 1000;
-        min-width: 160px;
-        font-family: sans-serif;
-      }
-
-      .dev-tools-title {
-        margin-bottom: 6px;
-        text-transform: lowercase;
-        font-style: italic; 
-      }
-
-.dev-tools-row {
-    display: grid;
-    grid-template-columns: 70px 1fr;
-    align-items: center;           
-    gap: 8px;                       
-    margin-bottom: 6px;
+/** The size of the preview frame, or undefined for the full window. */
+export function frameStyle(device: Device, orientation: Orientation) {
+    if (device === "desktop") return undefined;
+    const [short, long] = FRAME_SIZES[device];
+    return orientation === "portrait" ? { width: short, height: long } : { width: long, height: short };
 }
 
-.dev-tools-label {
-    text-align: right;              
-    font-size: 0.75rem;
-    font-style: italic;
-    white-space: nowrap;
-}
-
-.dev-tools-buttons {
-    display: flex;
-    gap: 4px;                       
-}
-
-.dev-tools-buttons button {
-    width: 32px;                      
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    border: 1px solid;
-    border-radius: 4px;
-    background-color: #fff;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.dev-tools-buttons button.active {
-    background-color: #333;
-    color: #fff;
-}
-
-.dev-tools-buttons button:hover {
-    background-color: #ddd;
-}
-    `;
-        document.head.appendChild(style);
-        return () => document.head.removeChild(style);
-    }, []);
-
-    const changeMode = (newMode: string) => {
-        setMode(newMode);
-        document.documentElement.setAttribute("data-theme", newMode);
-    };
-
+export default function DevTools({ device, orientation, setDevice, setOrientation }: Props) {
     return (
-        <div className="dev-tools-container">
-            <div className="dev-tools-title">dev tools</div>
-
-            {/* Screen size row */}
-            <div className="dev-tools-row">
-                <div className="dev-tools-label">screen size</div>
-                <div className="dev-tools-buttons">
-                    <button
-                        className={device === "mobile" ? "active" : ""}
-                        onClick={() => setDevice("mobile")}
-                    >
-                        <Smartphone size={16} />
-                    </button>
-                    <button
-                        className={device === "tablet" ? "active" : ""}
-                        onClick={() => setDevice("tablet")}
-                    >
-                        <Tablet size={16} />
-                    </button>
-                    <button
-                        className={device === "desktop" ? "active" : ""}
-                        onClick={() => setDevice("desktop")}
-                    >
-                        <Monitor size={16} />
-                    </button>
-                </div>
-            </div>
-
-            {/* Orientation row */}
-            <div className="dev-tools-row">
-                <div className="dev-tools-label">orientation</div>
-                <div className="dev-tools-buttons">
-                    <button
-                        className={orientation === "portrait" ? "active" : ""}
-                        onClick={() => setOrientation("portrait")}
-                    >
-                        <PortraitIcon />
-                    </button>
-                    <button
-                        className={orientation === "landscape" ? "active" : ""}
-                        onClick={() => setOrientation("landscape")}
-                    >
-                        <LandscapeIcon />
-                    </button>
-                </div>
-            </div>
-
-            {/* Color mode row with icons */}
-            <div className="dev-tools-row">
-                <div className="dev-tools-label">color mode</div>
-                <div className="dev-tools-buttons">
-                    <button
-                        className={mode === "light" ? "active" : ""}
-                        onClick={() => changeMode("light")}
-                    >
-                        <Sun size={16} />
-                    </button>
-                    <button
-                        className={mode === "dark" ? "active" : ""}
-                        onClick={() => changeMode("dark")}
-                    >
-                        <Moon size={16} />
-                    </button>
-                    <button
-                        className={mode === "sepia" ? "active" : ""}
-                        onClick={() => changeMode("sepia")}
-                    >
-                        <Brush size={16} />
-                    </button>
-                </div>
-            </div>
+        <div className="dev-tools panel" role="group" aria-label="Dev tools">
+            {DEVICES.map(({ id, label, icon: Icon }) => (
+                <button key={id} type="button" className="bar" aria-label={label} aria-pressed={device === id} onClick={() => setDevice(id)}>
+                    <Icon size={16} strokeWidth={1.5} />
+                </button>
+            ))}
+            {ORIENTATIONS.map(({ id, label, icon: Icon }) => (
+                <button key={id} type="button" className="bar" aria-label={label} aria-pressed={orientation === id} disabled={device === "desktop"} onClick={() => setOrientation(id)}>
+                    <Icon />
+                </button>
+            ))}
         </div>
     );
 }

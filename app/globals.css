@@ -1,330 +1,916 @@
-/* --------------------------------------------------------------------------------------- 
-                information
---------------------------------------------------------------------------------------- */
-/*
-    Description : Global CSS for Project Mindmapping 
-    Version     : 0.11
-    Last Update : 22-Mar-2026
-    Author      : --
-    License     : MIT
-    License URL : https://www.tldrlegal.com/license/mit-license
-*/
+/* -----------------------------------------------------------------------------------------
+     author          : loory, Kutay Coskuner
+     ai-contributors : Claude Opus 5.6 (claude-opus-5-6)
+     last update     : 2026-12-30
+     disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
+                       Check outputs before relying on them.
+     license         : MIT, https://www.tldrlegal.com/license/mit-license
+   -----------------------------------------------------------------------------------------
+   globals.css -- the three layouts of Mind Mapping and where each style value is used.
 
-/* --------------------------------------------------------------------------------------- 
-                imports
---------------------------------------------------------------------------------------- */
+   Styles: every colour, font and shape is a variable set in src/styles/<style>.css, for
+   :root[data-style="<style>"] and its dark theme. This file holds no values of its own.
+
+   Layouts: mobile first, then tablet and PC as container queries on .app-frame. They follow
+   the frame and not the window, so the dev tools can preview them.
+
+   Hooks: .bar (anything clickable), .panel (any box), .panel-title (its heading).
+----------------------------------------------------------------------------------------- */
 
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* --------------------------------------------------------------------------------------- 
-                main
+/* ---------------------------------------------------------------------------------------
+                page
 --------------------------------------------------------------------------------------- */
-
 :root {
-    --col-1: black;
-    --col-2: black;
-    --col-3: black;
-    --bg-1: #f2f2f2;
-    --bg-2: #f6f6f6;
-    --bg-3: #e8eced;
-    --bg-trans-1: #f6f6f6cc;
-    --bg-trans-2: #f6f6f666;
-    --bg-rev-1: black;
-    --bg-rev-2: black;
-
-    --page-width-mobile: 98%;
-    --page-width-tablet: 90%;
-    --page-width-pc: 52%;
-    --page-width: var(--page-width-pc);
-    --page-width-max: 1920px;
-
-    --font-size: 1rem;
-
-    /* ---------- Fonts ----------- */
-    --main-font: default;
-    --title-font: var(--main-font);
-    --desc-font: var(--main-font);
-    --ui-font: var(--main-font);
-    --caption-font: var(--main-font);
-
-    margin: 0 auto;
+    color-scheme: light;
+    --gap: 0.75rem;
+    --fill-time: 0.18s;
 }
 
-/* Mobile: up to 480px */
-@media (max-width: 480px) {
-    :root {
-        --page-width: var(--page-width-mobile);
-        --font-size: 0.7rem;
-    }
-
-    .mobile-only {
-    }
-}
-
-/* Tablet: 481px to 1024px */
-@media (min-width: 481px) and (max-width: 1024px) {
-    :root {
-        --page-width: var(--page-width-tablet);
-        --font-size: 0.9rem;
-    }
-
-    .tablet-only {
-    }
-}
-
-/* Desktop / PC: 1025px and above */
-@media (min-width: 1025px) {
-    :root {
-        --page-width: var(--page-width-pc);
-        --font-size: 1rem;
-    }
-
-    .desktop-only {
-        /* styles for desktop */
-    }
+:root[data-theme="dark"] {
+    color-scheme: dark;
 }
 
 html,
 body {
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
-        Cantarell, "Open Sans", "Helvetica Neue", Raleway, "Raleway",
-        sans-serif, monospace;
     height: 100%;
-    font-family: var(--main-font), sans-serif;
+    margin: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    overflow: hidden;
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-soft) transparent;
+}
+
+:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------------------
+                hooks
+--------------------------------------------------------------------------------------- */
+.panel {
+    background-color: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.panel-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+    background-color: var(--title-bg);
+    color: var(--title-ink);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: var(--title-spacing);
+    text-transform: var(--title-case);
+}
+
+.panel-title::before {
+    content: "";
+    display: var(--title-marker);
+    width: 0.7rem;
+    height: 0.7rem;
+    background-color: currentColor;
+}
+
+/* The ink fills the bar from the left when it is pointed at, pressed or selected. */
+.bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: linear-gradient(var(--ink), var(--ink)) no-repeat left / 0% 100%;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-size var(--fill-time) ease-out, color var(--fill-time) ease-out;
+}
+
+.bar[aria-current],
+.bar[aria-pressed="true"],
+.bar[aria-checked="true"],
+.bar[aria-selected="true"],
+.bar:has(input:checked),
+.bar:active:not(:disabled) {
+    background-size: 100% 100%;
+    color: var(--ink-inverse);
+}
+
+/* Touch screens keep "hover" after a tap, so only real pointers get it. */
+@media (hover: hover) {
+    .bar:hover:not(:disabled) {
+        background-size: 100% 100%;
+        color: var(--ink-inverse);
+    }
+}
+
+.bar:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.bar:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+}
+
+/* A key as printed on the keyboard. */
+kbd {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0.05em 0.4em;
+    border: 1px solid currentColor;
+    border-radius: calc(var(--radius) / 2);
+    font: inherit;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.bar-primary {
+    border-color: var(--ink);
+    border-left-width: 0.6rem;
+}
+
+/* ---------------------------------------------------------------------------------------
+                frame and mobile layout
+--------------------------------------------------------------------------------------- */
+.app-root {
+    display: grid;
+    place-items: center;
+    height: 100dvh;
+}
+
+.app-frame {
+    position: relative;
+    container: app / size;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100dvh;
+    overflow: hidden;
+    background: var(--backdrop);
+}
+
+.app-frame[style] {
+    outline: 1px solid var(--line);
+}
+
+.app {
+    display: grid;
+    grid-template: "header" auto "stage" minmax(0, 1fr) "message" auto "menu" auto / minmax(0, 1fr);
+    gap: var(--gap);
+    height: 100%;
+    padding: var(--gap);
+    padding-bottom: calc(var(--gap) + env(safe-area-inset-bottom));
+}
+
+.app-header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: var(--gap);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+}
+
+/* The buttons belong together, so they sit closer than the other parts. */
+.app-header .bar + .bar {
+    margin-left: calc(0.25rem - var(--gap));
+}
+
+.app-header h1 {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: var(--title-spacing);
+    text-transform: var(--title-case);
+    white-space: nowrap;
+}
+
+.counter {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+.unsaved {
+    width: 0.6rem;
+    height: 0.6rem;
+    background-color: var(--error);
+}
+
+.menu {
+    grid-area: menu;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+}
+
+.menu-entry {
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.4rem 0;
+    font-size: 0.75rem;
+}
+
+.stage {
+    grid-area: stage;
+    display: flex;
+    overflow: auto;
+    padding: 2px 6px 6px 2px; /* room for the panel shadow and focus outline */
+}
+
+.stage > * {
+    margin: auto;
+}
+
+.message {
+    grid-area: message;
+    min-height: 1.5rem;
+    margin: 0;
+    color: var(--ink-soft);
+    text-align: center;
+}
+
+.version {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+}
+
+.version a {
+    display: grid;
+    place-items: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+}
+
+.version a:hover {
+    color: var(--ink);
+}
+
+/* On phones the menu is at the bottom, so the version stands in the settings. */
+.app > .version {
+    display: none;
+}
+
+.word-list {
+    display: none;
+}
+
+/* ---------------------------------------------------------------------------------------
+                cards: daily review and browsing
+--------------------------------------------------------------------------------------- */
+.slider {
+    display: grid;
+    grid-template: "card card" minmax(0, 1fr) "prev next" auto / 1fr 1fr;
+    gap: var(--gap);
+    width: 100%;
+    height: 100%;
+    max-height: 30rem;
+}
+
+.study {
+    display: grid;
+    grid-template: "stages" auto "card" minmax(0, 1fr) "actions" auto / minmax(0, 1fr);
+    gap: var(--gap);
+    width: 100%;
+    height: 100%;
+    max-width: 52rem;
+    max-height: 36rem;
+}
+
+.stages {
+    grid-area: stages;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+}
+
+.stage-entry {
+    flex-wrap: wrap;
+    gap: 0 0.5rem;
+    min-width: 0;
+    padding: 0.3rem 0;
+    font-size: 0.8rem;
+}
+
+.study-actions {
+    grid-area: actions;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--gap);
+    min-height: 3.25rem;
+}
+
+.study-actions kbd {
+    display: none;
+}
+
+.study-done {
+    font-size: 1.6rem;
+}
+
+.slider-card,
+.study-card {
+    grid-area: card;
+    display: flex;
+    overflow: hidden auto;
+    touch-action: pan-y;
+}
+
+.slider-prev {
+    grid-area: prev;
+}
+
+.slider-next {
+    grid-area: next;
+}
+
+.flip {
+    transform: scaleX(-1);
+}
+
+.slide {
+    width: 100%;
+    margin: auto;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.slide p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.slide-next {
+    --from: 2rem;
+    animation: slide-in 0.22s ease-out;
+}
+
+.slide-prev {
+    --from: -2rem;
+    animation: slide-in 0.22s ease-out;
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(var(--from));
+    }
+}
+
+.card-type {
+    color: var(--ink-soft);
+    letter-spacing: var(--title-spacing);
+    text-transform: var(--title-case);
+}
+
+.card-word {
+    font-size: clamp(2rem, 9cqi, 3.75rem);
+    line-height: 1.25;
+}
+
+.card-word[data-long] {
+    font-size: clamp(1.5rem, 6cqi, 2.5rem);
+}
+
+.listen {
+    margin-left: 0.6rem;
+    font-size: 1rem;
+    vertical-align: middle;
+}
+
+.card-answer[data-open="false"] {
+    visibility: hidden;
+}
+
+.slide .card-example {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.2rem;
+}
+
+.slide .card-meaning {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 1.25rem;
+    margin-top: 0.4rem;
+    color: var(--ink-soft);
+    font-size: 1.2rem;
+}
+
+.slide .card-note {
+    margin-top: 0.2rem;
+    font-size: 1.2rem;
+}
+
+/* Word types: a square in front of the name. The border keeps it visible on a filled bar. */
+[data-group]::before {
+    content: "";
+    display: inline-block;
+    width: 0.7em;
+    height: 0.7em;
+    margin-right: 0.45em;
+    border: 1px solid currentColor;
+    background-color: var(--type-color);
+}
+
+[data-group="noun"] {
+    --type-color: var(--type-noun);
+}
+
+[data-group="verb"] {
+    --type-color: var(--type-verb);
+}
+
+[data-group="adjective"] {
+    --type-color: var(--type-adjective);
+}
+
+[data-group="adverb"] {
+    --type-color: var(--type-adverb);
+}
+
+[data-group="small"] {
+    --type-color: var(--type-small);
+}
+
+.tone[data-tone="1"] {
+    color: var(--tone-1);
+}
+
+.tone[data-tone="2"] {
+    color: var(--tone-2);
+}
+
+.tone[data-tone="3"] {
+    color: var(--tone-3);
+}
+
+/* ---------------------------------------------------------------------------------------
+                forms, start and data screens, dialog
+--------------------------------------------------------------------------------------- */
+.word-form,
+.start,
+.data-panel,
+.dialog {
+    width: 100%;
+    max-width: 40rem;
+}
+
+.word-form {
+    max-width: 52rem;
+}
+
+.word-form-fields {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem 1rem 0;
+}
+
+.field {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
     margin: 0;
     padding: 0;
-    color: var(--col-1);
-    transition: background-color 0.2s;
+    border: 0;
 }
 
-/* --------------------------------------------------------------------------------------- 
-                color modes
---------------------------------------------------------------------------------------- */
-[color-scheme="dark"],
-.dark-mode {
+.field legend,
+.field > span {
+    padding: 0;
+    color: var(--ink-soft);
 }
 
-[color-scheme="light"],
-.light-mode {
-}
-
-[color-scheme="sepia"],
-.sepia-mode {
-}
-
-/* --------------------------------------------------------------------------------------- 
-                centering
---------------------------------------------------------------------------------------- */
-.vertical-center {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.horizontal-center {
-    display: flex;
+.field input[type="text"] {
     width: 100%;
-    justify-content: center;
-    flex-direction: row;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line);
+    border-left: 0.35rem solid var(--ink);
+    border-radius: var(--radius);
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 1rem; /* smaller makes iOS zoom in on focus */
 }
 
-.center-content {
+.field input::placeholder {
+    color: var(--ink-soft);
+    opacity: 1;
+}
+
+.field input[aria-invalid] {
+    border-color: var(--error);
+}
+
+.choices {
     display: flex;
-    height: 100%;
-    width: 100%;
-    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.choice {
+    position: relative;
+    flex: 1 0 auto;
+}
+
+.choice input {
+    position: absolute;
+    opacity: 0;
+}
+
+.hint {
+    display: flex;
     align-items: center;
-    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0;
+    color: var(--ink-soft);
 }
 
-/* --------------------------------------------------------------------------------------- 
-                layout
---------------------------------------------------------------------------------------- */
-.layout-box {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    border: 1px dashed rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    box-sizing: border-box;
+.hint .bar {
+    flex-shrink: 0;
 }
 
-.layout-box-borderless {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
-    border: 0px dashed rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    box-sizing: border-box;
-}
-
-/* --------------------------------------------------------------------------------------- 
-                experimental
---------------------------------------------------------------------------------------- */
-/* Base overlay wrapper */
-.responsive-overlay {
-    position: relative;
-    margin: 0 auto;
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    overflow: hidden;
-    transition:
-        width 0.3s,
-        height 0.3s;
-}
-
-/* Mobile overlay portrait */
-.overlay-mobile-portrait {
-    width: 100%;
-    height: 100%;
-    max-width: 360px;
-    max-height: 640px;
-}
-
-.overlay-mobile-landscape {
-    width: 100%;
-    height: 100%;
-    max-width: 640px;
-    max-height: 360px;
-}
-
-/* Tablet overlay */
-.overlay-tablet-portrait {
-    width: 100%;
-    height: 100%;
-    max-width: 768px;
-    max-height: 1024px;
-}
-
-.overlay-tablet-landscape {
-    width: 100%;
-    height: 100%;
-    max-width: 1024px;
-    max-height: 768px;
-}
-
-/* Desktop overlay */
-.overlay-desktop-portrait,
-.overlay-desktop-landscape {
-    width: 100%;
-    height: 100vh;
-    max-width: 1920px;
-    max-height: 1080px;
-    position: relative;
-}
-
-/* Optional: center content inside overlay */
-.responsive-overlay > * {
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-}
-
-/* --------------------------------------------------------------------------------------- 
-                application specific
---------------------------------------------------------------------------------------- */
-.download-data {
-    width: 2rem;
-    height: 2rem;
-    position: absolute;
-    top: 0.2rem;
-    right: 0.2rem;
-    display: flex;
-}
-
-/*          main region          */
-.overlay-mobile-portrait .main-region {
-    width: 84%;
-    height: 64%;
-}
-
-/*          sequence next, prev          */
-.overlay-mobile-portrait .sequence-prev {
-    position: absolute;
-    width: 6%;
-    height: 60%;
-    left: 0rem;
-}
-
-.overlay-mobile-portrait .sequence-next {
-    position: absolute;
-    width: 6%;
-    height: 60%;
-    right: 0rem;
-}
-
-.overlay-mobile-portrait .crud-functions {
-    position: absolute;
+.tips {
     display: grid;
-    grid-template-columns: repeat(4, 1fr); 
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tip {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    justify-items: start;
     width: 100%;
-    height: 5%;
-    bottom: .2rem;
-    gap: 1rem;
+    text-align: left;
 }
 
-.overlay-mobile-landscape .main-region {
-    width: 70%;
-    height: 60%;
+.example {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
 }
 
-/*          sequence next, prev          */
-.overlay-mobile-landscape .sequence-prev {
+.example b {
+    font-weight: 700;
+}
+
+.form-error {
+    min-height: 1.5rem;
+    margin: 0.5rem 1rem 0;
+    color: var(--error);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem 1rem;
+}
+
+.options {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.option {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    min-height: 3.25rem;
+}
+
+.data-status {
+    margin: 1rem 1rem 0;
+}
+
+.backdrop {
     position: absolute;
-    width: 12%;
-    height: 60%;
-    left: 0rem;
+    inset: 0;
+    z-index: 10;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr); /* lets a window that is too tall scroll inside */
+    place-items: center;
+    padding: 1rem;
+    background-color: var(--veil);
 }
 
-.overlay-mobile-landscape .sequence-next {
-    position: absolute;
-    width: 12%;
-    height: 60%;
-    right: 0rem;
+.dialog {
+    max-width: 26rem;
 }
 
-.overlay-tablet-portrait .main-region {
-    width: 60%;
-    height: 50%;
+.settings {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 34rem;
+    max-height: 100%;
+    outline: none; /* the window takes the focus only to hand it on */
 }
 
-.overlay-mobile-portrait .sequence-next {
-    position: absolute;
-    width: 6%;
-    height: 50%;
-    right: 0rem;
+.settings-head,
+.settings-tabs {
+    display: flex;
+    gap: 0.35rem;
 }
 
-.overlay-mobile-landscape .main-region {
-    width: 70%;
-    height: 60%;
+.settings-head {
+    justify-content: space-between;
+    padding: 1rem 1rem 0;
 }
 
-.overlay-tablet-landscape .main-region {
-    width: 60%;
-    height: 50%;
+/* No Esc key on touch screens. */
+@media (hover: none) {
+    .settings-head kbd {
+        display: none;
+    }
 }
 
-[class*="overlay-desktop"] .main-region {
-    width: 40%;
-    height: 50%;
+/* Both tabs have the same height, so the window doesn't jump. */
+.settings-body {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    height: 21.5rem;
+    min-height: 0;
+    padding: 1rem;
+    overflow-y: auto;
 }
 
-.sequence-next {
-    position: absolute;
-    right: 0.2rem;
+.settings .version {
+    padding: 0.5rem 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.keys {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+}
+
+.keys > div {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+}
+
+.keys dt {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.keys dd {
+    margin: 0;
+}
+
+.dialog > p {
+    margin: 1rem;
+    overflow-wrap: anywhere;
+}
+
+/* Phones: the header buttons need the room. */
+@container app (max-width: 479px) {
+    .app-header {
+        --gap: 0.4rem;
+    }
+
+    .app-header h1 {
+        font-size: 0.85rem;
+    }
+
+    .app-header .bar {
+        padding: 0.4rem;
+    }
+}
+
+@container app (max-width: 359px) {
+    .app-header h1 {
+        line-height: 1.15;
+        white-space: normal; /* one word per line */
+    }
+}
+
+/* ---------------------------------------------------------------------------------------
+                tablet (and phones held sideways)
+--------------------------------------------------------------------------------------- */
+@container app (min-width: 600px) {
+    .app {
+        --gap: 1rem;
+        grid-template: "header" auto "menu" auto "stage" minmax(0, 1fr) "message" auto / minmax(0, 1fr);
+        padding: 1.25rem;
+    }
+
+    .menu-entry {
+        flex-direction: row;
+        gap: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .stage-entry {
+        font-size: 1rem;
+    }
+
+    .app > .version {
+        grid-area: message;
+        display: flex;
+        justify-self: start;
+    }
+
+    .settings .version {
+        display: none;
+    }
+
+    .slider {
+        grid-template: "prev card next" minmax(0, 1fr) / auto minmax(0, 1fr) auto;
+        max-width: 52rem;
+    }
+
+    .word-form-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .field-wide {
+        grid-column: 1 / -1;
+    }
+
+    .slide .card-example {
+        font-size: 1.4rem;
+    }
+}
+
+/* Not wide enough for both: the message takes the place of the version. */
+@container app (min-width: 600px) and (max-width: 1199px) {
+    .message:not([data-empty]) ~ .version {
+        visibility: hidden;
+    }
+}
+
+/* Low screens: less air, so the card keeps its room. */
+@container app (min-width: 600px) and (max-height: 480px) {
+    .app {
+        --gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .slide {
+        padding: 0.5rem 1rem;
+    }
+
+    .study {
+        grid-template: "stages card actions" minmax(0, 1fr) / 8rem minmax(0, 1fr) 8rem;
+        max-width: none;
+    }
+
+    .stages,
+    .study-actions {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        grid-auto-rows: minmax(0, 1fr);
+    }
+
+    .stage-entry {
+        min-height: 0;
+        font-size: 0.8rem;
+    }
+
+    .card-word {
+        font-size: 2rem;
+    }
+
+    .card-word[data-long] {
+        font-size: 1.6rem;
+    }
+
+    .slide .card-example {
+        margin-top: 0.4rem;
+        padding-top: 0.4rem;
+        font-size: 1.1rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------
+                PC
+--------------------------------------------------------------------------------------- */
+@container app (min-width: 1000px) and (min-height: 481px) {
+    .app {
+        --gap: 1.5rem;
+        grid-template:
+            "header header header" auto
+            "menu stage list" minmax(0, 1fr)
+            "message message message" auto / 13rem minmax(0, 1fr) 16rem;
+        max-width: 90rem;
+        margin: 0 auto;
+        padding: 1.5rem 2rem;
+    }
+
+    .menu {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        align-content: start;
+        gap: 0.4rem;
+    }
+
+    .menu-entry {
+        justify-content: flex-start;
+        padding: 0.4rem 0.9rem;
+    }
+
+    .study-actions kbd {
+        display: inline-block;
+    }
+
+    .word-list {
+        grid-area: list;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        margin-bottom: 6px;
+    }
+
+    .word-list-items {
+        flex: 1;
+        min-height: 0;
+        margin: 0;
+        padding: 0.4rem;
+        overflow-y: auto;
+        list-style: none;
+    }
+
+    .word-list-items .bar {
+        justify-content: space-between;
+        width: 100%;
+        min-height: 2.25rem;
+        border-color: transparent;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------
+                dev tools, motion
+--------------------------------------------------------------------------------------- */
+.dev-tools {
+    position: fixed;
+    bottom: 1rem;
+    right: 1rem; /* the left corner holds Next's own badge */
+    z-index: 20;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+}
+
+.dev-tools .bar {
+    min-width: 2rem;
+    min-height: 2rem;
+    padding: 0.25rem;
+}
+
+/* No room for a preview frame on a small window: it already shows the small layout. */
+@media (max-width: 999px) {
+    .dev-tools {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide,
+    .bar {
+        animation: none;
+        transition: none;
+    }
 }

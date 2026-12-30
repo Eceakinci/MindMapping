@@ -1,67 +1,39 @@
+// ----------------------------------------------------------------------------------------
+//   author          : Kutay Coskuner, loory
+//   ai-contributors : Claude Opus 5.6 (claude-opus-5-6)
+//   last update     : 2026-12-30
+//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
+//                     Check outputs before relying on them.
+// ----------------------------------------------------------------------------------------
+// DeleteComponent.tsx -- asks before something is lost: a word, the open words or the saved data.
+//
+// The page makes everything behind it inert, so focus can't leave the box, and handles Esc: it
+// cancels the question and must not open the settings with the same key press.
+
 "use client";
-import React, { useState, useEffect } from "react";
-import Slider from "./Slider";
 
-interface DeleteComponentProps {
-  data: { type: string; article: string; word: string; example: string }[];
-  onDelete: (index: number) => void;
-  currentIndex?: number;
-}
+export type Confirmation = {
+    title: string;
+    text: string;
+    /** Text of the button that goes ahead. */
+    action: string;
+    onConfirm: () => void;
+};
 
-export default function DeleteComponent({ data, onDelete, currentIndex }: DeleteComponentProps) {
-  const [index, setIndex] = useState(0);
-  const settedIndex = currentIndex;
+type Props = Confirmation & { onCancel: () => void };
 
-  useEffect(() => {
-    if (index >= data.length && data.length > 0) {
-      setIndex(data.length - 1);
-    }
-  }, [data, index]);
-
-
-  const handleConfirmDelete = () => {
-    if (data.length === 0) return;
-    onDelete(index);
-  };
-
-  const buttonClass =
-    "px-4 py-2 rounded-[2px] border border-gray-700 font-semibold hover:bg-gray-100 transition";
-
-  return (
-    <div className="relative w-[36vw] min-w-[300px] mx-auto shadow-md rounded-[2px] p-4">
-      <Slider
-          startIndex={settedIndex}
-          items={data.map((item) => (
-          <div key={item.word + item.type} className="space-y-2 px-4">
-            <p className="italic text-gray-600">{item.type}</p>
-            <div>
-              <strong>
-                <span
-                  className={
-                    item.article === "der"
-                      ? "text-blue-300"
-                      : item.article === "die"
-                      ? "text-red-300"
-                      : "text-green-300"
-                  }
-                >
-                  {item.article}
-                </span>{" "}
-                <span className="opacity-80">{item.word}</span>
-              </strong>
+export default function DeleteComponent({ title, text, action, onConfirm, onCancel }: Props) {
+    return (
+        <div className="backdrop">
+            <div className="dialog panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+                <h2 id="confirm-title" className="panel-title">{title}</h2>
+                <p id="confirm-text">{text}</p>
+                <div className="actions">
+                    {/* Cancel gets the focus, so a stray Enter loses nothing. */}
+                    <button type="button" className="bar" autoFocus onClick={onCancel}>Cancel</button>
+                    <button type="button" className="bar bar-primary" onClick={onConfirm}>{action}</button>
+                </div>
             </div>
-            <p className="text-gray-800 opacity-70 italic">{item.example}</p>
-          </div>
-        ))}
-        classes="px-16 pt-6 w-full"
-        onIndexChange={setIndex}
-      />
-
-      <div className="flex justify-center mt-4">
-        <button className={buttonClass} onClick={handleConfirmDelete}>
-          Confirm Delete
-        </button>
-      </div>
-    </div>
-  );
+        </div>
+    );
 }

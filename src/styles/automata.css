@@ -1,0 +1,67 @@
+/* -----------------------------------------------------------------------------------------
+     author          : Kutay Coskuner
+     ai-contributors : Claude Opus 5.6 (claude-opus-5-6)
+     last update     : 2026-12-30
+     disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
+                       Check outputs before relying on them.
+   -----------------------------------------------------------------------------------------
+   automata.css -- parchment, brown ink, thin lines and square markers, inspired by the menus
+   of NieR: Automata. Only values; app/globals.css decides where each one is used.
+----------------------------------------------------------------------------------------- */
+
+:root[data-style="automata"] {
+    /* colours */
+    --bg: #d1cdb7;
+    --panel: #dcd8c4;
+    --ink: #454138;
+    --ink-soft: #5a5547;
+    --ink-inverse: #d1cdb7;
+    --line: #45413866;
+    --veil: #d1cdb7cc;
+    --error: #87301f;
+    --tone-1: #2f4f63; /* der, masculine */
+    --tone-2: #87301f; /* die, feminine */
+    --tone-3: #45561f; /* das, neuter */
+    --type-noun: #8f620e;
+    --type-verb: #6a4a8c;
+    --type-adjective: #1f7068;
+    --type-adverb: #a8447a;
+    --type-small: #6e6a62; /* article, pronoun, preposition, number, other */
+
+    /* shape */
+    --radius: 0;
+    --shadow: 4px 4px 0 #45413833;
+    --grid: #4541380d;
+    --backdrop:
+        linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 6px 6px,
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 6px 6px;
+
+    /* text */
+    --font: var(--font-commissioner), "Segoe UI", sans-serif;
+    --title-bg: var(--ink);
+    --title-ink: var(--ink-inverse);
+    --title-spacing: 0.12em;
+    --title-case: uppercase;
+    --title-marker: block;
+}
+
+:root[data-style="automata"][data-theme="dark"] {
+    --bg: #2b2923;
+    --panel: #36332b;
+    --ink: #d1cdb7;
+    --ink-soft: #aea994;
+    --ink-inverse: #2b2923;
+    --line: #d1cdb766;
+    --veil: #2b2923cc;
+    --error: #e0a18e;
+    --tone-1: #9fbccb;
+    --tone-2: #e0a18e;
+    --tone-3: #b9c890;
+    --type-noun: #d9a94a;
+    --type-verb: #b59ad6;
+    --type-adjective: #6fc0b4;
+    --type-adverb: #e08bb4;
+    --type-small: #a09b8c;
+    --shadow: 4px 4px 0 #00000066;
+    --grid: #d1cdb70a;
+}

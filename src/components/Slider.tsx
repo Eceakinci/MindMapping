@@ -1,191 +1,73 @@
-"use client";
-import React, { useState, useRef, useEffect } from "react";
+// ----------------------------------------------------------------------------------------
+//   author          : loory, Kutay Coskuner
+//   ai-contributors : Claude Opus 5.6 (claude-opus-5-6)
+//   last update     : 2026-12-30
+//   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
+//                     Check outputs before relying on them.
+// ----------------------------------------------------------------------------------------
+// Slider.tsx -- shows one card at a time, with previous / next by button, swipe and arrow keys.
+//
+// The parent owns the index. Only the current card is rendered, so long lists stay fast.
 
-type SwiperProps = {
-    items: React.ReactNode[];
-    width?: number;
-    classes?: string;
-    onIndexChange?: (index: number) => void; // optional callback for parent
-    startIndex?: number;
-    isStudy?: boolean
+"use client";
+import React, { useEffect, useRef, useState } from "react";
+import IconArrowLeft from "../icons/icon-arrow-left";
+
+/** Shortest finger movement, in pixels, that counts as a swipe. */
+const SWIPE_DISTANCE = 50;
+
+type Direction = "prev" | "next";
+
+type Props = {
+    count: number;
+    index: number;
+    onIndexChange: (index: number) => void;
+    children: React.ReactNode;
 };
 
-export default function Slider({
-    items,
-    width,
-    classes,
-    onIndexChange,
-    startIndex,
-    isStudy = false
-}: SwiperProps) {
-    const [index, setIndex] = useState(startIndex);
+export default function Slider({ count, index, onIndexChange, children }: Props) {
+    const [direction, setDirection] = useState<Direction>("next");
     const startX = useRef<number | null>(null);
 
-    // Notify parent of initial index
+    const go = (to: Direction) => {
+        if (count < 2) return;
+        setDirection(to);
+        // Wraps around at both ends.
+        onIndexChange((index + (to === "next" ? 1 : count - 1)) % count);
+    };
+
     useEffect(() => {
-        onIndexChange?.(index);
-    }, [index]);
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            if (e.key === "ArrowLeft") go("prev");
+            if (e.key === "ArrowRight") go("next");
+        };
+        window.addEventListener("keydown", onKeyDown);
+        return () => window.removeEventListener("keydown", onKeyDown);
+    });
 
-    const [isTransitioning, setIsTransitioning] = useState(true);
-
-    const next = () =>
-        setIndex((i) => {
-            const newIndex = Math.min(i + 1, items.length - 1);
-            onIndexChange?.(newIndex);
-            return newIndex;
-        });
-
-    const prev = () =>
-        setIndex((i) => {
-            let newIndex = i - 1 < 0 ? items.length - 1 : i - 1;
-            onIndexChange?.(newIndex);
-            return newIndex;
-        });
-
-    const handleTouchStart = (e: React.TouchEvent) => {
-        startX.current = e.touches[0].clientX;
-    };
-
-    const handleTouchEnd = (e: React.TouchEvent) => {
+    const onTouchEnd = (e: React.TouchEvent) => {
         if (startX.current === null) return;
-
-        const endX = e.changedTouches[0].clientX;
-        const diff = startX.current - endX;
-
-        if (diff > 50) next();
-        else if (diff < -50) prev();
-
+        const distance = startX.current - e.changedTouches[0].clientX;
         startX.current = null;
+        if (Math.abs(distance) > SWIPE_DISTANCE) go(distance > 0 ? "next" : "prev");
     };
-
-    // Svg icons for button
-    function ArrowLeftIcon({iconClasses=""}) {
-        return (
-            <svg viewBox="0 0 24 24" className={"w-5 h-5 text-black " + (iconClasses ?? "")}>
-                <path
-                    fill="currentColor"
-                    d="M15.03 6.47a.75.75 0 0 1 0 1.06L10.56 12l4.47 4.47a.75.75 0 1 1-1.06 1.06l-5.53-5.53 5.53-5.53a.75.75 0 0 1 1.06 0Z"
-                />
-            </svg>
-        );
-    }
-
-    function CloseIcon() {
-        return (
-            <svg viewBox="0 0 16 16" className="w-4 h-4">
-                <path
-                    fill="currentColor"
-                    d="M3.47 3.39a.75.75 0 0 1 1.06 0L8 6.86l3.47-3.47a.75.75 0 1 1 1.06 1.06L9.06 7.92l3.47 3.47a.75.75 0 1 1-1.06 1.06L8 8.98l-3.47 3.47a.75.75 0 1 1-1.06-1.06l3.47-3.47-3.47-3.47a.75.75 0 0 1 0-1.06Z"
-                />
-            </svg>
-        );
-    }
 
     return (
-        <div>
-            <div className="overflow-hidden relative shadow-md h-full w-full bg-pink-100 transition-shadow duration-300
-                            ease-[cubic-bezier(0.4,0,0.2,1)] border border-pink-200 rounded-xl"
-                style={{ width }}
-            >
-                {/* Slides container */}
-                <div
-                    className="flex"
-                    style={{
-                        transition: isTransitioning ? "transform 0.3s ease" : "none",
-                        transform: `translateX(-${index * 100}%)`,
-                    }}
-                    onTouchStart={handleTouchStart}
-                    onTouchEnd={handleTouchEnd}
-                >
-                    {items.map((item, i) => (
-                        <div
-                            key={i}
-                            style={{ width }}
-                            className={"shrink-0 " + (classes ?? "")}
-                        >
-                            {item}
-                        </div>
-                    ))}
-                </div>
-
-                {/* Prev / Next buttons */}
-
-                <button
-                    onClick={() => {
-                        setIndex((i) => {
-                            i == 0
-                                ? setIsTransitioning(false)
-                                : setIsTransitioning(true);
-                            return i == 0 ? items.length - 1 : i - 1;
-                        });
-                    }}
-                    className={`opacity-60 absolute top-1/2 left-1 px-2 py-1 rounded
-                                -translate-y-1/2 text-3xl cursor-pointer hover:opacity-90
-                                ${isStudy ? "hidden" : ""}`}
-                >
-                    ‹
-                </button>
-
-                <button
-                    onClick={() =>
-
-                        setIndex((i) => {
-                            i == items.length - 1
-                                ? setIsTransitioning(false)
-                                : setIsTransitioning(true);
-
-                            return i == items.length - 1 ? 0 : i + 1;
-                        })
-                    }
-                    className={`"opacity-60 absolute top-1/2 right-1 px-2 py-1 rounded -translate-y-1/2 text-3xl
-                        cursor-pointer hover:opacity-90 ${isStudy ? "hidden" : ""}`}
-                >
-                    ›
-                </button>
-
+        <div
+            className="slider"
+            onTouchStart={(e) => { startX.current = e.touches[0].clientX; }}
+            onTouchEnd={onTouchEnd}
+        >
+            <button type="button" className="bar slider-prev" aria-label="Previous word" disabled={count < 2} onClick={() => go("prev")}>
+                <IconArrowLeft />
+            </button>
+            <div className="slider-card panel" aria-live="polite">
+                <div key={index} className={`slide slide-${direction}`}>{children}</div>
             </div>
-            <div className={`absolute bottom-0 flex w-full max-w-[600px] justify-between gap-8 ${isStudy ? "" : "hidden"}`}>
-                <button
-                    onClick={() => {
-                        setIndex((i) => {
-                            i == 0
-                                ? setIsTransitioning(false)
-                                : setIsTransitioning(true);
-                            return i == 0 ? items.length - 1 : i - 1;
-                        });
-                    }}
-                    className="min-w-64 bg-orange-300/75 border border-orange-400/74 rounded-md w-full flex items-center
-                    justify-center gap-3 text-white py-4 px-6 rounded-lg font-medium shadow-md transition
-                    hover:bg-orange-400 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-blue-400"
-                >
-                    <div className="flex items-center justify-between gap-2 opacity-90 w-full">
-                        <div className="w-6 h-6 border border-orange-400 rounded-md bg-stone-100  place-content-center">
-                           <ArrowLeftIcon/>
-                        </div>
-                    </div>
-                </button>
-
-                <button
-                    onClick={() =>
-                        setIndex((i) => {
-                            i == items.length - 1
-                                ? setIsTransitioning(false)
-                                : setIsTransitioning(true);
-
-                            return i == items.length - 1 ? 0 : i + 1;
-                        })
-                    }
-                    className="min-w-64 bg-green-300/75 border border-green-400/74 rounded-md w-full flex items-center
-                    justify-center gap-3 text-white py-4 px-6 rounded-lg font-medium shadow-md transition
-                    hover:bg-green-400 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-400"
-                >
-                    <div className="flex items-center justify-between gap-2 opacity-90 w-full justify-end">
-                        <div className="w-6 h-6 border border-green-400 rounded-md bg-stone-100 place-content-center">
-                            <ArrowLeftIcon iconClasses="rotate-180"/>
-                        </div>
-                    </div>
-                </button>
-            </div>
+            <button type="button" className="bar slider-next" aria-label="Next word" disabled={count < 2} onClick={() => go("next")}>
+                <IconArrowLeft className="flip" />
+            </button>
         </div>
     );
 }

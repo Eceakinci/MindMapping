@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "version": "1.3",
+    "language": "ru",
+    "note": "Written by an AI model; have a Russian speaker check it. Stress is marked with an accent."
+  },
+  "data": [
+    { "word": "спаси́бо", "type": "phrase", "translations": { "en": "thank you" } },
+    { "word": "пожа́луйста", "type": "phrase", "translations": { "en": "please; you're welcome" } },
+    { "word": "до́брый день", "type": "phrase", "translations": { "en": "good day" } },
+    { "word": "до́брое у́тро", "type": "phrase", "translations": { "en": "good morning" } },
+    { "word": "моя́ ма́ма", "type": "phrase", "translations": { "en": "my mum" } },
+    { "word": "мой друг", "type": "phrase", "translations": { "en": "my friend" } },
+    { "word": "хоро́ший день", "type": "phrase", "translations": { "en": "a good day" } },
+    { "word": "но́вая маши́на", "type": "phrase", "translations": { "en": "a new car" } },
+    { "word": "большо́й го́род", "type": "phrase", "translations": { "en": "a big city" } },
+    { "word": "холо́дная вода́", "type": "phrase", "translations": { "en": "cold water" } },
+    { "word": "чёрный чай", "type": "phrase", "translations": { "en": "black tea" } },
+    { "word": "в го́роде", "type": "phrase", "translations": { "en": "in the city" } },
+    { "word": "на столе́", "type": "phrase", "translations": { "en": "on the table" } },
+    { "word": "мно́го рабо́ты", "type": "phrase", "translations": { "en": "a lot of work" } },
+    { "word": "ка́ждый день", "type": "phrase", "translations": { "en": "every day" } },
+    { "word": "Как вас зову́т?", "type": "sentence", "translations": { "en": "What is your name?" } },
+    { "word": "Меня́ зову́т А́нна.", "type": "sentence", "translations": { "en": "My name is Anna." } },
+    { "word": "О́чень прия́тно.", "type": "sentence", "translations": { "en": "Nice to meet you." } },
+    { "word": "Как дела́?", "type": "sentence", "translations": { "en": "How are you?" } },
+    { "word": "До свида́ния!", "type": "sentence", "translations": { "en": "Goodbye!" } },
+    { "word": "Я не понима́ю.", "type": "sentence", "translations": { "en": "I don't understand." } },
+    { "word": "Повтори́те, пожа́луйста.", "type": "sentence", "translations": { "en": "Please say it again." } },
+    { "word": "Вы говори́те по-англи́йски?", "type": "sentence", "translations": { "en": "Do you speak English?" } },
+    { "word": "Я учу́ ру́сский язы́к.", "type": "sentence", "translations": { "en": "I am learning Russian." } },
+    { "word": "Где туале́т?", "type": "sentence", "translations": { "en": "Where is the toilet?" } },
+    { "word": "Ско́лько э́то сто́ит?", "type": "sentence", "translations": { "en": "How much does this cost?" } },
+    { "word": "Я хочу́ ко́фе.", "type": "sentence", "translations": { "en": "I want coffee." } },
+    { "word": "У меня́ есть вопро́с.", "type": "sentence", "translations": { "en": "I have a question." } },
+    { "word": "Помоги́те, пожа́луйста.", "type": "sentence", "translations": { "en": "Please help me." } },
+    { "word": "Я живу́ в Москве́.", "type": "sentence", "translations": { "en": "I live in Moscow." } }
+  ]
+}

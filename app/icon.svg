@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- a card with a square marker -->
+  <rect width="32" height="32" fill="#454138"/>
+  <rect x="5" y="8" width="22" height="16" fill="#d1cdb7"/>
+  <rect x="9" y="12" width="5" height="5" fill="#454138"/>
+  <path d="M17 14.5h6M9 20.5h14" stroke="#454138" stroke-width="2"/>
+</svg>
