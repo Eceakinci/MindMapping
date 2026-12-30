@@ -1,6 +1,6 @@
 # Extending the app
 
-What to change to add a language, a sample, a word type or a style.
+What to change to add a language, a sample, a tale, a word type or a style.
 
 ## A language
 
@@ -28,7 +28,7 @@ What to change to add a language, a sample, a word type or a style.
 4. **Add word forms** for "Colour words by type", see below.
 
 - the voice needs nothing: the app finds voices by the language code
-- a language without an entry still works for imported words, but without gender, tips, sample and word colours
+- a language without an entry still works for imported words, but without gender, tips, sample, tales and word colours
 
 ## A sample
 
@@ -50,6 +50,36 @@ What to change to add a language, a sample, a word type or a style.
 - give every noun its gender or article
 - use only words everyone can use; personal notes belong in `data/personal-*`, which git ignores
 - have a speaker of the language check it
+
+## A tale
+
+1. **Choose a text everyone may use**, e.g. from [Wikisource](https://wikisource.org). Check the year the author and the translator died: in the EU a text is free 70 years after that.
+2. **Add it to `data/tales-<code>.json`.**
+
+    ```json
+    {
+      "id": "es-example",
+      "title": "El título",
+      "meaning": "The title",
+      "author": "Who wrote or collected it",
+      "year": "1900",
+      "source": "https://es.wikisource.org/w/index.php?oldid=1234",
+      "licence": "Public domain",
+      "note": "What the reader should know, e.g. old words.",
+      "parts": [
+        { "text": "Primera parte.", "meaning": "First part." }
+      ]
+    }
+    ```
+
+    - `source`: the address with `oldid`, so it shows exactly the version that was used. On Wikisource it is under **Permanent link**
+    - `parts`: up to about 230 characters or 6 lines each, cut at the end of a sentence or clause. `\n` starts a new line
+    - `meaning`: leave it out for English tales
+    - `note`: say here what you changed, e.g. the spelling
+3. **Only for a new language**: import the file in `src/data/ui.ts` and add it to `TALES`.
+
+- the order in the file doesn't matter: the list shows the shortest tale first
+- look at every part on a small phone, with the translation
 
 ## Word forms
 
@@ -99,6 +129,7 @@ The palette button in the header switches between the listed styles; the setting
 
 ## Changes
 
+- 2026-12-30 — adding a tale
 - 2026-12-30 — word forms per language, for colouring words by type
 - 2026-12-30 — the order in a sample only sets the order of the lessons
 - 2026-12-30 — created; the part about styles taken over from the project README

@@ -11,12 +11,12 @@ The parts of the app and how they work together. What one file does is described
 
 ```text
 app/                page.tsx (state and all actions), globals.css (layouts), layout.tsx
-data/               samples, word forms by type (grammar-*.json) and older formats, as JSON
+data/               samples, tales (tales-*.json), word forms by type (grammar-*.json) and older formats, as JSON
 documentation/      these pages
 public/             files served as they are
 src/
     components/     what is on screen; gets its data from page.tsx
-    data/ui.ts      the fixed lists: menu, word types, stages, languages, samples, texts
+    data/ui.ts      the fixed lists: menu, word types, stages, languages, samples, tales, texts
     icons/          own icons
     styles/         one CSS file per style, and the list of them
     utils/          the rules, without any screen
@@ -37,6 +37,7 @@ app/page.tsx  ---- holds words, statistics, settings
         v
 src/components/  ---- show it and report what the user does
         |  grammar.ts  the type of each word in a text, for TypedText.tsx
+        |  tales.ts    the words of a tale and the sentence around one, for ReadPanel.tsx
         |
         v
 app/page.tsx changes the words; storage.ts saves them, if saving is on
@@ -51,7 +52,7 @@ app/page.tsx changes the words; storage.ts saves them, if saving is on
 - **State in one file (`page.tsx`)**
     - problem: words, statistics and settings change together, e.g. an answer changes a level and a count
     - alternative: a state library. More code and a dependency, for one page
-    - cost: `page.tsx` is the longest code file, about 520 lines
+    - cost: `page.tsx` is the longest code file, about 570 lines
     - reconsider when a second page needs the same data
 - **Data apart from logic (`src/data/ui.ts`)**
     - a new language or word type is an entry in a list, not a change in several components
@@ -68,6 +69,13 @@ app/page.tsx changes the words; storage.ts saves them, if saving is on
     - alternative: grammar software. A large download per language, and mistakes nobody can correct in a file
     - cost: words missing in `data/grammar-*.json` stay plain, and a word with two types gets the usual one
     - `TypedText.tsx` gets the setting through a React context, so the components between don't pass it on
+- **Tales stored in the app (`data/tales-*.json`)**
+    - problem: reading needs texts, and Wikisource has them for every language
+    - alternative: load them live. Every page view would go to a server, random pages are rarely stories, and too many quick requests are refused
+    - cost: a small choice, and the tales make the app larger, about 75 kB before compression
+    - reconsider for a search that the user switches on
+- **A tale is cut into parts of up to about 230 characters**
+    - so a part fits on a phone without scrolling, and its translation stands next to it
 - **Raw counts in the statistics**
     - days and stages can be added up; shares such as `correct / (correct + missed)` can't
     - one row per day: weeks follow from days, but not the other way round
@@ -91,6 +99,7 @@ npx tsc --noEmit --incremental false
 
 ## Changes
 
+- 2026-12-30 — tales, `tales.ts` and `ReadPanel.tsx`
 - 2026-12-30 — word forms by type, `grammar.ts` and `TypedText.tsx`
 - 2026-12-30 — statistics are counted per day instead of per week
 - 2026-12-30 — created

@@ -1,0 +1,73 @@
+{
+    "meta": { "version": "1.0", "language": "fr", "note": "Tales for the Read screen. Texts from Wikisource; the source is the exact page version. English by an AI model, not yet checked by a speaker." },
+    "tales": [
+        {
+            "id": "fr-corbeau-renard",
+            "title": "Le Corbeau et le Renard",
+            "meaning": "The Raven and the Fox",
+            "author": "Aesop, translated by Émile Chambry",
+            "year": "1927",
+            "source": "https://fr.wikisource.org/w/index.php?oldid=13176990",
+            "licence": "Public domain",
+            "parts": [
+                { "text": "Un corbeau, ayant volé un morceau de viande, s’était perché sur un arbre.", "meaning": "A raven had stolen a piece of meat and settled in a tree." },
+                { "text": "Un renard l’aperçut, et, voulant se rendre maître de la viande, se posta devant lui et loua ses proportions élégantes et sa beauté,", "meaning": "A fox saw him and, wanting to get hold of the meat, stood in front of him and praised his elegant shape and his beauty," },
+                { "text": "ajoutant que nul n’était mieux fait que lui pour être le roi des oiseaux, et qu’il le serait devenu sûrement, s’il avait de la voix.", "meaning": "adding that nobody was better made to be the king of the birds, and that he would surely have become it, if he had a voice." },
+                { "text": "Le corbeau, voulant lui montrer que la voix non plus ne lui manquait pas, lâcha la viande et poussa de grands cris.", "meaning": "The raven, wanting to show him that he did not lack a voice either, let go of the meat and gave loud cries." },
+                { "text": "Le renard se précipita et, saisissant le morceau, dit : « Ô corbeau, si tu avais aussi du jugement, il ne te manquerait rien pour devenir le roi des oiseaux. »\nCette fable est une leçon pour les sots.", "meaning": "The fox rushed up and, seizing the piece, said: “O raven, if you also had good sense, you would lack nothing to become the king of the birds.”\nThis fable is a lesson for fools." }
+            ]
+        },
+        {
+            "id": "fr-cigale-fourmi",
+            "title": "La Cigale et la Fourmi",
+            "meaning": "The Cicada and the Ant",
+            "author": "Jean de La Fontaine",
+            "year": "1668",
+            "source": "https://fr.wikisource.org/w/index.php?oldid=13176453",
+            "licence": "Public domain",
+            "note": "A poem, with a freer word order than normal French. “L’oût” is an old word for the harvest.",
+            "parts": [
+                { "text": "La cigale, ayant chanté\nTout l’été,\nSe trouva fort dépourvue\nQuand la bise fut venue :\nPas un seul petit morceau\nDe mouche ou de vermisseau.", "meaning": "The cicada, having sung\nall summer,\nfound herself with nothing at all\nwhen the cold wind came:\nnot one little piece\nof fly or worm." },
+                { "text": "Elle alla crier famine\nChez la fourmi, sa voisine,\nLa priant de lui prêter\nQuelque grain pour subsister\nJusqu’à la saison nouvelle.", "meaning": "She went to complain of her hunger\nto the ant, her neighbour,\nbegging her to lend her\na little grain to live on\nuntil the new season." },
+                { "text": "Je vous paierai, lui dit-elle,\nAvant l’oût, foi d’animal,\nIntérêt et principal.\nLa fourmi n’est pas prêteuse :\nC’est là son moindre défaut.", "meaning": "I will pay you, she told her,\nbefore the harvest, on my word as an animal,\nboth interest and loan.\nThe ant does not like to lend:\nthat is the least of her faults." },
+                { "text": "Que faisiez-vous au temps chaud ?\nDit-elle à cette emprunteuse. —\nNuit et jour à tout venant\nJe chantais, ne vous déplaise. —\nVous chantiez, j’en suis fort aise !\nEh bien ! dansez maintenant.", "meaning": "What were you doing in the warm weather?\nshe said to this borrower. —\nNight and day, for everyone who came,\nI sang, if you don’t mind. —\nYou sang? I am very glad!\nWell then, now dance." }
+            ]
+        },
+        {
+            "id": "fr-chaperon-rouge",
+            "title": "Le petit Chaperon rouge",
+            "meaning": "Little Red Riding Hood",
+            "author": "Charles Perrault",
+            "year": "1697",
+            "source": "https://fr.wikisource.org/w/index.php?oldid=16249393",
+            "licence": "Public domain",
+            "note": "The old version, without a rescue at the end. A few words in the bedroom scene are left out. Some words are old, e.g. “mère-grand” for “grand-mère”.",
+            "parts": [
+                { "text": "Il était une fois une petite fille de village, la plus éveillée qu’on eût su voir : sa mère en était folle, et sa mère-grand plus folle encore.", "meaning": "Once upon a time there was a little village girl, the brightest you could ever see: her mother adored her, and her grandmother even more." },
+                { "text": "Cette bonne femme lui fit faire un petit chaperon rouge qui lui seyait si bien, que partout on l’appelait le petit Chaperon rouge.", "meaning": "This good woman had a little red hood made for her, which suited her so well that everywhere people called her Little Red Riding Hood." },
+                { "text": "Un jour, sa mère ayant cuit et fait des galettes, lui dit : « Va voir comment se porte ta mère-grand, car on m’a dit qu’elle était malade. Porte-lui une galette et ce petit pot de beurre. »", "meaning": "One day her mother, who had baked some flat cakes, said to her: “Go and see how your grandmother is, because I was told she was ill. Take her a cake and this little pot of butter.”" },
+                { "text": "Le petit Chaperon rouge partit aussitôt pour aller chez sa mère-grand, qui demeurait dans un autre village.", "meaning": "Little Red Riding Hood left at once to go to her grandmother, who lived in another village." },
+                { "text": "En passant dans un bois, elle rencontra compère le Loup, qui eut bien envie de la manger ; mais il n’osa, à cause de quelques bûcherons qui étaient dans la forêt.", "meaning": "Going through a wood she met old friend Wolf, who very much wanted to eat her; but he did not dare, because of some woodcutters who were in the forest." },
+                { "text": "Il lui demanda où elle allait. La pauvre enfant, qui ne savait pas qu’il était dangereux de s’arrêter à écouter un loup, lui dit :", "meaning": "He asked her where she was going. The poor child, who did not know that it was dangerous to stop and listen to a wolf, said to him:" },
+                { "text": "Je vais voir ma mère-grand, et lui porter une galette, avec un petit pot de beurre, que ma mère lui envoie. — Demeure-t-elle bien loin ? lui dit le loup.", "meaning": "I am going to see my grandmother, and to take her a cake with a little pot of butter, which my mother is sending her. — Does she live very far away? the wolf said to her." },
+                { "text": "— Oh ! oui, dit le petit Chaperon rouge ; c’est par delà le moulin que vous voyez tout là-bas, à la première maison du village.", "meaning": "— Oh yes, said Little Red Riding Hood; it is beyond the mill that you see right over there, at the first house of the village." },
+                { "text": "— Eh bien ! dit le Loup, je veux l’aller voir aussi : je m’y en vais par ce chemin-ci, et toi par ce chemin-là ; et nous verrons à qui plus tôt y sera.", "meaning": "— Well, said the Wolf, I want to go and see her too: I will go by this path, and you by that path; and we shall see who gets there first." },
+                { "text": "Le Loup se mit à courir de toute sa force par le chemin qui était le plus court,", "meaning": "The Wolf began to run with all his strength along the path that was the shortest," },
+                { "text": "et la petite fille s’en alla par le chemin le plus long, s’amusant à cueillir des noisettes, à courir après des papillons, et à faire des bouquets des petites fleurs qu’elle rencontrait.", "meaning": "and the little girl went off along the longest path, enjoying herself picking hazelnuts, running after butterflies, and making bunches of the little flowers she came across." },
+                { "text": "Le Loup ne fut pas longtemps à arriver à la maison de la mère-grand ; il heurte : toc, toc. — Qui est là ?", "meaning": "The Wolf was not long in reaching the grandmother’s house; he knocks: knock, knock. — Who is there?" },
+                { "text": "— C’est votre fille, le petit Chaperon rouge, dit le Loup en contrefaisant sa voix, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.", "meaning": "— It is your girl, Little Red Riding Hood, said the Wolf, imitating her voice, bringing you a cake and a little pot of butter that my mother is sending you." },
+                { "text": "— La bonne mère-grand, qui était dans son lit, à cause qu’elle se trouvait un peu mal, lui cria : Tire la chevillette, la bobinette cherra.", "meaning": "— The good grandmother, who was in bed because she felt a little unwell, called to him: Pull the peg, and the latch will fall." },
+                { "text": "— Le Loup tira la chevillette, et la porte s’ouvrit. Il se jeta sur la bonne femme, et la dévora en moins de rien, car il y avait plus de trois jours qu’il n’avait mangé.", "meaning": "— The Wolf pulled the peg, and the door opened. He threw himself on the good woman and devoured her in no time, because he had not eaten for more than three days." },
+                { "text": "Ensuite il ferma la porte, et s’alla coucher dans le lit de la mère-grand, en attendant le petit Chaperon rouge, qui, quelque temps après, vint heurter à la porte : toc, toc. — Qui est là ?", "meaning": "Then he closed the door and went to lie down in the grandmother’s bed, waiting for Little Red Riding Hood, who came some time later and knocked at the door: knock, knock. — Who is there?" },
+                { "text": "— Le petit Chaperon rouge, qui entendit la grosse voix du Loup, eut peur d’abord, mais, croyant que sa mère-grand était enrhumée, répondit :", "meaning": "— Little Red Riding Hood, who heard the Wolf’s deep voice, was afraid at first, but, believing that her grandmother had a cold, answered:" },
+                { "text": "C’est votre fille, le petit Chaperon rouge, qui vous apporte une galette et un petit pot de beurre, que ma mère vous envoie.", "meaning": "It is your girl, Little Red Riding Hood, bringing you a cake and a little pot of butter that my mother is sending you." },
+                { "text": "— Le Loup lui cria en adoucissant un peu sa voix : Tire la chevillette, la bobinette cherra. — Le petit Chaperon rouge tira la chevillette, et la porte s’ouvrit.", "meaning": "— The Wolf called to her, softening his voice a little: Pull the peg, and the latch will fall. — Little Red Riding Hood pulled the peg, and the door opened." },
+                { "text": "Le Loup, la voyant entrer, lui dit en se cachant dans le lit, sous la couverture : Mets la galette et le petit pot de beurre sur la huche.", "meaning": "The Wolf, seeing her come in, said to her, hiding in the bed under the blanket: Put the cake and the little pot of butter on the bread chest." },
+                { "text": "Le petit Chaperon rouge fut bien étonnée de voir comment sa mère-grand était faite. — Elle lui dit :", "meaning": "Little Red Riding Hood was very surprised to see what her grandmother looked like. — She said to her:" },
+                { "text": "Ma mère-grand, que vous avez de grands bras ! — C’est pour mieux t’embrasser, ma fille ! — Ma mère-grand, que vous avez de grandes jambes ! — C’est pour mieux courir, mon enfant !", "meaning": "Grandmother, what big arms you have! — The better to hug you, my girl! — Grandmother, what big legs you have! — The better to run, my child!" },
+                { "text": "— Ma mère-grand, que vous avez de grandes oreilles ! — C’est pour mieux écouter, mon enfant ! — Ma mère-grand, que vous avez de grands yeux ! — C’est pour mieux te voir, mon enfant !", "meaning": "— Grandmother, what big ears you have! — The better to listen, my child! — Grandmother, what big eyes you have! — The better to see you, my child!" },
+                { "text": "— Ma mère-grand, que vous avez de grandes dents ! — C’est pour te manger ! Et, en disant ces mots, ce méchant Loup se jeta sur le petit Chaperon rouge, et la mangea.", "meaning": "— Grandmother, what big teeth you have! — They are for eating you! And, saying these words, this wicked Wolf threw himself on Little Red Riding Hood and ate her." }
+            ]
+        }
+    ]
+}

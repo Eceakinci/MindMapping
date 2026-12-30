@@ -1,0 +1,78 @@
+{
+    "meta": { "version": "1.0", "language": "is", "note": "Tales for the Read screen. Texts from Wikisource, in their old spelling; the source is the exact page version. English by an AI model, not yet checked by a speaker." },
+    "tales": [
+        {
+            "id": "is-trunt-trunt",
+            "title": "Trunt, trunt og tröllin í fjöllunum",
+            "meaning": "Trunt, Trunt, and the Trolls in the Mountains",
+            "author": "Folk tale, collected by Jón Árnason",
+            "year": "1862",
+            "source": "https://is.wikisource.org/w/index.php?oldid=27635",
+            "licence": "Public domain",
+            "note": "Close to today’s spelling. Grasafjall: a mountain where people gathered moss to eat.",
+            "parts": [
+                { "text": "Einu sinni voru tveir menn á grasafjalli. Eina nótt lágu þeir báðir í tjaldi saman. Svaf annar, en hinn vakti. Sá þá hinn er vakti að sá sem svaf skreið út.", "meaning": "Once two men were in the mountains gathering moss. One night they both lay together in a tent. One was asleep, but the other was awake. The one who was awake saw the sleeping one crawl out." },
+                { "text": "Hann fór á eftir og fylgdi honum, en gat naumast hlaupið svo að ekki drægi sundur með þeim. Maðurinn stefndi upp til jökla.", "meaning": "He went after him and followed him, but could hardly run fast enough to keep up. The man was heading up to the glaciers." },
+                { "text": "Hinn sá þá hvar skessa mikil sat þar upp á jökulgnípu einni. Hafði hún það atferli að hún rétti hendurnar fram á víxl og dró þær svo upp að brjóstinu og var hún með þessu að heilla manninn til sín.", "meaning": "Then the other saw a big troll woman sitting up there on an icy peak. She kept stretching out her hands in turn and then drawing them up to her chest, and with this she was enchanting the man to come to her." },
+                { "text": "Maðurinn hljóp beint í fang henni og hljóp hún þá burt með hann.", "meaning": "The man ran straight into her arms, and she then ran away with him." },
+                { "text": "Ári síðar var fólk úr sveit hans á grasafjalli á sama stað; kom hann þá til þess og var fálátur og ábúðarmikill svo varla fékkst orð af honum.", "meaning": "A year later people from his district were gathering moss at the same place; he came to them then and was silent and solemn, so that they could hardly get a word out of him." },
+                { "text": "Fólkið spurði hann á hvern hann tryði og sagðist hann þá trúa á guð.", "meaning": "The people asked him who he believed in, and he said then that he believed in God." },
+                { "text": "Á öðru ári kom hann aftur til sama grasafólks. Var hann þá svo tröllslegur að því stóð ótti af honum. Þó var hann aftur spurður á hvern hann tryði, en hann svaraði því engu.", "meaning": "In the second year he came to the same moss gatherers again. He was then so troll-like that they were afraid of him. Still, he was asked again who he believed in, but he gave no answer." },
+                { "text": "Í þetta sinn dvaldi hann skemur hjá fólkinu en fyrr. Á þriðja ári kom hann enn til fólksins; var hann þá orðinn hið mesta tröll og illilegur mjög.", "meaning": "This time he stayed with the people for a shorter time than before. In the third year he came to the people once more; by then he had become the greatest troll and very evil-looking." },
+                { "text": "Einhver áræddi þó að spyrja hann að á hvern hann tryði, en hann sagðist trúa á „trunt, trunt og tröllin í fjöllunum“ og hvarf síðan.", "meaning": "Yet someone dared to ask him who he believed in, and he said he believed in “trunt, trunt, and the trolls in the mountains”, and then disappeared." },
+                { "text": "Eftir þetta sást hann aldrei enda þorðu menn ekki að vera til grasa á þessum stað nokkur ár á eftir.", "meaning": "After this he was never seen again, and people did not dare to gather moss at this place for some years afterwards." }
+            ]
+        },
+        {
+            "id": "is-klakkur",
+            "title": "Tjörnin á Klakki",
+            "meaning": "The Pond on Klakkur",
+            "author": "Folk tale, collected by Jón Árnason",
+            "year": "1862",
+            "source": "https://is.wikisource.org/w/index.php?oldid=28490",
+            "licence": "Public domain",
+            "note": "Old spelling, e.g. “þókt” for þótt and “fekk” for fékk. Jónsmessunótt is the night before 24 June.",
+            "parts": [
+                { "text": "Margir eru þeir staðir sem gott og fengsamt hefir þókt að dvelja á á Jónsmessunótt, og einn af stöðum þessum er kringum tjörn þá sem er upp á fjallinu Klakk (milli Kolgrafa- og Grundarfjarða).", "meaning": "There are many places where it was thought good and rewarding to stay on Midsummer Night, and one of these places is around the pond that is up on the mountain Klakkur (between Kolgrafafjörður and Grundarfjörður)." },
+                { "text": "Á öllum öðrum tímum en á Jónsmessunótt sér enginn maður annað en að grjótið kringum tjörnina sé blágrýti og urð,", "meaning": "At all other times than Midsummer Night, nobody sees anything but that the stones around the pond are basalt and rubble," },
+                { "text": "en á Jónsmessunótt glóir það allt af gimsteinum og af þeim getur þá hver sem vill fengið slíkt er hann getur borið.", "meaning": "but on Midsummer Night it all glows with gems, and anyone who wants can then get as many of them as they can carry." },
+                { "text": "Um tjörn þessa gengur og önnur saga allólík þessari. Mun hún fullt eins gömul og ef til vill áreiðanlegri þjóðsaga, og er hún svona:", "meaning": "There is also another story about this pond, quite different from this one. It is probably just as old, and perhaps a more reliable folk tale, and it goes like this:" },
+                { "text": "Upp á Klakki er tjörn ein og er hún tvíbytna; er þar flóð og fjara eins og í sjónum. Er í henni og enda kringum hana mikið af náttúrusteinum og eru steinar þessir bæði góðir og illir, heillasteinar og óheilla.", "meaning": "Up on Klakkur there is a pond, and it has two bottoms; it has high and low tide like the sea. In it and also around it there are many magic stones, and these stones are both good and evil, stones of good luck and of bad luck." },
+                { "text": "Þarf mikinn lærdóm og kunnáttu til að þekkja þá hvern frá öðrum og er það á fárra færi; líka er mesti vandi að geyma þá og nota.", "meaning": "It takes much learning and skill to tell them from each other, and few are able to do it; it is also very difficult to keep them and use them." },
+                { "text": "En hver sem er fær um þetta getur á Jónsmessunótt fengið hverja þá náttúrusteina sem hann vill, svo sem lausnarstein, óskastein, varnarstein mót öllu illu o. s. frv.", "meaning": "But whoever is able to do this can get any magic stones they want on Midsummer Night, such as a stone for childbirth, a wishing stone, a stone that protects against all evil, and so on." },
+                { "text": "Hoppa þeir þá upp á móti manni, einkum hinir góðu steinarnir, og er þá hægt að höndla þá. Fást þaðan einir hinir beztu óskasteinar (því ekki eru þeir allir jafnkröftugir). Til marks um það er saga þessi:", "meaning": "They then jump up towards you, especially the good stones, and then it is possible to catch them. Some of the best wishing stones come from there (for they are not all equally powerful). This story is proof of it:" },
+                { "text": "Einu sinni fekk bóndinn á Hömrum í Eyrarsveit óskastein þaðan og fór strax að reyna kraft hans. Óskaði hann sér þá að hann ætti hey eins hátt og Mönin sem er fjall ofan Hamra.", "meaning": "Once the farmer at Hamrar in Eyrarsveit got a wishing stone from there and at once began to test its power. He wished that he had a haystack as high as Mönin, which is a mountain above Hamrar." },
+                { "text": "Að orðinu slepptu stóð svona hátt hey hjá honum. Af undrum þessum varð hann svo hræddur að nærri lá að hann gengi frá vitinu.", "meaning": "As soon as he had said the word, a haystack that high stood beside him. He was so frightened by this wonder that he nearly lost his mind." },
+                { "text": "Óskaði hann sér þá að hey þetta stæði í björtu báli, og kastaði óskasteininum út í sjóinn. Jafnskjótt stóð þetta nýja hey í ljósum loga.", "meaning": "Then he wished that this hay would stand in bright flames, and threw the wishing stone out into the sea. At once this new hay was ablaze." }
+            ]
+        },
+        {
+            "id": "is-bukolla",
+            "title": "Búkolla",
+            "meaning": "Búkolla the Cow",
+            "author": "Folk tale, collected by Jón Árnason",
+            "year": "1862",
+            "source": "https://is.wikisource.org/w/index.php?oldid=28876",
+            "licence": "Public domain",
+            "note": "Written down as it was told, so many forms are old or spoken: “so” for svo, “kelling” for kerling, “attur” for aftur.",
+            "parts": [
+                { "text": "Fátæk hjón bjuggu við skóg einn og áttu þau ekki neina björg utan eina kú er alltaf var þeirra næringarvegur. Nú var hún að burði komin og gætti dóttir hjónanna að henni kvölds og morguns.", "meaning": "A poor couple lived by a forest, and they had nothing to live on except one cow, which had always fed them. Now she was about to calve, and the couple’s daughter looked after her evening and morning." },
+                { "text": "Og nú kom að því hún bar og var kálfurinn látinn lifa og stóð nú Búkolla við töðustálið og kálfur hennar. Var þetta nú eina lífsnæring karls og kellingar.", "meaning": "And now the time came and she calved, and the calf was allowed to live, and Búkolla now stood by the hay with her calf. This was all the old man and the old woman had to live on." },
+                { "text": "En þremur dögum seinna kom dóttir þeirra út eins og vani var, að mjólka. Var þá Búkolla hvorfin og kálfur hennar.", "meaning": "But three days later their daughter came out, as usual, to milk. Búkolla was gone then, and her calf too." },
+                { "text": "Segir stelpugreyið þau ótíðindi og eru henni fengnir þrennir skór og þrjár smértöflur og þrjár kökur.", "meaning": "The poor girl tells the bad news, and she is given three pairs of shoes and three slabs of butter and three cakes." },
+                { "text": "Nú étur hún fyrsta kvöldið eina kökuna og töfluna og gekk í sundur skóna sína, og fór eins annan dag.", "meaning": "Now on the first evening she eats one of the cakes and a slab of butter, and she wore out her shoes, and it went the same way the second day." },
+                { "text": "Þriðja dag um kvöld kemur hún í hellir einn og gengur þar inn og þar finnur hún Búkollu og kálfinn hennar. Þykir nú henni gott um og segir Búkolla að tröllkerling eigi hellirinn og hafi stolið sér.", "meaning": "On the evening of the third day she comes to a cave and goes in, and there she finds Búkolla and her calf. Now she is glad, and Búkolla says that a troll woman owns the cave and has stolen her." },
+                { "text": "„En hverra ráða á ég nú að hafa so ég geti komið þér til foreldra minna?“ Þá sagði Búkolla að hún skyldi sig bera á baki, en kálfinn í fyrir. Um morguninn fóru þær nú á stað.", "meaning": "“But what should I do now so that I can bring you to my parents?” Then Búkolla said that she would carry her on her back, and the calf in front. In the morning they set off." },
+                { "text": "Og er tröllkonan ætlaði að fara að mjólka kú sína var hún horfin og fer hún nú á stað. Og er stutt var á milli sagði stelpan við Búkollu hvað hún nú ætti til bragðs að taka.", "meaning": "And when the troll woman was about to milk her cow, it was gone, and now she sets off. And when she was close behind them, the girl asked Búkolla what she should do now." },
+                { "text": "Búkolla sagði að hún nú skyldi eitt hár úr hala sínum taka og segja því að verða að so stóru vatni að kelling ekki gæti náð þeim.", "meaning": "Búkolla said that she should now take a hair from her tail and tell it to become a lake so big that the old woman could not reach them." },
+                { "text": "Þá hló kerling mikið og sagði að hún skyldi sækja hunda sína heim og lepja allt vatnið. Var hún þá ekki lengi og brátt komu hundar og löptu allt vatnið; og gekk nú kella fljótt og nærri búin að ná Búkollu.", "meaning": "Then the old woman laughed a lot and said she would fetch her dogs from home and have them lap up all the water. She did not take long, and soon the dogs came and lapped up all the water; and now the old woman walked fast and had nearly caught Búkolla." },
+                { "text": "Þá sagði stelpan: „Hjálpaðu fljótt! Skessan nær okkur!“ „Taktu hár úr hala mínum og segðu því að verða að so stóru báli að hún ekki sjái út yfir það.“", "meaning": "Then the girl said: “Help, quickly! The troll woman is catching us!” “Take a hair from my tail and tell it to become a fire so big that she can’t see over it.”" },
+                { "text": "Þá sagði kelling: „Ekki skal þér verða að því; ég sæki hunda mína og læt þá öllu vatninu spúa yfir bálið;“ og gerði hún þetta.", "meaning": "Then the old woman said: “That won’t help you; I will fetch my dogs and have them spew all the water over the fire;” and so she did." },
+                { "text": "Þá var orðið stutt á milli og sagði stelpan: „Hvað er nú til ráða?“ „Taktu eitt hár og segðu því að verða að so stóru bjargi að hún ekki sjái út yfir það.“", "meaning": "Then she was close behind again, and the girl said: “What can we do now?” “Take a hair and tell it to become a rock so big that she can’t see over it.”" },
+                { "text": "Þá sagði kelling: „Þér skal ekki verða að því; ég skal sækja stóra nafarinn minn og bora gat í gegnum þetta bjarg.“ Fer hún heim og sækir nafar sinn og fer að bora.", "meaning": "Then the old woman said: “That won’t help you; I will fetch my big drill and bore a hole through this rock.” She goes home and fetches her drill and starts to bore." },
+                { "text": "Og er hún sér á ettir þeim þá treður hún hausnum á sér og það so fast í gegnum bjargið að ekki getur hún náð sér þaðan attur og molast nú hann á henni þar í sundur.", "meaning": "And when she sees them getting away, she squeezes her head through the rock, and so tightly that she can’t get out again, and there it is crushed to pieces." },
+                { "text": "Fer nú stelpan með Búkollu heim til foreldra sinna og gleðjast þau við heimkomu beggja þeirra. Sóttu nú kall og kelling alla gersemi úr hellir skessunnar og höfðu nóg alla sína ævi.", "meaning": "Now the girl goes home to her parents with Búkolla, and they are glad that both have come home. The old man and the old woman now fetched all the treasure from the troll woman’s cave and had enough for the rest of their lives." }
+            ]
+        }
+    ]
+}

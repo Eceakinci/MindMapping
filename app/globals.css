@@ -630,6 +630,194 @@ kbd {
 }
 
 /* ---------------------------------------------------------------------------------------
+                reading: list of tales, title page, one part
+--------------------------------------------------------------------------------------- */
+.reading {
+    display: grid;
+    grid-template: "card" minmax(0, 1fr) "info" auto "actions" auto / minmax(0, 1fr);
+    gap: var(--gap);
+    width: 100%;
+    height: 100%;
+    max-width: 52rem;
+    max-height: 36rem;
+}
+
+.tales .option {
+    flex-wrap: nowrap;
+    text-align: left;
+}
+
+.tales .option span {
+    display: grid;
+}
+
+.tales .option > small {
+    flex-shrink: 0;
+}
+
+.tale-part,
+.tale-cover {
+    width: 100%;
+    margin: auto;
+    padding: 1rem 1.25rem;
+}
+
+.tale-part p,
+.tale-cover p,
+.word-info p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.tale-text,
+.tale-meaning {
+    white-space: pre-line; /* the lines of poems and dialogues */
+}
+
+.tale-text {
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.tale-part .tale-meaning {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    line-height: 1.35;
+}
+
+/* A word in the running text, so it is no .bar; pointed at or tapped it fills like one. */
+.tale-word {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius) / 3);
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    cursor: pointer;
+}
+
+.tale-word[aria-pressed="true"] {
+    background-color: var(--ink);
+    color: var(--ink-inverse);
+}
+
+@media (hover: hover) {
+    .tale-word:hover {
+        background-color: var(--ink);
+        color: var(--ink-inverse);
+    }
+}
+
+.tale-cover {
+    display: grid;
+    gap: 0.6rem;
+    text-align: center;
+}
+
+.tale-cover h2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 6cqi, 2.25rem);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.tale-cover p {
+    color: var(--ink-soft);
+}
+
+.tale-cover a {
+    color: var(--ink);
+    text-decoration: underline;
+}
+
+/* As high as its buttons, so nothing moves when a word is tapped. */
+.word-info {
+    grid-area: info;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+}
+
+.word-info p {
+    flex: 1;
+    min-width: 0;
+    color: var(--ink-soft);
+    line-height: 1.25;
+}
+
+.word-info b {
+    color: var(--ink);
+}
+
+.tale-actions {
+    grid-area: actions;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+    min-height: 3.25rem;
+}
+
+/* Short screens have no room for both: the English takes the place of the text. */
+@container app (max-height: 740px) {
+    .tale-part[data-meaning="true"] .tale-text,
+    .tale-part[data-meaning="true"] .type-legend {
+        display: none;
+    }
+
+    .tale-part .tale-meaning {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+    }
+}
+
+@container app (max-height: 640px) {
+    .reading {
+        gap: 0.4rem;
+    }
+
+    .tale-part,
+    .tale-cover {
+        padding: 0.35rem 0.75rem;
+    }
+
+    .tale-cover {
+        gap: 0.25rem;
+        font-size: 0.9rem;
+        line-height: 1.35;
+    }
+
+    .tale-cover h2 {
+        font-size: 1.35rem;
+    }
+
+    .tales {
+        gap: 0.35rem;
+        padding: 0.5rem;
+    }
+
+    .tales .option {
+        padding-block: 0.2rem;
+        line-height: 1.25;
+    }
+
+    .tale-text {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    .tale-actions {
+        min-height: 2.75rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------------------
                 forms, start and data screens, dialog
 --------------------------------------------------------------------------------------- */
 .word-form,
@@ -1095,6 +1283,15 @@ kbd {
 }
 
 @container app (max-width: 359px) {
+    /* Seven entries: smaller letters, so that no name is cut. */
+    .menu {
+        gap: 2px;
+    }
+
+    .menu-entry {
+        font-size: 0.625rem;
+    }
+
     .app-header h1 {
         line-height: 1.15;
         white-space: normal; /* one word per line */
@@ -1182,6 +1379,54 @@ kbd {
         grid-auto-flow: row;
         grid-auto-columns: auto;
         grid-auto-rows: minmax(0, 1fr);
+    }
+
+    .reading {
+        grid-template: "card actions" minmax(0, 1fr) "info actions" auto / minmax(0, 1fr) 6rem;
+        max-width: none;
+    }
+
+    .tale-text,
+    .tale-part .tale-meaning {
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+
+    .word-info,
+    .word-info .bar {
+        min-height: 2.25rem;
+    }
+
+    .word-info .bar {
+        padding-block: 0;
+    }
+
+    .data-panel:has(.tales) {
+        max-width: none;
+    }
+
+    .tales {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .tales .option {
+        align-items: flex-start;
+    }
+
+    /* The title needs the width. */
+    .tales .option > small {
+        display: none;
+    }
+
+    .tale-actions {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: 0.35rem;
+    }
+
+    .tale-actions .bar {
+        min-height: 0;
     }
 
     /* The answers need more width than two buttons. */

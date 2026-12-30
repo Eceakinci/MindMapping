@@ -24,6 +24,10 @@ What the app does and how to start it is in the [project README](../README.md). 
         - [Add a voice](usage/voice.md#add-a-voice)
         - [Online voices](usage/voice.md#online-voices)
         - [When it stays silent](usage/voice.md#when-it-stays-silent)
+    - [reading.md](usage/reading.md): tales to read, with translation
+        - [Read a tale](usage/reading.md#read-a-tale)
+        - [Look up a word](usage/reading.md#look-up-a-word)
+        - [Where the tales come from](usage/reading.md#where-the-tales-come-from)
 - **Development**: for everyone who changes the app
     - [architecture.md](development/architecture.md): the parts and how they work together
         - [Folders](development/architecture.md#folders)
@@ -32,6 +36,7 @@ What the app does and how to start it is in the [project README](../README.md). 
     - [extending.md](development/extending.md): adding to the app
         - [A language](development/extending.md#a-language)
         - [A sample](development/extending.md#a-sample)
+        - [A tale](development/extending.md#a-tale)
         - [A word type](development/extending.md#a-word-type)
         - [A style](development/extending.md#a-style)
     - [release.md](development/release.md): version, build and website
@@ -41,4 +46,5 @@ What the app does and how to start it is in the [project README](../README.md). 
 
 ## Changes
 
+- 2026-12-30 — page about reading
 - 2026-12-30 — created, with parts taken over from the project README

@@ -1,0 +1,68 @@
+{
+    "meta": { "version": "1.0", "language": "fi", "note": "Tales for the Read screen. Texts from Wikisource; the source is the exact page version. English by an AI model, not yet checked by a speaker." },
+    "tales": [
+        {
+            "id": "fi-jano-jussi",
+            "title": "Jänö-Jussi ja Kettu-Repolainen",
+            "meaning": "Jussi the Hare and the Fox",
+            "author": "Immi Hellén",
+            "year": "1930",
+            "source": "https://fi.wikisource.org/w/index.php?oldid=58601",
+            "licence": "Public domain",
+            "note": "A poem for children, with old and shortened forms: “mä” is minä, “mull’ on” is minulla on.",
+            "parts": [
+                { "text": "Lunta tiuhaan pyryttävi,\njänö juosta hyryttävi,\nloikkaa pitkin hankivuorta,\npurasevi haavankuorta.\nTaas jo kiekkona se kiitää,\nlumihiutaleena liitää.", "meaning": "The snow is whirling thickly,\nthe hare comes trotting along,\nleaps along the snowy hill,\nnibbles at aspen bark.\nNow it speeds along like a disc again,\nglides like a snowflake." },
+                { "text": "Repolainen pörröturkki\npesän suulla seistä kurkkii:\nMitäs siellä sipsuttelet,\nhörhökorva hipsuttelet?", "meaning": "The fox in his fluffy coat\nstands peeping at the mouth of his den:\nWhy are you tripping about there,\ntiptoeing, floppy-ears?" },
+                { "text": "Jänö:\nLämpimikseni mä vähän\npoljen talvitietä tähän.\nTuli vilu, senhän tiesi,\nkun on kylmä tuvan liesi.", "meaning": "Hare:\nTo keep warm I am\ntreading a little winter path here.\nI got cold, that was to be expected,\nas the stove at home is cold." },
+                { "text": "Kettu:\nTule meille, Pupuparka,\nmiksi olet kaino, arka?\nMeill’ on paljon polttopuita\nlämmitellä sääriluita.", "meaning": "Fox:\nCome to our place, poor bunny,\nwhy are you shy and timid?\nWe have plenty of firewood\nto warm your shins." },
+                { "text": "Pannaan hyvä hoittu pesään,\nviivy vaikka ensi kesään.\nJänö:\nSuuri kiitos kutsumasta!\nMull’ on myöskin viisi lasta,", "meaning": "Let’s make a good blaze in the stove,\nstay until next summer if you like.\nHare:\nMany thanks for inviting me!\nI also have five children," },
+                { "text": "nekin tupahasi tuon ma,\nsen jos sallit, kettu kuoma.\nKettu:\nVielä kysyt, velikulta,\nkaikin saatte suojaa multa.", "meaning": "I will bring them to your house too,\nif you allow it, friend fox.\nFox:\nNo need to ask, dear brother,\nyou will all get shelter from me." },
+                { "text": "Joudu, joudu, nopsajalka!\n(itsekseen)\nNyt ne mulle kestit alkaa.", "meaning": "Hurry, hurry, swift-foot!\n(to himself)\nNow my feast begins." },
+                { "text": "Yli hangen jänö luippii,\nkorvat hörhöllänsä huippii,\njuoksee, että viikset vilkkaa,\nKettu-Repolaista pilkkaa.", "meaning": "Over the snow the hare darts off,\nits floppy ears bobbing,\nruns so that its whiskers flash,\nand makes fun of the fox." },
+                { "text": "Repolainen pörröturkki\npesän suulla seisoo, kurkkii.\nVesi kielelle jo kierii,\nmutta päivät, viikot vierii –\neipä jänö tuonutkaan\nsurman suuhun poikiaan.", "meaning": "The fox in his fluffy coat\nstands peeping at the mouth of his den.\nHis mouth is watering already,\nbut days and weeks roll by –\nthe hare did not bring\nits young into the jaws of death after all." }
+            ]
+        },
+        {
+            "id": "fi-kettu-janis",
+            "title": "Kettu ja jänis",
+            "meaning": "The Fox and the Hare",
+            "author": "Zachris Topelius, from “Maamme kirja”",
+            "year": "1876",
+            "source": "https://fi.wikisource.org/w/index.php?oldid=130438",
+            "licence": "Public domain",
+            "note": "The only one of the three in prose, so the easiest to read. Some forms are old, e.g. “sitte” for sitten.",
+            "parts": [
+                { "text": "Kettu ja jänis kohtasivat kerran toisensa. Kettu sanoi jänikselle: eipä sinua kukaan pelkää!\n– Kukahan sitte sinua pelkää? sanoi jänis.", "meaning": "The fox and the hare once met each other. The fox said to the hare: nobody is afraid of you!\n– Who is afraid of you, then? said the hare." },
+                { "text": "– Minua pelkäävät kaikki, arveli kettu. Minulla on niin pitkä häntä, että kaikki pitävät minua sutena, kun matkan päästä minut näkevät;", "meaning": "– Everyone is afraid of me, the fox thought. I have such a long tail that everyone takes me for a wolf when they see me from a distance;" },
+                { "text": "siksi minua pelätään, mutta ei sinua raukkaa pelkää kukaan.\n– Pannaanpa veti, sanoi jänis. Minä näytän, että niitä on, jotka minua pelkäävät.", "meaning": "that is why they are afraid of me, but nobody is afraid of you, poor thing.\n– Let’s make a bet, said the hare. I will show you that there are some who are afraid of me." },
+                { "text": "Kettu suostui siihen. He löivät vedon ja lähtivät sitte yhtenä kävelemään. Sattuipa jänis havaitsemaan lammaslauman makaavan aidan vieressä.", "meaning": "The fox agreed to that. They made the bet and then set off walking together. The hare happened to notice a flock of sheep lying by a fence." },
+                { "text": "Tämäpä näytti hänestä varsin hyvältä tilalta; hän hyppäsi yhtäkkiä lammaslaumaan. Lampaat hyppäämään minkä jaksoivat sinne ja tänne, sillä niin pelästyivät he.", "meaning": "This seemed a very good opportunity to him; he suddenly jumped into the flock of sheep. The sheep leapt here and there as fast as they could, they were so frightened." },
+                { "text": "Tämäkös jänistä mieleen. Ilosta, että hän oli voittanut vedon, alkoi hän nauraa ja nauroi niin mahdottomasti, että häneltä repesi suu ristiin.", "meaning": "How this pleased the hare! Out of joy that he had won the bet he began to laugh, and laughed so terribly that his mouth split crosswise." },
+                { "text": "Aina siitä päivästä asti on jäniksen suu ollut ristiin halki.\nNiin oli sen asian laita.", "meaning": "Ever since that day the hare’s mouth has been split crosswise.\nThat is how it was." }
+            ]
+        },
+        {
+            "id": "fi-kettu-korppi",
+            "title": "Kettu ja korppi",
+            "meaning": "The Fox and the Raven",
+            "author": "August Ahlqvist",
+            "year": "1874",
+            "source": "https://fi.wikisource.org/w/index.php?oldid=49895",
+            "licence": "Public domain",
+            "note": "A poem with many old and shortened forms, the hardest of the three. The same fable as the French “Le Corbeau et le Renard”.",
+            "parts": [
+                { "text": "Aamuisissa alkoi olla päivä,\naholla kun juoksi ketturäivä,\njoka etsi aamusuurustansa,\nsillä nälkä kurni suoliansa,\nkun ei eilispäivän syömisistä\nollut paljon yhtää virkkamista.", "meaning": "The day was just beginning\nwhen a wretched fox ran across the glade,\nlooking for his breakfast,\nfor hunger was gnawing at his belly,\nas there was not much to tell\nof what he had eaten yesterday." },
+                { "text": "Tuossapa nyt keksi korpin puussa,\njoll’ ol’ aika juustokyörä suussa.\nVesi kiehahtavi kielellensä\nja hänelle iski mielellensä", "meaning": "There he spotted a raven in a tree\nwith quite a lump of cheese in its mouth.\nHis mouth begins to water\nand a thought struck him:" },
+                { "text": "– Millä keinoin juuston tuolta saisin?\nJospa häntä hiukan narrajaisin!\nEi oo millänsäkään, eikä juokse,\nhiljalleen vaan astuu korpin luokse", "meaning": "– How could I get the cheese from him?\nWhat if I fooled him a little!\nHe acts as if nothing were the matter, and does not run,\nhe just walks slowly up to the raven" },
+                { "text": "ja sanoo lähelle tultuansa\n– hunaja ja nöyryys huulillansa:\n– Hyvää päivää, herra Korppeliini,\nvoi, kun teidän nuttunne on fiini!", "meaning": "and says, having come close\n– honey and humility on his lips:\n– Good day, Mister Ravenini,\noh, how fine your jacket is!" },
+                { "text": "meillä muill’ on päällä nahkatakki,\nmutta teill’ on kiiltomusta frakki.\nTeill’ on myös jalassa saappahaiset,\njoiss’ on alla aika auturaiset,", "meaning": "the rest of us wear a leather jacket,\nbut you have a shiny black tailcoat.\nYou also have boots on your feet\nwith quite some irons under them," },
+                { "text": "sormukset soreat sormissanne,\nrengas kummassakin korvassanne.\nMiestä kauniimpaa ja pulskempata\ntaivaan alt’ ei taideta tavata.", "meaning": "pretty rings on your fingers,\na ring in each of your ears.\nA handsomer and statelier man\nis hardly to be found under the sky." },
+                { "text": "Ja kuin ain’ isommissa suvuissa\nlaps’ on harjoitettu lauleluissa,\nniin ajattelee typerä pääni,\nettä teilläkin on kaunis ääni.", "meaning": "And as in the greater families\na child is always trained in singing,\nmy silly head thinks\nthat you too have a beautiful voice." },
+                { "text": "Käen sekä leivon voittaisitte,\njos vaan laulamahan antauisitte.\nKorppikos hyväksyi kiitostansa,\nlaulaja muk’ oli luulossansa.", "meaning": "You would beat the cuckoo and the lark\nif only you agreed to sing.\nHow the raven welcomed this praise!\nHe was a singer, so he believed." },
+                { "text": "Rykäsi – ja äänen raikahutti,\nettä kangas toisen kaikahutti.\nJuustopa pudota putkahtavi,\nketun suuhun suoraan sutkahtavi.", "meaning": "He cleared his throat – and let his voice ring out\nso that the woods echoed with it.\nDown the cheese drops\nand slips straight into the fox’s mouth." },
+                { "text": "Ja kun korppi kaikkein ihmeheksi\nluuli laulaneensa, niin hän keksi,\nett’ ol’ suurus suustansa pudonna,", "meaning": "And when the raven believed he had sung\nto everyone’s wonder, he noticed\nthat the breakfast had fallen from his mouth," },
+                { "text": "keksi, kuinka kettu, lemmon konna,\npoies juosta pötki juuston kanssa,\nja hänelle nauroi juostessansa.", "meaning": "noticed how the fox, that devilish rogue,\nwas running away with the cheese\nand laughing at him as he ran." }
+            ]
+        }
+    ]
+}

@@ -27,6 +27,7 @@
 - [x] Switchable styles, each in light and dark
 - [x] Lessons that teach new words one by one and end with a short test
 - [x] Daily review with spaced repetition, in four stages: alphabet, words, phrases, sentences
+- [x] Short tales to read in every language, with translation; tap a word to look it up or add it
 - [x] Words read aloud by a voice of the device, with setup steps in the app; online voices only if you switch them on
 - [x] Words coloured by type (noun, verb, article ...) in every text, if you switch it on
 - [x] Tips for choosing the word type and the gender or article
@@ -53,6 +54,7 @@
 1. Choose the language to train, then load its sample, import your own file or create words.
 2. **Study** teaches 5 new words one by one and tests them at the end. The order is alphabet, words, phrases, sentences.
 3. Learned words come back in a daily review: after 1, 3, 7, 14, then every 30 days.
+4. **Read** has short tales. Tap a word you don't know to add it to your words.
 
 Your words stay in your browser, and only if you switch saving on. Export them to keep a copy.
 
@@ -92,9 +94,10 @@ All pages with their sections are in the [documentation index](documentation/REA
 - **Usage**
     - [Data and samples](documentation/usage/data-and-samples.md): saving, files, samples, statistics
     - [Voice](documentation/usage/voice.md): hear the words, add a voice to your device
+    - [Reading](documentation/usage/reading.md): the tales, looking up words, sources
 - **Development**
     - [Architecture](documentation/development/architecture.md): folders, how the parts work together, design choices
-    - [Extending](documentation/development/extending.md): add a language, sample, word type or style
+    - [Extending](documentation/development/extending.md): add a language, sample, tale, word type or style
     - [Release](documentation/development/release.md): places that hold the version, build, website
 
 ------------------------------------------------------------------------------------------

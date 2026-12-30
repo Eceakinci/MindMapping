@@ -5,7 +5,7 @@
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // ----------------------------------------------------------------------------------------
-// page.tsx -- the app: lessons, daily review, browsing, create / update / delete words, and control over the data.
+// page.tsx -- the app: lessons, daily review, tales, browsing, create / update / delete words, and control over the data.
 //
 // Holds the state; the components show it. Nothing is written to the browser unless the user
 // switches saving on in the Data screen. Saved data is read after the first render, because the
@@ -21,6 +21,7 @@ import HintLine from "../src/components/HintLine";
 import LessonCard from "../src/components/LessonCard";
 import Menu from "../src/components/Menu";
 import Overlay from "../src/components/Overlay";
+import ReadPanel, { type Place } from "../src/components/ReadPanel";
 import ReviewCard, { WordFace } from "../src/components/ReviewCard";
 import SettingsPanel, { type Setting, type SettingsTab } from "../src/components/SettingsPanel";
 import Slider from "../src/components/Slider";
@@ -30,7 +31,7 @@ import VersionInfo from "../src/components/VersionInfo";
 import VoicePanel from "../src/components/VoicePanel";
 import WordForm, { emptyWord } from "../src/components/WordForm";
 import WordList from "../src/components/WordList";
-import { LANGUAGE_OPTIONS, LESSON_SIZE, LETTER, NEW_PER_DAY_OPTIONS, STAGES, stageOf, type MenuAction, type Option, type Sample, type StageId, WORD_COLOURS } from "../src/data/ui";
+import { LANGUAGE_OPTIONS, LESSON_SIZE, LETTER, NEW_PER_DAY_OPTIONS, STAGES, stageOf, type MenuAction, type Option, type Sample, type StageId, TALES, WORD_COLOURS } from "../src/data/ui";
 import { DEFAULT_STYLE, STYLES } from "../src/styles";
 import { answer, NEW_PER_DAY, newLeft, nextDue, todaysQueue } from "../src/utils/review";
 import { DEFAULT_VOICE, speak, type VoiceSettings } from "../src/utils/speech";
@@ -80,6 +81,10 @@ export default function Page() {
     /** Words missed in the running lesson, as positions in "words"; never shown, so no state. */
     const missedInLesson = useRef(new Set<number>());
     const [mode, setMode] = useState<Mode>("study");
+    /** The open tale; null shows the list of tales. */
+    const [place, setPlace] = useState<Place | null>(null);
+    /** The word taken from a tale to be created; null for an empty form. */
+    const [found, setFound] = useState<Pick<Word, "word" | "example"> | null>(null);
     const [saving, setSaving] = useState(false);
     /** True while the open words hold changes that are neither saved nor exported. */
     const [unsaved, setUnsaved] = useState(false);
@@ -184,6 +189,10 @@ export default function Page() {
     const shown = mode === "study" && !lesson && queue.length > 0 ? queue[0] : index;
     const current = own[shown];
 
+    const tales = TALES[language] ?? [];
+    /** Missing also when the open tale belongs to a language that isn't trained any more. */
+    const tale = tales.find(({ id }) => id === place?.tale);
+
     const stageWords = own.filter(({ type }) => stageOf(type) === stage);
     const newToday = newLeft(stageWords, now, newPerDay);
     /** Words in the next lesson; the daily limit ends a lesson early but never forbids one. */
@@ -193,6 +202,8 @@ export default function Page() {
         setLanguage(next);
         setStage(firstStage(words.filter((word) => word.language === next)));
         setLesson(null);
+        setPlace(null);
+        setFound(null);
         setIndex(0);
         setTurn(turn + 1);
     };
@@ -281,10 +292,9 @@ export default function Page() {
         if (!stageWords.some(({ progress }) => !progress)) setStage(firstStage(own));
     };
 
-    const listen = (word: Word) => {
-        const label = languageLabel(word.language);
-        // A letter is written as "Б б"; the small one alone is read once, by its name.
-        speak(word.type === LETTER ? word.word.split(" ").at(-1) : word.word, word.language, voice, (problem) => setConfirmation({
+    const readAloud = (text: string, textLanguage: string) => {
+        const label = languageLabel(textLanguage);
+        speak(text, textLanguage, voice, (problem) => setConfirmation({
             title: problem === "missing" ? `No ${label} voice` : "The voice didn't play",
             text: problem === "missing"
                 ? `There is no voice for ${label} on this device yet. You can add one, or allow online voices if your browser has them.`
@@ -292,10 +302,13 @@ export default function Page() {
             action: "Set up voice",
             onConfirm: () => {
                 setConfirmation(null);
-                setSettingsAt({ tab: "Voice", setUp: problem === "missing" ? word.language : undefined });
+                setSettingsAt({ tab: "Voice", setUp: problem === "missing" ? textLanguage : undefined });
             },
         }));
     };
+
+    // A letter is written as "Б б"; the small one alone is read once, by its name.
+    const listen = (word: Word) => readAloud(word.type === LETTER ? word.word.split(" ").at(-1) : word.word, word.language);
 
     const importFile = async (file: File) => {
         try {
@@ -353,6 +366,9 @@ export default function Page() {
             return;
         }
         if (action !== "study") setLesson(null);
+        setFound(null);
+        // Chosen again, Read goes back from the tale to the list.
+        if (action === "read" && mode === "read") setPlace(null);
         setIndex(shown); // the other screens go on with the word just reviewed
         setMode(action);
     };
@@ -405,18 +421,36 @@ export default function Page() {
         if (mode === "stats" && language) {
             return <StatsPanel key={language} languageLabel={languageLabel(language)} words={own} rows={ownStats} stages={stages} onBack={() => setMode("data")} />;
         }
+        if (mode === "read" && language) {
+            return (
+                <ReadPanel
+                    languageLabel={languageLabel(language)}
+                    language={language}
+                    tales={tales}
+                    words={own}
+                    place={place}
+                    onPlace={setPlace}
+                    onListen={(text) => readAloud(text, language)}
+                    onAdd={(word, example) => { setFound({ word, example }); setMode("create"); }}
+                />
+            );
+        }
         if (mode === "create" && language) {
+            // A word from a tale leads back to the tale.
+            const back: Mode = found ? "read" : "browse";
             return (
                 <WordForm
                     key="create"
-                    title={`Create word: ${languageLabel(language)}`}
-                    initial={emptyWord(language)}
+                    title={found ? `Create "${found.word}": ${languageLabel(language)}` : `Create word: ${languageLabel(language)}`}
+                    initial={{ ...emptyWord(language), ...found }}
+                    isNew
                     otherWords={words}
                     onSave={(word) => {
                         setStats(countUp(stats, word.language, stageOf(word.type), ["added"], new Date()));
-                        showWords([...words, word], own.length, `Added ${word.word}`);
+                        showWords([...words, word], own.length, `Added ${word.word}`, true, back);
+                        setFound(null);
                     }}
-                    onCancel={() => setMode("browse")}
+                    onCancel={() => { setFound(null); setMode(back); }}
                 />
             );
         }
@@ -490,7 +524,7 @@ export default function Page() {
                     <header className="app-header">
                         <h1>Mind Mapping</h1>
                         {unsaved && <span className="unsaved" role="img" aria-label="Unsaved changes" />}
-                        <span className="counter">{!current ? "" : mode === "study" ? `${left[stage]} left` : `${index + 1} / ${own.length}`}</span>
+                        <span className="counter">{mode === "read" ? (tale && place.part > 0 ? `${place.part} / ${tale.parts.length}` : "") : !current ? "" : mode === "study" ? `${left[stage]} left` : `${index + 1} / ${own.length}`}</span>
                         <button type="button" className="bar" aria-label={HINTS.style} {...hintOn("style")} onClick={() => { setStyle(nextStyle.id); setMessage(`Style: ${nextStyle.label}`); }}>
                             <Palette size={18} strokeWidth={1.5} />
                         </button>

@@ -7,7 +7,7 @@
 // ----------------------------------------------------------------------------------------
 // TypedText.tsx -- "Colour words by type": highlights behind words, and the legend that names them.
 //
-// WordFace in ReviewCard.tsx uses it. app/page.tsx passes the user's choice through WordColours, so
+// WordFace in ReviewCard.tsx and ReadPanel.tsx use it. app/page.tsx passes the user's choice through WordColours, so
 // the components between need not know about it; without it every text looks as usual.
 // The types come from src/utils/grammar.ts, the colours from the style (--type-...).
 
@@ -26,13 +26,30 @@ export function Typed({ type, children }: { type?: string; children: ReactNode }
     return useContext(WordColours) && group ? <mark className="typed" data-group={group}>{children}</mark> : children;
 }
 
-/** A text on the card of a word: a phrase, a sentence or its example. */
-export function TypedText({ text, word }: { text: string; word: Word }) {
+/** The card a text belongs to; a text without a card has an empty word and type. */
+type Card = Pick<Word, "language" | "word" | "type">;
+
+/** A text: a phrase, a sentence, the example of a word, a piece of a tale. */
+export function TypedText({ text, word }: { text: string; word: Card }) {
     if (!useContext(WordColours)) return text;
     return typedParts(text, word).map((part, i) => <Typed key={i} type={part.type}>{part.text}</Typed>);
 }
 
-const typesIn = (text: string, word: Word) => typedParts(text, word).map(({ type }) => type);
+const typesIn = (text: string, word: Card) => typedParts(text, word).map(({ type }) => type);
+
+const labelOf = (type: string) => WORD_TYPES.find(({ value }) => value === type).label;
+
+/** Names the colours in a text without a card. */
+export function TextLegend({ text, language }: { text: string; language: string }) {
+    if (!useContext(WordColours)) return null;
+    const types = [...new Set(typesIn(text, { language, word: "", type: "" }))].filter((type) => groupOf(type));
+    if (types.length === 0) return null;
+    return (
+        <ul className="type-legend" aria-label="Word types">
+            {types.map((type) => <li key={type} data-group={groupOf(type)}>{labelOf(type)}</li>)}
+        </ul>
+    );
+}
 
 /** Names the colours on a card; the ones in the answer show up with it. */
 export function TypeLegend({ word, open }: { word: Word; open: boolean }) {
@@ -46,7 +63,7 @@ export function TypeLegend({ word, open }: { word: Word; open: boolean }) {
             {types.map((type) => (
                 // Hidden, not left out: the word must not jump when the answer opens.
                 <li key={type} data-group={groupOf(type)} data-open={open || front.includes(type)}>
-                    {WORD_TYPES.find(({ value }) => value === type).label}
+                    {labelOf(type)}
                 </li>
             ))}
         </ul>

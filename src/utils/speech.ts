@@ -35,6 +35,8 @@ export type SpeechProblem = "missing" | "failed";
 
 /** Kept until the next one: some browsers drop an utterance nobody refers to, and its events with it. */
 let speaking: SpeechSynthesisUtterance | null = null;
+/** Counts the requests: one that was stopped or replaced while the voices load must not start any more. */
+let latest = 0;
 
 /** Calls back with the browser's voices, now and whenever they change; returns how to stop. */
 export function watchVoices(onVoices: (voices: SpeechSynthesisVoice[]) => void): () => void {
@@ -72,7 +74,9 @@ export const pickVoice = (usable: SpeechSynthesisVoice[], chosen?: string): Spee
 
 /** Reads the text aloud; "onProblem" is called when nothing can be heard. */
 export async function speak(text: string, language: string, { online, chosen }: VoiceSettings, onProblem: (problem: SpeechProblem) => void): Promise<void> {
+    const request = ++latest;
     const voices = "speechSynthesis" in window ? await loadVoices() : [];
+    if (request !== latest) return;
     const voice = pickVoice(voicesFor(voices, language, online), chosen[language]);
     if (!voice) {
         onProblem("missing");
@@ -90,4 +94,10 @@ export async function speak(text: string, language: string, { online, chosen }: 
     speaking = utterance;
     speechSynthesis.cancel();
     speechSynthesis.speak(speaking);
+}
+
+/** Ends the reading, e.g. when its text leaves the screen. */
+export function stopSpeaking(): void {
+    latest++;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
 }

@@ -5,11 +5,11 @@
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // ----------------------------------------------------------------------------------------
-// ui.ts -- the fixed lists the app is built from: menu, word types, stages, languages, samples.
+// ui.ts -- the fixed lists the app is built from: menu, word types, stages, languages, samples, tales.
 //
 // Add an entry here to add it on screen; the components only render these lists.
 
-import { BookOpen, Database, Layers, Pencil, Plus, Trash2, type LucideIcon } from "lucide-react";
+import { BookOpen, Database, Layers, LibraryBig, Pencil, Plus, Trash2, type LucideIcon } from "lucide-react";
 import sampleGerman from "../../data/sample-de.json";
 import sampleEnglish from "../../data/sample-en.json";
 import sampleFinnish from "../../data/sample-fi.json";
@@ -19,9 +19,16 @@ import icelandicWords from "../../data/sample-is.json";
 import russianAlphabet from "../../data/sample-ru-alphabet.json";
 import russianPhrases from "../../data/sample-ru-phrases.json";
 import russianWords from "../../data/sample-ru.json";
+import germanTales from "../../data/tales-de.json";
+import englishTales from "../../data/tales-en.json";
+import finnishTales from "../../data/tales-fi.json";
+import frenchTales from "../../data/tales-fr.json";
+import icelandicTales from "../../data/tales-is.json";
+import russianTales from "../../data/tales-ru.json";
 import { EFFECTIVE_FROM, EFFECTIVE_SHARE, ROUNDS } from "../utils/review";
+import type { Tale } from "../utils/tales";
 
-export type MenuAction = "study" | "browse" | "create" | "update" | "delete" | "data";
+export type MenuAction = "study" | "read" | "browse" | "create" | "update" | "delete" | "data";
 
 export type MenuEntry = {
     id: MenuAction;
@@ -33,6 +40,7 @@ export type MenuEntry = {
 
 export const MENU: MenuEntry[] = [
     { id: "study", label: "Study", icon: BookOpen, needsWords: false },
+    { id: "read", label: "Read", icon: LibraryBig, needsWords: false },
     { id: "browse", label: "Browse", icon: Layers, needsWords: true },
     { id: "create", label: "Create", icon: Plus, needsWords: false },
     { id: "update", label: "Update", icon: Pencil, needsWords: true },
@@ -399,6 +407,24 @@ export const STATS = {
     note: `Learned: right in the test of its lesson. Effective: right in at least ${EFFECTIVE_SHARE * ROUNDS} of its last ${ROUNDS} rounds, or the same share from ${EFFECTIVE_FROM} rounds on. A round is the first answer on a day.`,
 };
 
+/** The tales to read, by language id. */
+export const TALES: Record<string, Tale[]> = {
+    en: englishTales.tales,
+    fr: frenchTales.tales,
+    de: germanTales.tales,
+    ru: russianTales.tales,
+    fi: finnishTales.tales,
+    is: icelandicTales.tales,
+};
+
+/** Texts of the Read screen. */
+export const READ = {
+    hint: "Tap a word to look it up in your list.",
+    unknown: "Not in your list.",
+    noMeaning: "In your list, without a translation.",
+    empty: "There are no tales in this language yet.",
+};
+
 /** All shortcuts, as listed in the settings. */
 export const KEYS = [
     { keys: ["Esc"], text: "Open or close the settings, cancel a question" },
@@ -406,7 +432,7 @@ export const KEYS = [
     { keys: ["1"], text: "Review: missed" },
     { keys: ["2"], text: "Review: knew it" },
     { keys: ["1", "–", "4"], text: "Test: choose an answer" },
-    { keys: ["←", "→"], text: "Browse and lesson: previous and next word" },
+    { keys: ["←", "→"], text: "Browse, lesson and tale: previous and next" },
 ];
 
 export const REPOSITORY = "https://github.com/Eceakinci/MindMapping";

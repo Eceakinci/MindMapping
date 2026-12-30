@@ -1,0 +1,67 @@
+{
+    "meta": { "version": "1.0", "language": "de", "note": "Tales for the Read screen. Texts from Wikisource, in today's spelling; the source is the exact page version. English by an AI model, not yet checked by a speaker." },
+    "tales": [
+        {
+            "id": "de-goldener-schluessel",
+            "title": "Der goldene Schlüssel",
+            "meaning": "The Golden Key",
+            "author": "Brothers Grimm",
+            "year": "1857",
+            "source": "https://de.wikisource.org/w/index.php?oldid=3433747",
+            "licence": "Public domain",
+            "note": "Changed to today’s spelling. The story really ends like this.",
+            "parts": [
+                { "text": "Zur Winterszeit, als einmal ein tiefer Schnee lag, musste ein armer Junge hinausgehen und Holz auf einem Schlitten holen.", "meaning": "One winter, when deep snow lay on the ground, a poor boy had to go out and fetch wood on a sledge." },
+                { "text": "Wie er es nun zusammengesucht und aufgeladen hatte, wollte er, weil er so erfroren war, noch nicht nach Haus gehen, sondern erst Feuer anmachen und sich ein bisschen wärmen.", "meaning": "When he had gathered it and loaded it up, he was so frozen that he did not want to go home yet, but first to light a fire and warm himself a little." },
+                { "text": "Da scharrte er den Schnee weg, und wie er so den Erdboden aufräumte, fand er einen kleinen goldenen Schlüssel.", "meaning": "So he scraped the snow away, and as he was clearing the ground, he found a small golden key." },
+                { "text": "Nun glaubte er, wo der Schlüssel wäre, müsste auch das Schloss dazu sein, grub in der Erde und fand ein eisernes Kästchen.", "meaning": "Now he thought that where the key was, there must be a lock for it too; he dug in the earth and found a little iron box." },
+                { "text": "„Wenn der Schlüssel nur passt!“, dachte er, „es sind gewiss kostbare Sachen in dem Kästchen.“", "meaning": "“If only the key fits!” he thought. “There are surely precious things in the little box.”" },
+                { "text": "Er suchte, aber es war kein Schlüsselloch da, endlich entdeckte er eins, aber so klein, dass man es kaum sehen konnte. Er probierte und der Schlüssel passte glücklich.", "meaning": "He searched, but there was no keyhole; at last he discovered one, but so small that you could hardly see it. He tried, and luckily the key fitted." },
+                { "text": "Da drehte er einmal herum, und nun müssen wir warten, bis er vollends aufgeschlossen und den Deckel aufgemacht hat, dann werden wir erfahren, was für wunderbare Sachen in dem Kästchen lagen.", "meaning": "Then he turned it once, and now we must wait until he has unlocked it completely and opened the lid; then we shall learn what wonderful things lay in the little box." }
+            ]
+        },
+        {
+            "id": "de-suesser-brei",
+            "title": "Der süße Brei",
+            "meaning": "The Sweet Porridge",
+            "author": "Brothers Grimm",
+            "year": "1857",
+            "source": "https://de.wikisource.org/w/index.php?oldid=3445434",
+            "licence": "Public domain",
+            "note": "Changed to today’s spelling.",
+            "parts": [
+                { "text": "Es war einmal ein armes frommes Mädchen, das lebte mit seiner Mutter allein, und sie hatten nichts mehr zu essen.", "meaning": "Once upon a time there was a poor, pious girl who lived alone with her mother, and they had nothing left to eat." },
+                { "text": "Da ging das Kind hinaus in den Wald, und begegnete ihm da eine alte Frau, die wusste seinen Jammer schon und schenkte ihm ein Töpfchen,", "meaning": "So the child went out into the forest, and there an old woman met her, who already knew of her misery and gave her a little pot." },
+                { "text": "zu dem sollt’ es sagen: „Töpfchen, koche“, so kochte es guten süßen Hirsenbrei, und wenn es sagte: „Töpfchen, steh“, so hörte es wieder auf zu kochen.", "meaning": "To it she was to say: “Little pot, cook,” and it cooked good sweet millet porridge; and when she said: “Little pot, stop,” it stopped cooking again." },
+                { "text": "Das Mädchen brachte den Topf seiner Mutter heim, und nun waren sie ihrer Armut und ihres Hungers ledig und aßen süßen Brei, sooft sie wollten.", "meaning": "The girl brought the pot home to her mother, and now they were free of their poverty and their hunger and ate sweet porridge as often as they wanted." },
+                { "text": "Auf eine Zeit war das Mädchen ausgegangen, da sprach die Mutter: „Töpfchen, koche“, da kocht es, und sie isst sich satt;", "meaning": "One day, when the girl had gone out, the mother said: “Little pot, cook,” and it cooks, and she eats her fill;" },
+                { "text": "nun will sie, dass das Töpfchen wieder aufhören soll, aber sie weiß das Wort nicht. Also kocht es fort, und der Brei steigt über den Rand hinaus", "meaning": "now she wants the little pot to stop again, but she does not know the word. So it goes on cooking, and the porridge rises over the edge" },
+                { "text": "und kocht immerzu, die Küche und das ganze Haus voll, und das zweite Haus und dann die Straße, als wollt’s die ganze Welt satt machen, und ist die größte Not, und kein Mensch weiß sich da zu helfen.", "meaning": "and keeps on cooking, until the kitchen and the whole house are full, and the second house and then the street, as if it wanted to feed the whole world; the trouble is very great, and nobody knows what to do." },
+                { "text": "Endlich, wie nur noch ein einziges Haus übrig ist, da kommt das Kind heim, und spricht nur: „Töpfchen, steh“, da steht es und hört auf zu kochen;", "meaning": "At last, when only one single house is left, the child comes home and just says: “Little pot, stop,” and it stands still and stops cooking;" },
+                { "text": "und wer wieder in die Stadt wollte, der musste sich durchessen.", "meaning": "and whoever wanted to get back into the town had to eat their way through." }
+            ]
+        },
+        {
+            "id": "de-sterntaler",
+            "title": "Die Sterntaler",
+            "meaning": "The Star Coins",
+            "author": "Brothers Grimm",
+            "year": "1857",
+            "source": "https://de.wikisource.org/w/index.php?oldid=3577237",
+            "licence": "Public domain",
+            "note": "Changed to today’s spelling. The girl is “es” (it) here, because “das Mädchen” is neuter.",
+            "parts": [
+                { "text": "Es war einmal ein kleines Mädchen, dem war Vater und Mutter gestorben, und es war so arm, dass es kein Kämmerchen mehr hatte, darin zu wohnen, und kein Bettchen mehr, darin zu schlafen,", "meaning": "Once upon a time there was a little girl whose father and mother had died, and she was so poor that she no longer had a little room to live in, or a little bed to sleep in," },
+                { "text": "und endlich gar nichts mehr als die Kleider auf dem Leib und ein Stückchen Brot in der Hand, das ihm ein mitleidiges Herz geschenkt hatte.", "meaning": "and in the end nothing at all but the clothes on her body and a little piece of bread in her hand, which a kind heart had given her." },
+                { "text": "Es war aber gut und fromm. Und weil es so von aller Welt verlassen war, ging es im Vertrauen auf den lieben Gott hinaus ins Feld.", "meaning": "But she was good and pious. And because she was so abandoned by all the world, she went out into the fields, trusting in the good Lord." },
+                { "text": "Da begegnete ihm ein armer Mann, der sprach: „Ach, gib mir etwas zu essen, ich bin so hungrig.“ Es reichte ihm das ganze Stückchen Brot und sagte: „Gott segne dir’s“, und ging weiter.", "meaning": "There a poor man met her, who said: “Oh, give me something to eat, I am so hungry.” She handed him the whole piece of bread and said: “God bless it for you,” and went on." },
+                { "text": "Da kam ein Kind, das jammerte und sprach: „Es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“ Da tat es seine Mütze ab und gab sie ihm.", "meaning": "Then came a child who wailed and said: “My head is so cold, give me something to cover it with.” So she took off her cap and gave it to the child." },
+                { "text": "Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror: Da gab es ihm seins; und noch weiter, da bat eins um ein Röcklein, das gab es auch von sich hin.", "meaning": "And when she had walked a while longer, another child came who had no vest on and was freezing: so she gave it hers; and further on one asked for a little skirt, and she gave that away too." },
+                { "text": "Endlich gelangte es in einen Wald, und es war schon dunkel geworden, da kam noch eins und bat um ein Hemdlein,", "meaning": "At last she came to a forest, and it had already grown dark; then one more came and asked for a little shirt," },
+                { "text": "und das fromme Mädchen dachte: „Es ist dunkle Nacht, da sieht dich niemand, du kannst wohl dein Hemd weggeben“, und zog das Hemd ab und gab es auch noch hin.", "meaning": "and the pious girl thought: “It is dark night, nobody can see you, you can surely give your shirt away,” and took off the shirt and gave that away as well." },
+                { "text": "Und wie es so stand und gar nichts mehr hatte, fielen auf einmal die Sterne vom Himmel, und waren lauter harte blanke Taler:", "meaning": "And as she stood there and had nothing left at all, suddenly the stars fell from the sky, and they were all hard, shiny coins:" },
+                { "text": "und ob es gleich sein Hemdlein weggegeben, so hatte es ein neues an, und das war vom allerfeinsten Linnen. Da sammelte es sich die Taler hinein und war reich für sein Lebtag.", "meaning": "and although she had given her little shirt away, she had a new one on, and it was of the very finest linen. She gathered the coins into it and was rich for the rest of her life." }
+            ]
+        }
+    ]
+}

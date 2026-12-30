@@ -1,0 +1,91 @@
+{
+    "meta": { "version": "1.0", "language": "ru", "note": "Tales for the Read screen. Texts from Wikisource, with ё written out; the source is the exact page version. English by an AI model, not yet checked by a speaker." },
+    "tales": [
+        {
+            "id": "ru-repka",
+            "title": "Репка",
+            "meaning": "The Turnip",
+            "author": "Folk tale, told by Konstantin Ushinsky",
+            "year": "1864",
+            "source": "https://ru.wikisource.org/w/index.php?oldid=1173106",
+            "licence": "Public domain",
+            "note": "The same sentence grows with every helper, so it is a good first text. Жучка is the dog.",
+            "parts": [
+                { "text": "Посадил дед репку — выросла репка большая, пребольшая.\nСтал дед репку из земли тащить: тянет-потянет, вытащить не может.", "meaning": "Grandfather planted a turnip — and the turnip grew big, very big.\nGrandfather began to pull the turnip out of the ground: he pulls and pulls, but can’t pull it out." },
+                { "text": "Позвал дед на помощь бабку.\nБабка за дедку, дедка за репку: тянут-потянут, вытянуть не могут.", "meaning": "Grandfather called grandmother to help.\nGrandmother holds grandfather, grandfather holds the turnip: they pull and pull, but can’t pull it out." },
+                { "text": "Позвала бабка внучку. Внучка за бабку, бабка за дедку, дедка за репку: тянут-потянут, вытянуть не могут.", "meaning": "Grandmother called the granddaughter. The granddaughter holds grandmother, grandmother holds grandfather, grandfather holds the turnip: they pull and pull, but can’t pull it out." },
+                { "text": "Кликнула внучка Жучку. Жучка за внучку, внучка за бабку, бабка за дедку, дедка за репку: тянут-потянут, вытянуть не могут.", "meaning": "The granddaughter called Zhuchka, the dog. Zhuchka holds the granddaughter, the granddaughter holds grandmother, grandmother holds grandfather, grandfather holds the turnip: they pull and pull, but can’t pull it out." },
+                { "text": "Кликнула Жучка кошку. Кошка за Жучку, Жучка за внучку, внучка за бабку, бабка за дедку, дедка за репку: тянут-потянут, вытянуть не могут.", "meaning": "Zhuchka called the cat. The cat holds Zhuchka, Zhuchka holds the granddaughter, the granddaughter holds grandmother, grandmother holds grandfather, grandfather holds the turnip: they pull and pull, but can’t pull it out." },
+                { "text": "Кликнула кошка мышку.\nМышка за кошку, кошка за Жучку, Жучка за внучку, внучка за бабку, бабка за дедку, дедка за репку тянут-потянут — вытащили репку!", "meaning": "The cat called the mouse.\nThe mouse holds the cat, the cat holds Zhuchka, Zhuchka holds the granddaughter, the granddaughter holds grandmother, grandmother holds grandfather, grandfather holds the turnip, they pull and pull — and they pulled the turnip out!" }
+            ]
+        },
+        {
+            "id": "ru-kolobok",
+            "title": "Колобок",
+            "meaning": "The Little Round Bun",
+            "author": "Folk tale, collected by Alexander Afanasyev",
+            "year": "1855–1863",
+            "source": "https://ru.wikisource.org/w/index.php?oldid=5841206",
+            "licence": "Public domain",
+            "note": "Some words are old: короб is a basket, сусек a flour chest, пряжон means fried.",
+            "parts": [
+                { "text": "Жил-был старик со старухою. Просит старик:\n— Испеки, старуха, колобок.\n— Из чего печь-то? Муки нету.", "meaning": "Once there lived an old man and an old woman. The old man asks:\n— Bake me a little round bun, old woman.\n— What should I bake it from? There is no flour." },
+                { "text": "— Э-эх, старуха! По коробу поскреби, по сусеку помети; авось муки и наберётся.", "meaning": "— Oh, old woman! Scrape the basket, sweep the flour chest; perhaps there will be enough flour." },
+                { "text": "Взяла старуха крылышко, по коробу поскребла, по сусеку помела, и набралось муки пригоршни с две. Замесила на сметане, изжарила в масле и положила на окошечко постудить.", "meaning": "The old woman took a feather wing, scraped the basket, swept the flour chest, and got about two handfuls of flour. She made dough with sour cream, fried it in butter and put it on the little window to cool." },
+                { "text": "Колобок полежал-полежал, да вдруг и покатился — с окна на лавку, с лавки на́ пол, по́ полу да к дверям,", "meaning": "The bun lay there for a while, and suddenly it began to roll — from the window to the bench, from the bench to the floor, across the floor to the door," },
+                { "text": "перепрыгнул через порог в сени, из сеней на крыльцо, с крыльца на двор, со двора за ворота, дальше и дальше.", "meaning": "it jumped over the doorstep into the hall, from the hall to the porch, from the porch into the yard, from the yard out of the gate, further and further." },
+                { "text": "Катится колобок по дороге, а навстречу ему заяц:\n— Колобок, колобок! Я тебя съем!\n— Не ешь меня, косой зайчик! Я тебе песенку спою, — сказал колобок и запел:", "meaning": "The bun rolls along the road, and a hare comes towards it:\n— Bun, bun! I will eat you!\n— Don’t eat me, squinting little hare! I will sing you a song, — said the bun and began to sing:" },
+                { "text": "Я по коробу скребён,\nПо сусеку метён,\nНа сметане мешон\nДа в масле пряжон,\nНа окошке стужон;", "meaning": "I was scraped from the basket,\nswept from the flour chest,\nmixed with sour cream\nand fried in butter,\ncooled on the window;" },
+                { "text": "Я у дедушки ушёл,\nЯ у бабушки ушёл,\nУ тебя, зайца, не хитро уйти!\nИ покатился себе дальше; только заяц его и видел!..", "meaning": "I got away from grandfather,\nI got away from grandmother,\nit is easy to get away from you, hare!\nAnd it rolled on; that was the last the hare saw of it!.." },
+                { "text": "Катится колобок, а навстречу ему волк:\n— Колобок, колобок! Я тебя съем!\n— Не ешь меня, серый волк! Я тебе песенку спою!", "meaning": "The bun rolls along, and a wolf comes towards it:\n— Bun, bun! I will eat you!\n— Don’t eat me, grey wolf! I will sing you a song!" },
+                { "text": "Я по коробу скребён,\nПо сусеку метён,\nНа сметане мешон\nДа в масле пряжон,\nНа окошке стужон;", "meaning": "I was scraped from the basket,\nswept from the flour chest,\nmixed with sour cream\nand fried in butter,\ncooled on the window;" },
+                { "text": "Я у дедушки ушёл,\nЯ у бабушки ушёл,\nЯ у зайца ушёл,\nУ тебя, волка, не хитро уйти!\nИ покатился себе дальше; только волк его и видел!..", "meaning": "I got away from grandfather,\nI got away from grandmother,\nI got away from the hare,\nit is easy to get away from you, wolf!\nAnd it rolled on; that was the last the wolf saw of it!.." },
+                { "text": "Катится колобок, а навстречу ему медведь:\n— Колобок, колобок! Я тебя съем.\n— Где тебе, косолапому, съесть меня!", "meaning": "The bun rolls along, and a bear comes towards it:\n— Bun, bun! I will eat you.\n— How could you eat me, you clumsy one!" },
+                { "text": "Я по коробу скребён,\nПо сусеку метён,\nНа сметане мешон\nДа в масле пряжон,\nНа окошке стужон;", "meaning": "I was scraped from the basket,\nswept from the flour chest,\nmixed with sour cream\nand fried in butter,\ncooled on the window;" },
+                { "text": "Я у дедушки ушёл,\nЯ у бабушки ушёл,\nЯ у зайца ушёл,\nЯ у волка ушёл,\nУ тебя, медведь, не хитро уйти!\nИ опять укатился; только медведь его и видел!..", "meaning": "I got away from grandfather,\nI got away from grandmother,\nI got away from the hare,\nI got away from the wolf,\nit is easy to get away from you, bear!\nAnd again it rolled away; that was the last the bear saw of it!.." },
+                { "text": "Катится, катится колобок, а навстречу ему лиса:\n— Здравствуй, колобок! Какой ты хорошенький!\nА колобок запел:", "meaning": "The bun rolls and rolls, and a fox comes towards it:\n— Hello, bun! How pretty you are!\nAnd the bun began to sing:" },
+                { "text": "Я по коробу скребён,\nПо сусеку метён,\nНа сметане мешон\nДа в масле пряжон,\nНа окошке стужон;", "meaning": "I was scraped from the basket,\nswept from the flour chest,\nmixed with sour cream\nand fried in butter,\ncooled on the window;" },
+                { "text": "Я у дедушки ушёл,\nЯ у бабушки ушёл,\nЯ у зайца ушёл,\nЯ у волка ушёл,\nУ медведя ушёл,\nУ тебя, лиса, и подавно уйду!", "meaning": "I got away from grandfather,\nI got away from grandmother,\nI got away from the hare,\nI got away from the wolf,\nI got away from the bear,\nand I will certainly get away from you, fox!" },
+                { "text": "— Какая славная песенка! — сказала лиса. — Но ведь я, колобок, стара стала, плохо слышу; сядь-ка на мою мордочку да пропой ещё разок погромче.", "meaning": "— What a lovely song! — said the fox. — But you see, bun, I have grown old and hear badly; sit on my nose and sing it once more, a little louder." },
+                { "text": "Колобок вскочил лисе на мордочку и запел ту же песню.\n— Спасибо, колобок! Славная песенка, ещё бы послушала!", "meaning": "The bun jumped onto the fox’s nose and sang the same song.\n— Thank you, bun! A lovely song, I would like to hear it again!" },
+                { "text": "Сядь-ка на мой язычок да пропой в последний разок, — сказала лиса и высунула свой язык.\nКолобок сдуру прыг ей на язык, а лиса — ам его! — и скушала.", "meaning": "Sit on my tongue and sing it one last time, — said the fox and stuck out her tongue.\nThe bun foolishly jumped onto her tongue, and the fox — snap! — ate it up." }
+            ]
+        },
+        {
+            "id": "ru-tri-medvedya",
+            "title": "Три медведя",
+            "meaning": "The Three Bears",
+            "author": "Leo Tolstoy",
+            "year": "1875",
+            "source": "https://ru.wikisource.org/w/index.php?oldid=5647402",
+            "licence": "Public domain",
+            "note": "“Мишуткина”, “Настасьи Петровнина” mean belonging to Mishutka, to Nastasya Petrovna. Горница is an old word for a room.",
+            "parts": [
+                { "text": "Одна девочка ушла из дома в лес. В лесу она заблудилась и стала искать дорогу домой, да не нашла, а пришла в лесу к домику.", "meaning": "A girl went from home into the forest. In the forest she got lost and began to look for the way home, but did not find it; instead she came to a little house in the forest." },
+                { "text": "Дверь была отворена: она посмотрела в дверь, видит — в домике никого нет, и вошла.", "meaning": "The door was open: she looked through the door, saw that there was nobody in the little house, and went in." },
+                { "text": "В домике этом жили три медведя. Один медведь был отец, звали его Михаил Иваныч. Он был большой и лохматый. Другой была медведица. Она была поменьше, и звали её Настасья Петровна.", "meaning": "Three bears lived in this little house. One bear was the father, his name was Mikhail Ivanych. He was big and shaggy. The other was a she-bear. She was smaller, and her name was Nastasya Petrovna." },
+                { "text": "Третий был маленький медвежонок, и звали его Мишутка. Медведей не было дома, они ушли гулять по лесу.", "meaning": "The third was a little bear cub, and his name was Mishutka. The bears were not at home, they had gone for a walk in the forest." },
+                { "text": "В домике было две комнаты: одна столовая, другая спальня. Девочка вошла в столовую и увидела на столе три чашки с похлёбкой.", "meaning": "There were two rooms in the little house: one was a dining room, the other a bedroom. The girl went into the dining room and saw three bowls of soup on the table." },
+                { "text": "Первая чашка, очень большая, была Михайлы Иванычева. Вторая чашка, поменьше, была Настасьи Петровнина; третья, синенькая чашечка, была Мишуткина.", "meaning": "The first bowl, a very big one, was Mikhail Ivanych’s. The second bowl, a smaller one, was Nastasya Petrovna’s; the third, a little blue bowl, was Mishutka’s." },
+                { "text": "Подле каждой чашки лежала ложка: большая, средняя и маленькая.", "meaning": "Next to each bowl lay a spoon: a big one, a middle one and a small one." },
+                { "text": "Девочка взяла самую большую ложку и похлебала из самой большой чашки; потом взяла среднюю ложку и похлебала из средней чашки,", "meaning": "The girl took the biggest spoon and ate from the biggest bowl; then she took the middle spoon and ate from the middle bowl," },
+                { "text": "потом взяла маленькую ложечку и похлебала из синенькой чашечки; и Мишуткина похлёбка ей показалась лучше всех.", "meaning": "then she took the little spoon and ate from the little blue bowl; and Mishutka’s soup seemed the best of all to her." },
+                { "text": "Девочка захотела сесть и видит у стола три стула: один большой, Михайлы Иваныча, другой поменьше, Настасьи Петровнин, и третий, маленький, с синенькой подушечкой — Мишуткин.", "meaning": "The girl wanted to sit down and saw three chairs at the table: one big, Mikhail Ivanych’s, another smaller, Nastasya Petrovna’s, and the third, a little one with a small blue cushion — Mishutka’s." },
+                { "text": "Она полезла на большой стул и упала; потом села на средний стул, на нём было неловко, потом села на маленький стульчик и засмеялась, так было хорошо.", "meaning": "She climbed onto the big chair and fell; then she sat on the middle chair, it was uncomfortable; then she sat on the little chair and laughed, it was so nice." },
+                { "text": "Она взяла синенькую чашечку на колена и стала есть. Поела всю похлёбку и стала качаться на стуле. Стульчик проломился, и она упала на пол.", "meaning": "She took the little blue bowl on her knees and began to eat. She ate all the soup and began to rock on the chair. The little chair broke, and she fell on the floor." },
+                { "text": "Она встала, подняла стульчик и пошла в другую горницу. Там стояли три кровати: одна большая — Михайлы Иванычева, другая средняя — Настасьи Петровнина, третья маленькая — Мишенькина.", "meaning": "She got up, picked up the little chair and went into the other room. Three beds stood there: one big — Mikhail Ivanych’s, another middle-sized — Nastasya Petrovna’s, the third small — Mishenka’s." },
+                { "text": "Девочка легла в большую, ей было слишком просторно; легла в среднюю — было слишком высоко; легла в маленькую — кроватка пришлась ей как раз впору, и она заснула.", "meaning": "The girl lay down in the big one, it was too wide for her; she lay down in the middle one — it was too high; she lay down in the small one — the little bed was just right for her, and she fell asleep." },
+                { "text": "А медведи пришли домой голодные и захотели обедать. Большой медведь взял свою чашку, взглянул и заревел страшным голосом: «Кто хлебал в моей чашке!»", "meaning": "And the bears came home hungry and wanted to have dinner. The big bear took his bowl, looked and roared in a terrible voice: “Who has eaten from my bowl!”" },
+                { "text": "Настасья Петровна посмотрела свою чашку и зарычала не так громко: «Кто хлебал в моей чашке!»", "meaning": "Nastasya Petrovna looked at her bowl and growled, not so loudly: “Who has eaten from my bowl!”" },
+                { "text": "А Мишутка увидал свою пустую чашечку и запищал тонким голосом: «Кто хлебал в моей чашке и всё выхлебал!»", "meaning": "And Mishutka saw his empty little bowl and squeaked in a thin voice: “Who has eaten from my bowl and eaten it all up!”" },
+                { "text": "Михайло Иваныч взглянул на свой стул и зарычал страшным голосом: «Кто сидел на моём стуле и сдвинул его с места!»", "meaning": "Mikhail Ivanych looked at his chair and growled in a terrible voice: “Who has sat on my chair and moved it from its place!”" },
+                { "text": "Настасья Петровна взглянула на свой стул и зарычала не так громко: «Кто сидел на моём стуле и сдвинул его с места!»", "meaning": "Nastasya Petrovna looked at her chair and growled, not so loudly: “Who has sat on my chair and moved it from its place!”" },
+                { "text": "Мишутка взглянул на свой сломанный стульчик и пропищал: «Кто сидел на моём стуле и сломал его!»", "meaning": "Mishutka looked at his broken little chair and squeaked: “Who has sat on my chair and broken it!”" },
+                { "text": "Медведи пришли в другую горницу. «Кто ложился в мою постель и смял её!» — заревел Михайло Иваныч страшным голосом. «Кто ложился в мою постель и смял её!» — зарычала Настасья Петровна не так громко.", "meaning": "The bears came into the other room. “Who has lain in my bed and crumpled it!” roared Mikhail Ivanych in a terrible voice. “Who has lain in my bed and crumpled it!” growled Nastasya Petrovna, not so loudly." },
+                { "text": "А Мишенька подставил скамеечку, полез в свою кроватку и запищал тонким голосом: «Кто ложился в мою постель!»", "meaning": "And Mishenka put a little stool there, climbed into his little bed and squeaked in a thin voice: “Who has lain in my bed!”" },
+                { "text": "И вдруг он увидал девочку и завизжал так, как будто его режут: «Вот она! Держи, держи! Вот она! Вот она! Ай-яяй! Держи!»", "meaning": "And suddenly he saw the girl and screamed as if he were being cut: “There she is! Catch her, catch her! There she is! There she is! Ay-yay-yay! Catch her!”" },
+                { "text": "Он хотел её укусить. Девочка открыла глаза, увидела медведей и бросилась к окну. Окно было открыто, она выскочила в окно и убежала. И медведи не догнали её.", "meaning": "He wanted to bite her. The girl opened her eyes, saw the bears and rushed to the window. The window was open, she jumped out of the window and ran away. And the bears did not catch her." }
+            ]
+        }
+    ]
+}

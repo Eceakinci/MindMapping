@@ -18,8 +18,10 @@ import { toProperCase } from "../utils/string";
 
 type Props = {
     title: string;
-    /** The word being updated, or an empty one. */
+    /** The word being updated, or a new one; a word from a tale comes with its text and example. */
     initial: Word;
+    /** True for a new word: its type has to be chosen first. */
+    isNew?: boolean;
     /** Words the entered one must not repeat. */
     otherWords: Word[];
     onSave: (word: Word) => void;
@@ -93,7 +95,7 @@ export function Choice({ label, name, options, value, onChange }: ChoiceProps) {
     );
 }
 
-export default function WordForm({ title, initial, otherWords, onSave, onCancel }: Props) {
+export default function WordForm({ title, initial, isNew, otherWords, onSave, onCancel }: Props) {
     const [draft, setDraft] = useState<Word>(initial);
     const [error, setError] = useState("");
     const [showTips, setShowTips] = useState(false);
@@ -103,7 +105,7 @@ export default function WordForm({ title, initial, otherWords, onSave, onCancel 
     const noun = isNoun ? language?.noun : undefined;
     const wordLabel = type?.keepsCase ? toProperCase(type.label) : "Word";
     // Imported words may have no type; they can still be updated.
-    const hasType = !!draft.type || !!initial.word;
+    const hasType = !!draft.type || !isNew;
 
     const change = (part: Partial<Word>) => {
         setDraft((prev) => ({ ...prev, ...part }));

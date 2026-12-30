@@ -36,7 +36,7 @@ Four methods were compared at the start. The ratings are a judgement, not measur
     - speaking comes late, and single words can feel dry
 - what could be mixed in later
     - from sentences first: swapping one part of a sentence, "I want coffee" -> "I want tea"
-    - from stories: short texts built only from learned words
+    - from stories: short texts built only from learned words. A first step is there: **Read** has short tales, but they are not limited to learned words
     - from the grammar path: a short note when a pattern first appears
 - when another method is the better choice
     - you need to speak within days: start with whole sentences
@@ -63,7 +63,7 @@ Most studies tested people learning English. The principles should carry over to
     - in the app: phrases are a stage of their own
 - **Reading easy texts helps** [7, 8, 9]
     - small to medium gains; about 95% of a text should already be familiar
-    - in the app: not used yet
+    - in the app: **Read** has three short tales per language. They are old texts and harder than this, so the translation and the word look-up have to make up for it
 - **Explaining rules helps** [10]
     - based on 49 studies; the gains were large and lasted
     - in the app: planned as the grammar stage
@@ -76,7 +76,7 @@ A good programme mixes four kinds of practice in roughly equal parts [9]. The ap
 
 | Practice | Means | In the app |
 |---|---|---|
-| Understanding | reading and listening for the content | example sentences only |
+| Understanding | reading and listening for the content | example sentences, tales in **Read** |
 | Producing | speaking and writing to say something | no; needs real conversation |
 | Studying the language | words, spelling, pronunciation, grammar | yes, grammar still missing |
 | Fluency | using what you know, faster | partly, with reviews of known words |
@@ -100,4 +100,5 @@ A good programme mixes four kinds of practice in roughly equal parts [9]. The ap
 
 ## Changes
 
+- 2026-12-30 — where reading tales fits in
 - 2026-12-30 — created from the comparison of methods made for this project
