@@ -22,6 +22,8 @@ type Props = {
     count: number;
     saving: boolean;
     unsaved: boolean;
+    /** Opens the statistics; missing while there is nothing to show. */
+    onStats?: () => void;
     onToggleSaving: () => void;
     onExport: () => void;
     onImport: () => void;
@@ -29,7 +31,7 @@ type Props = {
     onErase: () => void;
 };
 
-export default function DataPanel({ languages, language, onLanguage, count, saving, unsaved, onToggleSaving, onExport, onImport, onLoadSample, onErase }: Props) {
+export default function DataPanel({ languages, language, onLanguage, count, saving, unsaved, onStats, onToggleSaving, onExport, onImport, onLoadSample, onErase }: Props) {
     return (
         <section className="data-panel panel" aria-labelledby="data-title">
             <h2 id="data-title" className="panel-title">Your data</h2>
@@ -40,6 +42,10 @@ export default function DataPanel({ languages, language, onLanguage, count, savi
             </p>
             <div className="options">
                 <Choice label="Language to train" name="language" options={languages} value={language ?? ""} onChange={onLanguage} />
+                <button type="button" className="bar option" disabled={!onStats} onClick={onStats}>
+                    <span>Statistics</span>
+                    <small>active days, vocabulary</small>
+                </button>
                 <button type="button" role="switch" aria-checked={saving} className="bar option" onClick={onToggleSaving}>
                     <span>Save in this browser</span>
                     <small>{saving ? "on" : "off"}</small>

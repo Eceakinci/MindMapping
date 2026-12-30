@@ -5,14 +5,14 @@
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // ----------------------------------------------------------------------------------------
-// SettingsPanel.tsx -- the settings window: how the app looks and behaves, and the list of keys.
+// SettingsPanel.tsx -- the settings window: how the app looks and behaves, the voices, the keys.
 //
 // Opened by the gear button or Esc; app/page.tsx holds the values and makes everything behind
 // the window inert. What happens to the words is decided in the Data screen, not here.
 
 "use client";
 import { X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { KEYS, type Option } from "../data/ui";
 import VersionInfo from "./VersionInfo";
 import { Choice } from "./WordForm";
@@ -26,12 +26,19 @@ export type Setting = {
     onChange: (value: string) => void;
 };
 
-type Props = { settings: Setting[]; onClose: () => void };
+const TABS = ["Settings", "Voice", "Keys"] as const;
+export type SettingsTab = (typeof TABS)[number];
 
-const TABS = ["Settings", "Keys"] as const;
+type Props = {
+    settings: Setting[];
+    /** Content of the Voice tab. */
+    voice: ReactNode;
+    startTab: SettingsTab;
+    onClose: () => void;
+};
 
-export default function SettingsPanel({ settings, onClose }: Props) {
-    const [tab, setTab] = useState<(typeof TABS)[number]>("Settings");
+export default function SettingsPanel({ settings, voice, startTab, onClose }: Props) {
+    const [tab, setTab] = useState<SettingsTab>(startTab);
     const panel = useRef<HTMLElement>(null);
     const before = useRef<Element | null>(null);
 
@@ -70,7 +77,7 @@ export default function SettingsPanel({ settings, onClose }: Props) {
                 <div className="settings-body" role="tabpanel">
                     {tab === "Settings" ? (
                         settings.map((setting) => <Choice key={setting.name} {...setting} />)
-                    ) : (
+                    ) : tab === "Voice" ? voice : (
                         <dl className="keys">
                             {KEYS.map(({ keys, text }) => (
                                 <div key={text}>

@@ -5,16 +5,42 @@
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // ----------------------------------------------------------------------------------------
-// speech.ts -- reads a text aloud with a voice installed on the user's device.
+// speech.ts -- reads a text aloud with a voice of the user's browser.
 //
-// Uses offline voices only: some browsers also offer online voices, and those would send the
-// text to a server. Which languages work depends on the device.
+// Most voices are installed on the device. Some browsers also offer online voices, which send the
+// text to a server: they are left out unless the user has switched them on.
 
 const STRESS_MARK = /\u0301/g;
 /** Slightly slower than normal speech, for learners. */
 const RATE = 0.85;
 /** Browsers load their voices in the background; how long to wait for them, in milliseconds. */
 const VOICES_TIMEOUT = 1000;
+/** The browser reports these when a newer text replaces the one being read. */
+const REPLACED = ["canceled", "interrupted"];
+
+export type VoiceSettings = {
+    /** Whether online voices may be used. */
+    online: boolean;
+    /** The voice picked per language, as its voiceURI. */
+    chosen: Record<string, string>;
+};
+
+export const DEFAULT_VOICE: VoiceSettings = { online: false, chosen: {} };
+
+/** "missing": no voice for the language. "failed": there is one, but it didn't play. */
+export type SpeechProblem = "missing" | "failed";
+
+/** Kept until the next one: some browsers drop an utterance nobody refers to, and its events with it. */
+let speaking: SpeechSynthesisUtterance | null = null;
+
+/** Calls back with the browser's voices, now and whenever they change; returns how to stop. */
+export function watchVoices(onVoices: (voices: SpeechSynthesisVoice[]) => void): () => void {
+    if (!("speechSynthesis" in window)) return () => {};
+    const report = () => onVoices(speechSynthesis.getVoices());
+    report();
+    speechSynthesis.addEventListener("voiceschanged", report);
+    return () => speechSynthesis.removeEventListener("voiceschanged", report);
+}
 
 function loadVoices(): Promise<SpeechSynthesisVoice[]> {
     const voices = speechSynthesis.getVoices();
@@ -30,17 +56,34 @@ function loadVoices(): Promise<SpeechSynthesisVoice[]> {
     });
 }
 
-/** Speaks the text; returns false when the device has no offline voice for the language. */
-export async function speak(text: string, language: string): Promise<boolean> {
-    if (!("speechSynthesis" in window)) return false;
-    const voice = (await loadVoices()).find((v) => v.localService && v.lang.toLowerCase().startsWith(language));
-    if (!voice) return false;
+/** The voices for a language, those of the device first. */
+export function voicesFor(voices: SpeechSynthesisVoice[], language: string, online: boolean): SpeechSynthesisVoice[] {
+    return voices
+        .filter((voice) => voice.lang.toLowerCase().split(/[-_]/)[0] === language && (online || voice.localService))
+        .sort((a, b) => Number(b.localService) - Number(a.localService));
+}
+
+/** The user's choice while it is available, or else the first voice. */
+export const pickVoice = (usable: SpeechSynthesisVoice[], chosen?: string): SpeechSynthesisVoice | undefined =>
+    usable.find(({ voiceURI }) => voiceURI === chosen) ?? usable[0];
+
+/** Reads the text aloud; "onProblem" is called when nothing can be heard. */
+export async function speak(text: string, language: string, { online, chosen }: VoiceSettings, onProblem: (problem: SpeechProblem) => void): Promise<void> {
+    const voices = "speechSynthesis" in window ? await loadVoices() : [];
+    const voice = pickVoice(voicesFor(voices, language, online), chosen[language]);
+    if (!voice) {
+        onProblem("missing");
+        return;
+    }
     // Voices know the stress themselves, and some stumble over the mark.
     const utterance = new SpeechSynthesisUtterance(text.normalize("NFC").replace(STRESS_MARK, ""));
     utterance.voice = voice;
     utterance.lang = voice.lang;
     utterance.rate = RATE;
+    utterance.onerror = ({ error }) => {
+        if (!REPLACED.includes(error)) onProblem("failed");
+    };
+    speaking = utterance;
     speechSynthesis.cancel();
-    speechSynthesis.speak(utterance);
-    return true;
+    speechSynthesis.speak(speaking);
 }

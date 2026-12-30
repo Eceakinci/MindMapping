@@ -16,6 +16,7 @@ import sampleFrench from "../../data/sample-fr.json";
 import russianAlphabet from "../../data/sample-ru-alphabet.json";
 import russianPhrases from "../../data/sample-ru-phrases.json";
 import russianWords from "../../data/sample-ru.json";
+import { EFFECTIVE_FROM, EFFECTIVE_SHARE, ROUNDS } from "../utils/review";
 
 export type MenuAction = "study" | "browse" | "create" | "update" | "delete" | "data";
 
@@ -175,6 +176,9 @@ export type StageId = "alphabet" | "words" | "phrases" | "sentences";
 export type Stage = {
     id: StageId;
     label: string;
+    /** What it holds: "1 new letter", "5 new letters". */
+    one: string;
+    many: string;
     /** Can't be filled by the user, so it is only shown while the list has words for it. */
     provided?: boolean;
 };
@@ -183,10 +187,10 @@ export const groupOf = (type: string): TypeGroup | undefined => WORD_TYPES.find(
 
 /** The steps of the word ladder, in learning order. A word's type decides its stage. */
 export const STAGES: Stage[] = [
-    { id: "alphabet", label: "Alphabet", provided: true },
-    { id: "words", label: "Words" },
-    { id: "phrases", label: "Phrases" },
-    { id: "sentences", label: "Sentences" },
+    { id: "alphabet", label: "Alphabet", one: "letter", many: "letters", provided: true },
+    { id: "words", label: "Words", one: "word", many: "words" },
+    { id: "phrases", label: "Phrases", one: "phrase", many: "phrases" },
+    { id: "sentences", label: "Sentences", one: "sentence", many: "sentences" },
 ];
 
 const STAGE_BY_TYPE: Record<string, StageId> = { [LETTER]: "alphabet", [PHRASE]: "phrases", [SENTENCE]: "sentences" };
@@ -195,6 +199,8 @@ export const stageOf = (type: string): StageId => STAGE_BY_TYPE[type] ?? "words"
 
 export type Language = {
     label: string;
+    /** What a voice says when it is tested. */
+    greeting: string;
     /** What a noun needs besides the word itself; missing when there is nothing to learn. */
     noun?: {
         field: "article" | "gender";
@@ -216,10 +222,12 @@ const NEUTER = { value: "n", label: "neuter", tone: 3 };
 export const LANGUAGES: Record<string, Language> = {
     en: {
         label: "English",
+        greeting: "Hello, how are you?",
         meaningLabel: "Meaning",
     },
     fr: {
         label: "French",
+        greeting: "Bonjour, comment ça va ?",
         // The gender and not the article: "l'eau" doesn't show which one it is.
         noun: {
             field: "gender",
@@ -230,6 +238,7 @@ export const LANGUAGES: Record<string, Language> = {
     },
     de: {
         label: "German",
+        greeting: "Hallo, wie geht es dir?",
         noun: {
             field: "article",
             label: "Article",
@@ -244,6 +253,7 @@ export const LANGUAGES: Record<string, Language> = {
     },
     ru: {
         label: "Russian",
+        greeting: "Привет, как дела?",
         noun: {
             field: "gender",
             label: "Gender",
@@ -263,16 +273,96 @@ export const TRANSLATIONS = [
 /** The user's own field: free text, never filled by the samples. */
 export const NOTE = { label: "In your words", placeholder: "Your language or a memory hook" };
 
+/** How many new words one lesson teaches: few enough to remember until its test. */
+export const LESSON_SIZE = 5;
+
 /** Choices for how many new words a stage gives per day; the default is NEW_PER_DAY in review.ts. */
 export const NEW_PER_DAY_OPTIONS: Option[] = ["5", "10", "15", "20"].map((count) => ({ value: count, label: count }));
+
+/** Switch for voices that don't run on the device; off until the user decides. */
+export const ONLINE_VOICES = {
+    label: "Online voices",
+    options: [{ value: "off", label: "Off" }, { value: "on", label: "On" }] as Option[],
+    note: "They need no setup, but the browser sends every text it reads to a server on the internet. Not every browser has them.",
+};
+
+export type VoiceSystem = Option & {
+    /** Found in the browser's user agent. */
+    sign: RegExp;
+    /** "{language}" is replaced by the language to add. */
+    steps: string[];
+};
+
+const RESTART = "Close the browser completely, open it again and come back here. Still no voice? Try another browser: not every one finds all voices.";
+
+/** How to add a voice, per system. The first match counts: Android also calls itself Linux. */
+export const VOICE_SYSTEMS: VoiceSystem[] = [
+    {
+        value: "windows", label: "Windows", sign: /Windows/,
+        steps: [
+            "Open Settings > Time & Language > Language (Windows 11: Language & region).",
+            "Choose Add a language and pick {language}. An icon shows whether it has text-to-speech.",
+            "Keep Text-to-speech ticked, untick Set as my Windows display language, then choose Install.",
+            RESTART,
+        ],
+    },
+    {
+        value: "ios", label: "iPhone, iPad", sign: /iPhone|iPad/,
+        steps: [
+            "Open Settings > Accessibility > Spoken Content (or Read & Speak) > Voices.",
+            "Choose {language}, then a voice, and download it.",
+            RESTART,
+        ],
+    },
+    {
+        value: "mac", label: "Mac", sign: /Macintosh/,
+        steps: [
+            "Open System Settings > Accessibility > Read & Speak (older: Spoken Content).",
+            "Click the info button next to System voice.",
+            "Choose {language} on the left, then click a voice to download it.",
+            RESTART,
+        ],
+    },
+    {
+        value: "android", label: "Android", sign: /Android/,
+        steps: [
+            "Open Settings and search for text-to-speech. It is often under Accessibility; names differ between phones.",
+            "Open the settings of the speech engine and choose Install voice data.",
+            "Choose {language} and download it.",
+            RESTART,
+        ],
+    },
+    {
+        value: "linux", label: "Linux", sign: /Linux/,
+        steps: [
+            "Install speech-dispatcher and a speech engine for {language}, e.g. espeak-ng, with your package manager.",
+            RESTART,
+        ],
+    },
+];
+
+/** The statistics view. */
+export const STATS = {
+    /** Weeks in the calendar. */
+    weeks: 12,
+    /** Answers from which a day gets the next darker shade. */
+    shades: [1, 10, 25, 50],
+    vocabulary: [
+        { id: "effective", label: "Effective" },
+        { id: "learned", label: "Learned" },
+        { id: "all", label: "In your list" },
+    ] as const,
+    note: `Learned: right in the test of its lesson. Effective: right in at least ${EFFECTIVE_SHARE * ROUNDS} of its last ${ROUNDS} rounds, or the same share from ${EFFECTIVE_FROM} rounds on. A round is the first answer on a day.`,
+};
 
 /** All shortcuts, as listed in the settings. */
 export const KEYS = [
     { keys: ["Esc"], text: "Open or close the settings, cancel a question" },
-    { keys: ["Space"], text: "Study: show the answer" },
-    { keys: ["1"], text: "Study: missed" },
-    { keys: ["2"], text: "Study: knew it" },
-    { keys: ["←", "→"], text: "Browse: previous and next word" },
+    { keys: ["Space"], text: "Study: show the answer, go on" },
+    { keys: ["1"], text: "Review: missed" },
+    { keys: ["2"], text: "Review: knew it" },
+    { keys: ["1", "–", "4"], text: "Test: choose an answer" },
+    { keys: ["←", "→"], text: "Browse and lesson: previous and next word" },
 ];
 
 export const REPOSITORY = "https://github.com/Eceakinci/MindMapping";

@@ -12,6 +12,7 @@
 // Import accepts the app's own export, a plain list (older exports) and the files in data/.
 
 import { parseProgress, type Progress } from "./review";
+import { DEFAULT_VOICE, type VoiceSettings } from "./speech";
 import { parseStats, type StatRow } from "./stats";
 
 export type Word = {
@@ -41,7 +42,7 @@ export type ParsedWords = {
 
 export type Theme = "light" | "dark";
 /** What is saved besides the words; "language" is the one being trained. */
-export type Settings = { theme: Theme; style: string; language: string | null; newPerDay: number };
+export type Settings = { theme: Theme; style: string; language: string | null; newPerDay: number; voice: VoiceSettings };
 
 export type SavedData = {
     /** "off": nothing saved. "broken": something is saved but can't be read. */
@@ -52,9 +53,10 @@ export type SavedData = {
     style: string | null;
     language: string | null;
     newPerDay: number | null;
+    voice: VoiceSettings;
 };
 
-const KEYS = { words: "mindmapping.words", stats: "mindmapping.stats", theme: "mindmapping.theme", style: "mindmapping.style", language: "mindmapping.language", newPerDay: "mindmapping.newPerDay" };
+const KEYS = { words: "mindmapping.words", stats: "mindmapping.stats", theme: "mindmapping.theme", style: "mindmapping.style", language: "mindmapping.language", newPerDay: "mindmapping.newPerDay", voice: "mindmapping.voice" };
 
 const CYRILLIC = /[\u0400-\u04FF]/;
 const STRESS_MARK = /\u0301/g;
@@ -111,15 +113,26 @@ export function parseWords(raw: unknown): ParsedWords {
     return { words, skipped: entries.length - words.length, stats: parseStats((file as { stats?: unknown }).stats) };
 }
 
+/** Damaged settings fall back to the default, which sends nothing to a server. */
+function parseVoice(saved: string | null): VoiceSettings {
+    try {
+        const { online, chosen } = JSON.parse(saved ?? "{}");
+        return { online: online === true, chosen: texts(chosen) };
+    } catch {
+        return DEFAULT_VOICE;
+    }
+}
+
 /** Reads what this browser holds. Saved words mean that the user has saving switched on. */
 export function loadSaved(): SavedData {
-    const saved: SavedData = { state: "off", words: [], stats: [], theme: "light", style: null, language: null, newPerDay: null };
+    const saved: SavedData = { state: "off", words: [], stats: [], theme: "light", style: null, language: null, newPerDay: null, voice: DEFAULT_VOICE };
     try {
         if (localStorage.getItem(KEYS.theme) === "dark") saved.theme = "dark";
         saved.style = localStorage.getItem(KEYS.style);
         saved.language = localStorage.getItem(KEYS.language);
         const newPerDay = Number(localStorage.getItem(KEYS.newPerDay));
         if (Number.isInteger(newPerDay) && newPerDay > 0) saved.newPerDay = newPerDay;
+        saved.voice = parseVoice(localStorage.getItem(KEYS.voice));
         const words = localStorage.getItem(KEYS.words);
         if (words === null) return saved;
         saved.state = "broken";
@@ -142,6 +155,7 @@ export function saveAll(words: Word[], stats: StatRow[], settings: Settings): bo
         localStorage.setItem(KEYS.theme, settings.theme);
         localStorage.setItem(KEYS.style, settings.style);
         localStorage.setItem(KEYS.newPerDay, String(settings.newPerDay));
+        localStorage.setItem(KEYS.voice, JSON.stringify(settings.voice));
         if (settings.language) localStorage.setItem(KEYS.language, settings.language);
         return true;
     } catch {
@@ -163,7 +177,7 @@ export const wordKey = ({ language, word }: Word): string => `${language} ${plai
 
 /** Offers the words and statistics as a JSON file download. */
 export function downloadData(words: Word[], stats: StatRow[], filename = "vocab.json"): void {
-    const blob = new Blob([JSON.stringify({ meta: { version: "1.4" }, data: words, stats }, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify({ meta: { version: "1.5" }, data: words, stats }, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;

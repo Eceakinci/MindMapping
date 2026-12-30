@@ -339,6 +339,77 @@ kbd {
     font-size: 1.6rem;
 }
 
+/* The test of a lesson: four answers, then one button in the same space. */
+.answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-rows: minmax(3.25rem, 1fr);
+    min-height: calc(6.5rem + var(--gap));
+}
+
+.answers .bar {
+    min-width: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.answers .bar-primary {
+    grid-area: 1 / 1 / span 2 / -1;
+}
+
+.lesson-step {
+    color: var(--ink-soft);
+}
+
+.slide .lesson-step {
+    margin-bottom: 0.5rem;
+}
+
+.lesson-step[data-right] {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.lesson-step[data-right="false"] {
+    color: var(--error);
+}
+
+/* Short screens: the card needs every line, also at the cost of a jump when the answer opens. */
+@container app (max-height: 640px) {
+    .slide:has(.lesson-step) {
+        padding-block: 0.25rem;
+    }
+
+    .slide .lesson-step,
+    .lesson-step + .card-type {
+        display: inline;
+        margin: 0 0.4rem;
+    }
+
+    .lesson-step ~ .card-answer[data-open="false"] {
+        display: none;
+    }
+
+    .slide .lesson-step ~ .card-answer .card-example {
+        margin-top: 0.3rem;
+        padding-top: 0.3rem;
+        font-size: 1.05rem;
+    }
+
+    .answers:has(.bar-primary) {
+        min-height: 0;
+    }
+
+    .answers .bar-primary {
+        grid-area: 1 / 1 / auto / -1;
+    }
+
+    .answers .bar {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.9rem;
+    }
+}
+
 .slider-card,
 .study-card {
     grid-area: card;
@@ -491,6 +562,163 @@ kbd {
 
 .word-form {
     max-width: 52rem;
+}
+
+/* Statistics: shades of the ink colour, so they fit every style. */
+.stats-panel {
+    --shade-1: color-mix(in srgb, var(--ink) 25%, var(--panel));
+    --shade-2: color-mix(in srgb, var(--ink) 50%, var(--panel));
+    --shade-3: color-mix(in srgb, var(--ink) 75%, var(--panel));
+    --shade-4: var(--ink);
+    width: 100%;
+    max-width: 60rem;
+}
+
+.stats {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1rem 1rem 0;
+}
+
+.stats-part {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.stats h3,
+.stats p {
+    margin: 0;
+}
+
+.stats h3 {
+    font-size: 1rem;
+    letter-spacing: var(--title-spacing);
+    text-transform: var(--title-case);
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+}
+
+.figures div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+}
+
+.figures dt {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+.figures dd {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.2;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: 1rem repeat(12, minmax(0, 1fr)); /* the weeks of STATS in src/data/ui.ts */
+    grid-auto-rows: 1.5rem;
+    gap: 2px;
+}
+
+.calendar small {
+    align-self: center;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.day {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.day[data-shade="1"] { background-color: var(--shade-1); }
+.day[data-shade="2"] { background-color: var(--shade-2); }
+.day[data-shade="3"] { background-color: var(--shade-3); }
+.day[data-shade="4"] { background-color: var(--shade-4); }
+
+.day[data-picked] {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+}
+
+.day-detail {
+    min-height: 3rem; /* two lines: the calendar must not move while pointing */
+}
+
+.shades {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+}
+
+.shades .day,
+.swatch {
+    display: inline-block;
+    width: 0.8rem;
+    height: 0.8rem;
+    vertical-align: -0.05rem;
+}
+
+.vocabulary {
+    display: flex;
+    gap: 2px;
+    height: 0.75rem;
+    border: 1px solid var(--line);
+}
+
+.swatch {
+    border: 1px solid var(--line);
+}
+
+[data-part="effective"] {
+    background-color: var(--shade-4);
+}
+
+[data-part="learned"] {
+    background-color: var(--shade-2);
+}
+
+.stats table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.stats tr {
+    border-bottom: 1px solid var(--line);
+}
+
+.stats th {
+    padding: 0.25rem 0;
+    font-weight: 400;
+    text-align: left;
+}
+
+.stats thead th {
+    color: var(--ink-soft);
+}
+
+.stats td,
+.stats thead th:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-note {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
 }
 
 .word-form-fields {
@@ -661,12 +889,12 @@ kbd {
     }
 }
 
-/* Both tabs have the same height, so the window doesn't jump. */
+/* All tabs have the same height, so the window doesn't jump. */
 .settings-body {
     display: grid;
     align-content: start;
     gap: 0.75rem;
-    height: 21.5rem;
+    height: 24.25rem;
     min-height: 0;
     padding: 1rem;
     overflow-y: auto;
@@ -675,6 +903,49 @@ kbd {
 .settings .version {
     padding: 0.5rem 1rem;
     border-top: 1px solid var(--line);
+}
+
+.voices {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.voices li {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.75rem;
+}
+
+.voices div {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.voices small {
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+}
+
+.voices small[role="alert"] {
+    color: var(--error);
+}
+
+.voice-note {
+    margin: 0;
+    color: var(--ink-soft);
+}
+
+.steps {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding-left: 1.5rem;
+    list-style: decimal;
 }
 
 .keys {
@@ -715,6 +986,14 @@ kbd {
 
     .app-header .bar {
         padding: 0.4rem;
+    }
+
+    .settings-head .bar {
+        padding-inline: 0.5rem;
+    }
+
+    .settings-head kbd {
+        display: none;
     }
 }
 
@@ -768,6 +1047,11 @@ kbd {
         grid-column: 1 / -1;
     }
 
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
     .slide .card-example {
         font-size: 1.4rem;
     }
@@ -801,6 +1085,32 @@ kbd {
         grid-auto-flow: row;
         grid-auto-columns: auto;
         grid-auto-rows: minmax(0, 1fr);
+    }
+
+    /* The answers need more width than two buttons. */
+    .study:has(.answers) {
+        grid-template-columns: 8rem minmax(0, 1fr) 13rem;
+    }
+
+    .study:has(.answers .bar-primary) {
+        grid-template-columns: 8rem minmax(0, 1fr) 8rem;
+    }
+
+    .lesson-step ~ .card-word:not([data-long]) {
+        font-size: 1.6rem;
+    }
+
+    .answers {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .answers .bar {
+        min-height: 0;
+    }
+
+    .answers .bar-primary {
+        grid-area: auto;
     }
 
     .stage-entry {

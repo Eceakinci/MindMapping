@@ -5,7 +5,10 @@
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // ----------------------------------------------------------------------------------------
-// ReviewCard.tsx -- the daily review: pick a stage, recall the word, show the answer, grade yourself.
+// ReviewCard.tsx -- the Study screen: pick a stage, then review learned words or start a lesson.
+//
+// Review: recall the word, show the answer, grade yourself. New words are taught in LessonCard.tsx,
+// which takes the place of the card.
 //
 // WordFace is what a card shows; the Browse screen uses it too, with the answer always open.
 // Which words come up is decided in src/utils/review.ts, the stages are listed in src/data/ui.ts.
@@ -13,7 +16,7 @@
 
 "use client";
 import { Volume2 } from "lucide-react";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { groupOf, LANGUAGES, LETTER, NOUN, TRANSLATIONS, type Stage, type StageId } from "../data/ui";
 import type { Word } from "../utils/storage";
 import { toProperCase } from "../utils/string";
@@ -65,12 +68,14 @@ export function WordFace({ word, open, onListen }: FaceProps) {
 
 type RecallProps = {
     word: Word;
+    /** Shown above the word. */
+    top?: ReactNode;
     onListen: (word: Word) => void;
     onAnswer: (knew: boolean) => void;
 };
 
 /** One word to recall. The parent gives it a new key per turn, so every turn starts closed. */
-function Recall({ word, onListen, onAnswer }: RecallProps) {
+export function Recall({ word, top, onListen, onAnswer }: RecallProps) {
     const [open, setOpen] = useState(false);
     const card = useRef<HTMLDivElement>(null);
 
@@ -94,6 +99,7 @@ function Recall({ word, onListen, onAnswer }: RecallProps) {
         <>
             <div ref={card} className="study-card panel">
                 <div className="slide slide-next">
+                    {top}
                     <WordFace word={word} open={open} onListen={onListen} />
                 </div>
             </div>
@@ -116,30 +122,36 @@ type Props = {
     /** The stages to choose from. */
     stages: Stage[];
     stage: StageId;
-    /** Words left today, by stage. */
+    /** Words left today, by stage: to review and to learn. */
     left: Record<StageId, number>;
-    /** The word to recall now; none when the stage is finished for today or empty. */
+    /** The running lesson; takes the place of everything below the stages. */
+    lesson?: ReactNode;
+    /** The word to recall now; none when there is nothing to review. */
     word?: Word;
     /** Changes with every turn, also when the same word comes again. */
     turn: string;
     isEmpty: boolean;
     /** Date of the next review as YYYY-MM-DD, if one is planned. */
     next?: string;
-    /** How many new words "Learn more" would add. */
-    more: number;
+    /** How many words the next lesson teaches; 0 when all are learned. */
+    toLearn: number;
+    /** True when today's new words are learned; more are possible. */
+    limitReached: boolean;
     onStage: (stage: StageId) => void;
     onListen: (word: Word) => void;
     onAnswer: (knew: boolean) => void;
-    onMore: () => void;
+    onLearn: () => void;
 };
 
 const readableDate = (date: string) =>
     new Date(`${date}T00:00`).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
 
-export default function ReviewCard({ stages, stage, left, word, turn, isEmpty, next, more, onStage, onListen, onAnswer, onMore }: Props) {
-    const { label } = stages.find(({ id }) => id === stage);
+export default function ReviewCard({ stages, stage, left, lesson, word, turn, isEmpty, next, toLearn, limitReached, onStage, onListen, onAnswer, onLearn }: Props) {
+    const { label, one, many } = stages.find(({ id }) => id === stage);
+    const offersLesson = toLearn > 0 && !limitReached;
+    const newWords = `${toLearn} new ${toLearn === 1 ? one : many}`;
     return (
-        <section className="study" aria-label="Daily review">
+        <section className="study" aria-label="Study">
             <div className="stages" role="group" aria-label="Stage">
                 {stages.map(({ id, label: name }) => (
                     <button key={id} type="button" className="bar stage-entry" aria-pressed={id === stage} onClick={() => onStage(id)}>
@@ -148,22 +160,24 @@ export default function ReviewCard({ stages, stage, left, word, turn, isEmpty, n
                     </button>
                 ))}
             </div>
-            {word ? (
+            {lesson ?? (word ? (
                 <Recall key={turn} word={word} onListen={onListen} onAnswer={onAnswer} />
             ) : (
                 <>
                     <div className="study-card panel">
                         <div className="slide">
-                            <p className="study-done">{isEmpty ? `No ${label.toLowerCase()} yet` : "Done for today"}</p>
+                            <p className="study-done">{isEmpty ? `No ${label.toLowerCase()} yet` : offersLesson ? newWords : "Done for today"}</p>
                             {isEmpty && <p>Add some with Create, or load a sample in Data.</p>}
-                            {next && <p>Next review: {readableDate(next)}</p>}
+                            {offersLesson && <p>First you see them one by one, then comes a short test.</p>}
+                            {next && !offersLesson && <p>Next review: {readableDate(next)}</p>}
                         </div>
                     </div>
                     <div className="study-actions">
-                        {more > 0 && <button type="button" className="bar" onClick={onMore}>Learn {more} more</button>}
+                        {offersLesson && <button key="learn" type="button" className="bar bar-primary" autoFocus onClick={onLearn}>Learn {newWords}</button>}
+                        {toLearn > 0 && limitReached && <button key="more" type="button" className="bar" onClick={onLearn}>Learn {toLearn} more</button>}
                     </div>
                 </>
-            )}
+            ))}
         </section>
     );
 }

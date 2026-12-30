@@ -5,7 +5,7 @@
 //   disclaimer      : Provided as is, without warranty of any kind; use at your own risk.
 //                     Check outputs before relying on them.
 // ----------------------------------------------------------------------------------------
-// page.tsx -- the app: daily review, browsing, create / update / delete words, and control over the data.
+// page.tsx -- the app: lessons, daily review, browsing, create / update / delete words, and control over the data.
 //
 // Holds the state; the components show it. Nothing is written to the browser unless the user
 // switches saving on in the Data screen. Saved data is read after the first render, because the
@@ -18,18 +18,21 @@ import DataPanel from "../src/components/DataPanel";
 import DeleteComponent, { type Confirmation } from "../src/components/DeleteComponent";
 import DevTools, { frameStyle, type Device, type Orientation } from "../src/components/DevTools";
 import HintLine from "../src/components/HintLine";
+import LessonCard from "../src/components/LessonCard";
 import Menu from "../src/components/Menu";
 import Overlay from "../src/components/Overlay";
 import ReviewCard, { WordFace } from "../src/components/ReviewCard";
-import SettingsPanel, { type Setting } from "../src/components/SettingsPanel";
+import SettingsPanel, { type Setting, type SettingsTab } from "../src/components/SettingsPanel";
 import Slider from "../src/components/Slider";
+import StatsPanel from "../src/components/StatsPanel";
 import VersionInfo from "../src/components/VersionInfo";
+import VoicePanel from "../src/components/VoicePanel";
 import WordForm, { emptyWord } from "../src/components/WordForm";
 import WordList from "../src/components/WordList";
-import { LANGUAGE_OPTIONS, LETTER, NEW_PER_DAY_OPTIONS, STAGES, stageOf, type MenuAction, type Option, type Sample, type StageId } from "../src/data/ui";
+import { LANGUAGE_OPTIONS, LESSON_SIZE, LETTER, NEW_PER_DAY_OPTIONS, STAGES, stageOf, type MenuAction, type Option, type Sample, type StageId } from "../src/data/ui";
 import { DEFAULT_STYLE, STYLES } from "../src/styles";
-import { answer, dateIn, NEW_PER_DAY, nextDue, startedOn, todaysQueue } from "../src/utils/review";
-import { speak } from "../src/utils/speech";
+import { answer, NEW_PER_DAY, newLeft, nextDue, todaysQueue } from "../src/utils/review";
+import { DEFAULT_VOICE, speak, type VoiceSettings } from "../src/utils/speech";
 import { countUp, type StatRow } from "../src/utils/stats";
 import { downloadData, eraseSaved, loadSaved, parseWords, saveAll, wordKey, type Theme, type Word } from "../src/utils/storage";
 
@@ -40,15 +43,19 @@ const START_HINT_DURATION = 5000;
 /** What the hint line explains: the button pointed at, or how to open the settings. */
 type Hinted = "start" | "style" | "theme" | "settings";
 
-type Mode = Exclude<MenuAction, "delete">;
+/** What is on screen; the statistics are opened from the Data screen. */
+type Mode = Exclude<MenuAction, "delete"> | "stats";
 
 const countWords = (count: number) => `${count} ${count === 1 ? "word" : "words"}`;
 
-/** Where to start: the first stage with something to do today, or else the first with words. */
-const firstStage = (words: Word[], newPerDay: number): StageId => {
-    const hasTask = ({ id }: { id: StageId }) => todaysQueue(words, (word) => stageOf(word.type) === id, new Date(), newPerDay).length > 0;
-    const hasWords = ({ id }: { id: StageId }) => words.some((word) => stageOf(word.type) === id);
-    return (STAGES.find(hasTask) ?? STAGES.find(hasWords) ?? STAGES[0]).id;
+/**
+ * Where to start: the first stage with words to review, or else the first that isn't fully learned.
+ * So the alphabet comes before the words, also when its new letters for today are done.
+ */
+const firstStage = (words: Word[]): StageId => {
+    const stageHas = (test: (word: Word) => boolean) => STAGES.find(({ id }) => words.some((word) => stageOf(word.type) === id && test(word)));
+    const due = todaysQueue(words, () => true, new Date()).map((i) => words[i]);
+    return (stageHas((word) => due.includes(word)) ?? stageHas((word) => !word.progress) ?? stageHas(() => true) ?? STAGES[0]).id;
 };
 
 export default function Page() {
@@ -64,8 +71,13 @@ export default function Page() {
     const [pickedStage, setStage] = useState<StageId>(STAGES[0].id);
     /** Counts answers and newly shown lists, so that every review card starts closed. */
     const [turn, setTurn] = useState(0);
-    /** Stages where the user asked for more new words than the daily limit. */
-    const [newLimits, setNewLimits] = useState<Partial<Record<StageId, number>>>({});
+    /**
+     * The running lesson as positions in "words". Everything that adds, removes or replaces words
+     * ends it, so the positions stay right.
+     */
+    const [lesson, setLesson] = useState<number[] | null>(null);
+    /** Words missed in the running lesson, as positions in "words"; never shown, so no state. */
+    const missedInLesson = useRef(new Set<number>());
     const [mode, setMode] = useState<Mode>("study");
     const [saving, setSaving] = useState(false);
     /** True while the open words hold changes that are neither saved nor exported. */
@@ -74,7 +86,9 @@ export default function Page() {
     const [style, setStyle] = useState(DEFAULT_STYLE);
     /** New words a stage gives per day. */
     const [newPerDay, setNewPerDay] = useState(NEW_PER_DAY);
-    const [settingsOpen, setSettingsOpen] = useState(false);
+    const [voice, setVoice] = useState<VoiceSettings>(DEFAULT_VOICE);
+    /** The settings window while it is open; "setUp" is a language that needs a voice. */
+    const [settingsAt, setSettingsAt] = useState<{ tab: SettingsTab; setUp?: string } | null>(null);
     const [hinted, setHinted] = useState<Hinted | null>(null);
     const [message, setMessage] = useState("");
     const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -89,8 +103,9 @@ export default function Page() {
         // Saved before the choice existed: the first word decides.
         const trained = saved.language ?? saved.words[0]?.language ?? null;
         setLanguage(trained);
-        setStage(firstStage(saved.words.filter((word) => word.language === trained), saved.newPerDay ?? NEW_PER_DAY));
+        setStage(firstStage(saved.words.filter((word) => word.language === trained)));
         if (saved.newPerDay) setNewPerDay(saved.newPerDay);
+        setVoice(saved.voice);
         setSaving(saved.state === "on");
         setTheme(saved.theme);
         if (STYLES.some(({ id }) => id === saved.style)) setStyle(saved.style);
@@ -101,9 +116,9 @@ export default function Page() {
     // The only place that writes to the browser.
     useEffect(() => {
         if (!ready || !saving) return;
-        if (saveAll(words, stats, { theme, style, language, newPerDay })) setUnsaved(false);
+        if (saveAll(words, stats, { theme, style, language, newPerDay, voice })) setUnsaved(false);
         else setMessage("This browser can't save your data. Export it to keep it.");
-    }, [ready, saving, words, stats, theme, style, language, newPerDay]);
+    }, [ready, saving, words, stats, theme, style, language, newPerDay, voice]);
 
     useEffect(() => {
         if (!unsaved) return;
@@ -136,7 +151,7 @@ export default function Page() {
         const handleKey = (e: KeyboardEvent) => {
             if (e.key !== "Escape" || e.repeat || e.isComposing || e.defaultPrevented) return;
             if (confirmation) setConfirmation(null);
-            else setSettingsOpen((open) => !open);
+            else setSettingsAt((open) => (open ? null : { tab: "Settings" }));
         };
         window.addEventListener("keydown", handleKey);
         return () => window.removeEventListener("keydown", handleKey);
@@ -149,22 +164,32 @@ export default function Page() {
 
     /** The words of the trained language. */
     const own = words.filter((word) => word.language === language);
+    const ownStats = stats.filter((row) => row.language === language);
     const now = new Date();
     const queues = Object.fromEntries(
-        STAGES.map(({ id }) => [id, ready ? todaysQueue(own, (word) => stageOf(word.type) === id, now, newLimits[id] ?? newPerDay) : []]),
+        STAGES.map(({ id }) => [id, ready ? todaysQueue(own, (word) => stageOf(word.type) === id, now) : []]),
     ) as Record<StageId, number[]>;
+    /** What is left today, by stage: reviews and new words. */
+    const left = Object.fromEntries(
+        STAGES.map(({ id }) => [id, ready ? queues[id].length + newLeft(own.filter((word) => stageOf(word.type) === id), now, newPerDay) : 0]),
+    ) as Record<StageId, number>;
     const stages = STAGES.filter(({ id, provided }) => !provided || own.some((word) => stageOf(word.type) === id));
     // The picked stage can disappear, e.g. with its last letter.
-    const stage = stages.some(({ id }) => id === pickedStage) ? pickedStage : firstStage(own, newPerDay);
+    const stage = stages.some(({ id }) => id === pickedStage) ? pickedStage : firstStage(own);
     const queue = queues[stage];
-    /** Position of the word on screen: the one being reviewed, or else the browsed one. */
-    const shown = mode === "study" && queue.length > 0 ? queue[0] : index;
+    /** Position of the word on screen: the one being reviewed, or else the taught or browsed one. */
+    const shown = mode === "study" && !lesson && queue.length > 0 ? queue[0] : index;
     const current = own[shown];
+
+    const stageWords = own.filter(({ type }) => stageOf(type) === stage);
+    const newToday = newLeft(stageWords, now, newPerDay);
+    /** Words in the next lesson; the daily limit ends a lesson early but never forbids one. */
+    const lessonSize = Math.min(newToday || LESSON_SIZE, LESSON_SIZE, stageWords.filter(({ progress }) => !progress).length);
 
     const train = (next: string | null) => {
         setLanguage(next);
-        setStage(firstStage(words.filter((word) => word.language === next), newPerDay));
-        setNewLimits({});
+        setStage(firstStage(words.filter((word) => word.language === next)));
+        setLesson(null);
         setIndex(0);
         setTurn(turn + 1);
     };
@@ -172,6 +197,7 @@ export default function Page() {
     /** Shows a new state of the words; "nextIndex" counts in the trained language. "changed" is false when they still exist elsewhere, e.g. in a file. */
     const showWords = (next: Word[], nextIndex: number, done: string, changed = true, nextMode: Mode = "browse") => {
         setWords(next);
+        setLesson(null);
         setTurn(turn + 1);
         setIndex(nextIndex);
         setUnsaved(changed);
@@ -196,8 +222,7 @@ export default function Page() {
         const replace = () => {
             setConfirmation(null);
             setLanguage(nextLanguage);
-            setStage(firstStage(next.filter((word) => word.language === nextLanguage), newPerDay));
-            setNewLimits({});
+            setStage(firstStage(next.filter((word) => word.language === nextLanguage)));
             setStats([...keptStats, ...importedStats]);
             showWords([...kept, ...next], 0, done, unsaved && kept.length + keptStats.length > 0, "study");
         };
@@ -220,21 +245,53 @@ export default function Page() {
         const next = [...words, ...missing];
         const done = missing.length === 0 ? `You already have every word of the ${sample.label}`
             : own.length === 0 ? `${sample.label} loaded` : `Added ${countWords(missing.length)} from the ${sample.label}`;
-        setStage(firstStage(next.filter((word) => word.language === sample.language), newPerDay));
+        setStage(firstStage(next.filter((word) => word.language === sample.language)));
         showWords(next, 0, done, unsaved, "study");
     };
 
     const answerWord = (knew: boolean) => {
-        setStats(countUp(stats, current.language, stage, [knew ? "correct" : "missed", ...(current.progress ? [] : ["new" as const])], new Date()));
+        setStats(countUp(stats, current.language, stage, [knew ? "correct" : "missed"], new Date()));
         setWords(words.map((word) => (word === current ? { ...word, progress: answer(word.progress, knew, new Date()) } : word)));
         setTurn(turn + 1);
         setUnsaved(true);
     };
 
-    const listen = async (word: Word) => {
+    const startLesson = () => {
+        const fresh = words.flatMap((word, i) => (word.language === language && stageOf(word.type) === stage && !word.progress ? [i] : []));
+        setLesson(fresh.slice(0, lessonSize));
+        missedInLesson.current.clear();
+        setTurn(turn + 1);
+    };
+
+    /** A word counts as learned once it is answered right; until then a stopped lesson teaches it again. */
+    const answerLesson = (position: number, knew: boolean) => {
+        const target = lesson[position];
+        setStats(countUp(stats, language, stage, knew ? ["correct", "new"] : ["missed"], new Date()));
+        if (!knew) missedInLesson.current.add(target);
+        else setWords(words.map((word, i) => (i === target ? { ...word, progress: answer(word.progress, true, new Date(), !missedInLesson.current.has(target)) } : word)));
+        setUnsaved(true);
+    };
+
+    const endLesson = () => {
+        setLesson(null);
+        // The next stage follows once everything in this one has been taught.
+        if (!stageWords.some(({ progress }) => !progress)) setStage(firstStage(own));
+    };
+
+    const listen = (word: Word) => {
+        const label = languageLabel(word.language);
         // A single letter would be read as its name; the example word holds its sound.
-        if (await speak((word.type === LETTER && word.example) || word.word, word.language)) return;
-        setMessage(`This device has no offline ${languageLabel(word.language)} voice. Your system's language settings may offer one.`);
+        speak((word.type === LETTER && word.example) || word.word, word.language, voice, (problem) => setConfirmation({
+            title: problem === "missing" ? `No ${label} voice` : "The voice didn't play",
+            text: problem === "missing"
+                ? `There is no voice for ${label} on this device yet. You can add one, or allow online voices if your browser has them.`
+                : `The ${label} voice may not be fully installed, or it is an online voice and there is no connection.`,
+            action: "Set up voice",
+            onConfirm: () => {
+                setConfirmation(null);
+                setSettingsAt({ tab: "Voice", setUp: problem === "missing" ? word.language : undefined });
+            },
+        }));
     };
 
     const importFile = async (file: File) => {
@@ -292,6 +349,7 @@ export default function Page() {
             askDelete();
             return;
         }
+        if (action !== "study") setLesson(null);
         setIndex(shown); // the other screens go on with the word just reviewed
         setMode(action);
     };
@@ -331,6 +389,7 @@ export default function Page() {
                     count={words.length}
                     saving={saving}
                     unsaved={unsaved}
+                    onStats={language && (own.length > 0 || ownStats.length > 0) ? () => setMode("stats") : undefined}
                     onToggleSaving={toggleSaving}
                     onExport={exportFile}
                     onImport={() => fileInput.current?.click()}
@@ -338,6 +397,9 @@ export default function Page() {
                     onErase={askErase}
                 />
             );
+        }
+        if (mode === "stats" && language) {
+            return <StatsPanel key={language} languageLabel={languageLabel(language)} words={own} rows={ownStats} stages={stages} onBack={() => setMode("data")} />;
         }
         if (mode === "create" && language) {
             return (
@@ -385,22 +447,34 @@ export default function Page() {
                 </Slider>
             );
         }
-        const stageWords = own.filter(({ type }) => stageOf(type) === stage);
-        const started = startedOn(stageWords, dateIn(now));
         return (
             <ReviewCard
                 stages={stages}
                 stage={stage}
-                left={Object.fromEntries(STAGES.map(({ id }) => [id, queues[id].length])) as Record<StageId, number>}
+                left={left}
+                lesson={lesson && (
+                    <LessonCard
+                        key={turn}
+                        words={lesson.map((i) => words[i])}
+                        stageWords={stageWords}
+                        next={lessonSize}
+                        onListen={listen}
+                        onShow={(position) => setIndex(own.indexOf(words[lesson[position]]))}
+                        onAnswer={answerLesson}
+                        onNext={startLesson}
+                        onClose={endLesson}
+                    />
+                )}
                 word={queue.length > 0 ? current : undefined}
                 turn={`${turn}-${shown}`}
                 isEmpty={stageWords.length === 0}
                 next={nextDue(stageWords)}
-                more={Math.min(stageWords.filter(({ progress }) => !progress).length, newPerDay)}
-                onStage={setStage}
+                toLearn={lessonSize}
+                limitReached={newToday === 0}
+                onStage={(id) => { if (id !== stage) setLesson(null); setStage(id); }}
                 onListen={listen}
                 onAnswer={answerWord}
-                onMore={() => setNewLimits({ ...newLimits, [stage]: started + newPerDay })}
+                onLearn={startLesson}
             />
         );
     };
@@ -408,22 +482,22 @@ export default function Page() {
     return (
         <div className="app-root">
             <div className="app-frame" style={SHOW_DEV_TOOLS ? frameStyle(device, orientation) : undefined}>
-                <div className="app" inert={!!confirmation || settingsOpen}>
+                <div className="app" inert={!!confirmation || !!settingsAt}>
                     <header className="app-header">
                         <h1>Mind Mapping</h1>
                         {unsaved && <span className="unsaved" role="img" aria-label="Unsaved changes" />}
-                        <span className="counter">{!current ? "" : mode === "study" ? `${queue.length} left` : `${index + 1} / ${own.length}`}</span>
+                        <span className="counter">{!current ? "" : mode === "study" ? `${left[stage]} left` : `${index + 1} / ${own.length}`}</span>
                         <button type="button" className="bar" aria-label={HINTS.style} {...hintOn("style")} onClick={() => { setStyle(nextStyle.id); setMessage(`Style: ${nextStyle.label}`); }}>
                             <Palette size={18} strokeWidth={1.5} />
                         </button>
                         <button type="button" className="bar" aria-label={HINTS.theme} {...hintOn("theme")} onClick={() => setTheme(otherTheme)}>
                             {theme === "light" ? <Moon size={18} strokeWidth={1.5} /> : <Sun size={18} strokeWidth={1.5} />}
                         </button>
-                        <button type="button" className="bar" aria-label="Settings" {...hintOn("settings")} onClick={() => { setHinted(null); setSettingsOpen(true); }}>
+                        <button type="button" className="bar" aria-label="Settings" {...hintOn("settings")} onClick={() => { setHinted(null); setSettingsAt({ tab: "Settings" }); }}>
                             <Gear size={18} strokeWidth={1.5} />
                         </button>
                     </header>
-                    <Menu active={mode} hasWords={own.length > 0} onSelect={handleMenu} />
+                    <Menu active={mode === "stats" ? "data" : mode} hasWords={own.length > 0} onSelect={handleMenu} />
                     <main className="stage">{renderStage()}</main>
                     {own.length > 0 && (
                         <WordList words={own} index={shown} onSelect={(i) => { setIndex(i); setMode("browse"); }} />
@@ -431,7 +505,14 @@ export default function Page() {
                     <HintLine message={message} hint={hinted ? HINTS[hinted] : ""} />
                     <VersionInfo />
                 </div>
-                {settingsOpen && <SettingsPanel settings={settings} onClose={() => setSettingsOpen(false)} />}
+                {settingsAt && (
+                    <SettingsPanel
+                        settings={settings}
+                        voice={<VoicePanel languages={languages} value={voice} onChange={setVoice} setUp={settingsAt.setUp} />}
+                        startTab={settingsAt.tab}
+                        onClose={() => setSettingsAt(null)}
+                    />
+                )}
                 {confirmation && <DeleteComponent {...confirmation} onCancel={() => setConfirmation(null)} />}
             </div>
             <input
