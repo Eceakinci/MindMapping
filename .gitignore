@@ -8,6 +8,13 @@ next-env.d.ts
 node_modules/
 .idea/
 out/
+.agents/
+.claude/
+_documentation
+_documentation/
+reports/
+input/
+.linked_projects/
 
 # --------------------------------------------------------
 #                       Base
